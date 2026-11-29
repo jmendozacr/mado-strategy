@@ -16,12 +16,12 @@ Objective: correct two calendar errors in `research/raza-h4-fvg-9am-variant/` (s
 ## Tasks
 
 - [x] T1 — route: inline. Locate checkout (existing worktree, clean, pinned at `7e60f96`), verify baseline, back up gitignored baseline artifacts, verify S1's counts directly. DONE, see L1.
-- [ ] T2 — route: inline. Write protocol amendment doc, commit alone (S2).
-- [ ] T3 — route: inline. Failing tests for S3 (calendar module + daily_bias + orchestrate weekend skip).
-- [ ] T4 — route: inline. Implement calendar fix (S4), make tests pass, run full suite + lint-imports.
-- [ ] T5 — route: inline (rerun is 3 single-process full-history runs, same pattern as the original; not delegated — no independent-unit reason fires). Rerun 3 symbols, regenerate report.
-- [ ] T6 — route: inline. Reconciliation script + before/after tables (S5/S6).
-- [ ] T7 — route: inline. Final report doc (S7), commit, push.
+- [x] T2 — route: inline. Write protocol amendment doc, commit alone (S2). DONE, commit `21a1e7a`.
+- [x] T3 — route: inline. Failing tests for S3 (calendar module + daily_bias + orchestrate weekend skip). DONE, see L2. RED confirmed: 7 failed, 30 passed.
+- [x] T4 — route: inline. Implement calendar fix (S4), make tests pass, run full suite + lint-imports. DONE, see L2/L3. GREEN: 39 passed, 11/11 contracts kept. Commit `495c2a8`.
+- [x] T5 — route: inline. Rerun 3 symbols, regenerate report. DONE, see L3. Found and fixed a self-inflicted bug first (module named `calendar.py` shadowed stdlib `calendar`, broke all 3 reruns) before trusting results.
+- [x] T6 — route: inline. Reconciliation script + before/after tables (S5/S6). DONE, see L3. Zero unexplained differences.
+- [x] T7 — route: inline. Final report doc (S7), commit, push. DONE, see L3. Commit `7661d06`; push pending.
 
 ## Log
 
@@ -33,3 +33,7 @@ Objective: correct two calendar errors in `research/raza-h4-fvg-9am-variant/` (s
   - Confirmed by hand-trace: corrected candle-stepping arithmetic is a no-op for Wed/Thu/Fri session dates (identical to the buggy fixed-offset arithmetic), and only changes Mon/Tue. EURUSD 2015-10-28 (the +11.68R trade) is a Wednesday — expected to reproduce unchanged.
   - Backed up the gitignored baseline artifacts to `artifacts/baseline_7e60f96/` before any rerun.
   - Next: T2 (protocol amendment).
+
+- **L2** (2026-11-28) — Committed the protocol amendment alone (`21a1e7a`). Wrote `raza_h4fvg/calendar.py` (scheduled-session + trading-day-stepping helpers) and failing tests (`test_calendar.py`, extended `test_daily_bias.py`/`test_orchestrate.py`) against the UNFIXED implementation: confirmed RED, 7 failed / 30 passed, exactly the predicted failures (Monday/Tuesday forced to `MISSING_DATA`; a real Saturday appearing in the session denominator). Fixed `daily_bias.py`/`orchestrate.py`, added `raza_h4fvg_stats/reconcile.py`: GREEN, 39 passed, `lint-imports` 11/11 kept. Committed (`495c2a8`).
+
+- **L3** (2026-11-28) — Ran the full 2015+ rerun for EURUSD/USDCAD/AUDUSD: all 3 processes crashed with `AttributeError: module 'calendar' has no attribute 'day_abbr'` — naming the new module `calendar.py` shadowed the stdlib `calendar` module, because running `build_and_save.py` directly puts its own script directory (`raza_h4fvg/`) first on `sys.path`. Renamed to `trading_calendar.py` (`git mv` + reference updates), reverified GREEN (39 passed, 11/11 contracts), reran successfully: EURUSD 7/USDCAD 10/AUDUSD 8 entered (25 total, up from 12). Ran `raza_h4fvg_stats/reconcile.py`: **zero unexplained differences** over the full `(instrument, date)` union — 3,714 weekend records removed, 3,653 Monday/Tuesday sessions corrected, 5,635 unchanged, 0 unexplained. Fixed a dead `scheduled_only` parameter in `reconcile.py` (never read) while there, added `funnel_by_instrument`/`entered_trades` helpers. Verified all 12 original trades reproduce exactly (including EURUSD 2015-10-28 +11.68R), 13 new trades all on Monday/Tuesday. Ran the worked real-Monday/Tuesday example (EURUSD 2017-03-06/07) for `docs/06`. Wrote `docs/06-corrected-results-report.md`, updated `README.md`. Final suite: 39 passed, 11/11 contracts kept. Committed (`7661d06`). Next: push to `origin/research/loss-pattern-discovery`.
