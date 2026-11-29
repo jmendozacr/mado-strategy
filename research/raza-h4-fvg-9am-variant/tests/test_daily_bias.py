@@ -2,7 +2,7 @@ from datetime import date, timedelta
 
 from conftest import flat_bucket, override
 
-from raza_h4fvg.calendar import daily_candle_close_dates
+from raza_h4fvg.trading_calendar import daily_candle_close_dates
 from raza_h4fvg.daily_bias import daily_bias_for_session
 
 M15_COUNT_24H = 96

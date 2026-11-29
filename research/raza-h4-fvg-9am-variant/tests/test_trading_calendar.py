@@ -1,6 +1,6 @@
 from datetime import date, datetime, timedelta
 
-from raza_h4fvg.calendar import daily_candle_close_dates, is_scheduled_9am_session, previous_trading_day
+from raza_h4fvg.trading_calendar import daily_candle_close_dates, is_scheduled_9am_session, previous_trading_day
 from raza_h4fvg.daily_bias import _daily_open_utc
 
 

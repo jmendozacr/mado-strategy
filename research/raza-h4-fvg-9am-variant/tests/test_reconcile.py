@@ -10,7 +10,7 @@ def test_funnel_table_separates_weekend_calendar_uncertainty_and_qualifying_stag
         ("EURUSD", "2024-06-12"): {"outcome": "EXPIRED", "qualifying_h4_setup": True, "reason": None},  # Wednesday, qualifying
         ("EURUSD", "2024-06-13"): {"outcome": "ENTERED", "qualifying_h4_setup": True, "r_multiple": 2.5, "reason": None},  # Thursday
     }
-    result = funnel_table(sessions, scheduled_only=False)
+    result = funnel_table(sessions)
     assert result["n_calendar_dates"] == 6
     assert result["n_weekend_records"] == 2
     assert result["n_scheduled_sessions"] == 4

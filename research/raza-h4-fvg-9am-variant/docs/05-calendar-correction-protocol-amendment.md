@@ -48,7 +48,7 @@ conditions ("weekday <= 4" and "not inside the documented Fri-17:00..Sun-17:00 c
 exactly for a 09:00 NY instant -- this amendment states the simpler, date-level form. The function
 itself is not imported: `audit/trader-algorithm-fidelity/` is this experiment's own
 `00-checkpoint-and-scope.md` read-only/"uninspected" boundary (the paused 30-session human pilot),
-so the convention is restated independently in a new `raza_h4fvg/calendar.py`, not pulled in as a
+so the convention is restated independently in a new `raza_h4fvg/trading_calendar.py`, not pulled in as a
 cross-experiment dependency.
 
 ### The daily candle pair (Step 1 of `docs/01-protocol.md`, corrected)

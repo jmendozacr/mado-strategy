@@ -42,14 +42,10 @@ def load_corrected() -> dict[tuple[str, str], dict]:
     return _load(LAB_ROOT / "artifacts")
 
 
-def funnel_table(sessions: dict[tuple[str, str], dict], *, scheduled_only: bool) -> dict:
-    """`scheduled_only=False` reports the raw baseline funnel as published
-    (calendar dates == every enumerated record, including weekends).
-    `scheduled_only=True` is for use on data that may still contain
-    weekend records (the baseline) to additionally report what the
-    scheduled-session-only denominator would have been, for comparison;
-    on the corrected run (which never enumerates weekends) it is a
-    no-op restatement."""
+def funnel_table(sessions: dict[tuple[str, str], dict]) -> dict:
+    """Every stage's denominator explicit, for either run: `n_calendar_dates`
+    is every enumerated record (including weekends, if any are present --
+    the published baseline has them, the corrected run never does)."""
     n_calendar_dates = len(sessions)
     weekend = {
         k: v for k, v in sessions.items() if date.fromisoformat(k[1]).weekday() >= 5
@@ -87,6 +83,23 @@ def funnel_table(sessions: dict[tuple[str, str], dict], *, scheduled_only: bool)
     }
 
 
+def funnel_by_instrument(sessions: dict[tuple[str, str], dict]) -> dict:
+    return {
+        symbol: funnel_table({k: v for k, v in sessions.items() if k[0] == symbol})
+        for symbol in SYMBOLS
+    }
+
+
+def entered_trades(sessions: dict[tuple[str, str], dict]) -> list[dict]:
+    return sorted(
+        (
+            {"instrument": k[0], "date": k[1], "r_multiple": v.get("r_multiple")}
+            for k, v in sessions.items() if v["outcome"] == "ENTERED"
+        ),
+        key=lambda r: (r["instrument"], r["date"]),
+    )
+
+
 def reconcile(baseline: dict[tuple[str, str], dict], corrected: dict[tuple[str, str], dict]) -> dict:
     all_keys = set(baseline) | set(corrected)
 
@@ -115,8 +128,12 @@ def reconcile(baseline: dict[tuple[str, str], dict], corrected: dict[tuple[str, 
                 unexplained.append({"key": key, "baseline": b, "corrected": c})
 
     return {
-        "baseline_funnel": funnel_table(baseline, scheduled_only=False),
-        "corrected_funnel": funnel_table(corrected, scheduled_only=True),
+        "baseline_funnel": funnel_table(baseline),
+        "baseline_funnel_by_instrument": funnel_by_instrument(baseline),
+        "corrected_funnel": funnel_table(corrected),
+        "corrected_funnel_by_instrument": funnel_by_instrument(corrected),
+        "baseline_entered_trades": entered_trades(baseline),
+        "corrected_entered_trades": entered_trades(corrected),
         "n_removed_as_weekend": len(removed_as_weekend),
         "n_calendar_corrected": len(calendar_corrected),
         "n_unchanged": len(unchanged),

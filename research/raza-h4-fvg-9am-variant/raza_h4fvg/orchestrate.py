@@ -25,7 +25,7 @@ from primitives.swing import detect_swings  # noqa: E402
 
 from extract.funnel_reconstruction import START_DATE, _load_symbol_data  # noqa: E402
 
-from raza_h4fvg.calendar import is_scheduled_9am_session  # noqa: E402
+from raza_h4fvg.trading_calendar import is_scheduled_9am_session  # noqa: E402
 from raza_h4fvg.candidate_and_fill import resolve_candidate  # noqa: E402
 from raza_h4fvg.daily_bias import daily_bias_for_session  # noqa: E402
 from raza_h4fvg.h4_setup import h4_decision, known_fvgs_at  # noqa: E402

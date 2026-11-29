@@ -20,7 +20,7 @@ for _path in (AUDIT_ROOT,):
 
 import causal_intrabar as ci  # noqa: E402
 
-from raza_h4fvg.calendar import daily_candle_close_dates  # noqa: E402
+from raza_h4fvg.trading_calendar import daily_candle_close_dates  # noqa: E402
 from raza_h4fvg.candles import classify_sweep_and_close, complete_candle_with_close  # noqa: E402
 
 _NY = ZoneInfo("America/New_York")
@@ -49,7 +49,7 @@ def daily_bias_for_session(
     evaluated. Per Protocol Amendment 1 (`docs/05-...`), the two daily
     candles are the two most recently completed TRADING-day candles
     before 09:00 NY on `session_date` -- found by stepping back over
-    scheduled weekdays only (`raza_h4fvg.calendar.daily_candle_close_dates`),
+    scheduled weekdays only (`raza_h4fvg.trading_calendar.daily_candle_close_dates`),
     never by subtracting a fixed number of calendar days (which silently
     lands on a weekend for every Monday/Tuesday `session_date`)."""
     close_today, close_yesterday = daily_candle_close_dates(session_date)
