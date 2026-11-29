@@ -11,7 +11,15 @@ reusing the production D3/C2 pipeline's own functions (never a new price formula
 
 ## Status
 
-Protocol pre-registered (`docs/01-protocol.md`). Implementation, run, and report in progress.
+Analysis complete. See `docs/02-results-report.md` for the full report. **Reconciliation: exact
+match against the published D3/C2 9AM baseline (3,311/1,806/1,427/1,424/3) and against
+`research/raza-crt-candle2-9am`'s own thirteen-oclock boundary-cohort population (232/119); zero
+mismatches against the real ledger.** Headline finding: for the primary population (confirmations
+strictly before 13:00 NY), the paired difference between the confirming-bar close-gate variant and
+the unmodified control is small and negative (-0.0045R/confirmation) with a 95% CI comfortably
+spanning zero ([-0.031, +0.023]) -- not statistically distinguishable from no effect, though every
+descriptive total (total R, by-instrument, decomposition) points the same direction. The gate also
+gives up 1,213 of 3,079 original opportunities (39.4%) to reach that result.
 
 ## Layout
 

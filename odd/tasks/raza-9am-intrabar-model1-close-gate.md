@@ -50,15 +50,18 @@ range improves net R per original D3/C2 9AM confirmation, vs. the unmodified con
   D3/C2 9AM pipeline (signal IDs, confirmation-bar semantics, window cutoffs, candidate/fill/trade
   chain, ledger shape, published-baseline provenance). DONE, see L1/L2 — found
   `raza-crt-candle2-9am` sibling experiment already answers the 232/119 citation directly.
-- [ ] T3 — route: inline. Write protocol doc, commit alone.
-- [ ] T4 — route: inline. Failing tests first (close-gate classification, cohort split, dedup
-  interaction check, reconciliation join).
-- [ ] T5 — route: inline. Implement pipeline (Arm A/B, reconcile, report scaffolding), make tests
-  pass, run full suite + lint-imports.
-- [ ] T6 — route: inline (same one-process-per-symbol pattern as prior experiments; no independent-
-  unit reason fires). Full-history run, 3 symbols.
-- [ ] T7 — route: inline. Reconciliation against published D3/C2 baseline + real ledger.
-- [ ] T8 — route: inline. Report (funnel, decomposition, bootstrap CI, traces), commit, push.
+- [x] T3 — route: inline. Write protocol doc, commit alone. DONE, commit `626d818`.
+- [x] T4 — route: inline. Failing tests first. DONE, see L2 (30 synthetic tests green immediately;
+  2 real-data smoke tests found a real bug on first run, see L2).
+- [x] T5 — route: inline. Implement pipeline, make tests pass, run full suite + lint-imports. DONE,
+  see L2. 32 passed, 11/11 contracts kept. Commit `3f95818`.
+- [x] T6 — route: inline. Full-history run, 3 symbols. DONE, see L3.
+- [x] T7 — route: inline. Reconciliation against published D3/C2 baseline + real ledger. DONE, see
+  L3. Found and fixed a key-shape bug in my own ad-hoc verification script before trusting the
+  ledger join (see L3) -- both pipeline-level counts matched before that fix, only the ledger join
+  itself was affected.
+- [x] T8 — route: inline. Report (funnel, decomposition, bootstrap CI, traces), commit, push. DONE,
+  see L3/L4.
 
 ## Log
 
@@ -109,3 +112,34 @@ range improves net R per original D3/C2 9AM confirmation, vs. the unmodified con
     with all three instruments together" blocking requirement (same convention
     `raza-crt-candle2-9am/docs/07` already used for its own analogous 13:00 cohort).
   - Next: T3 (protocol doc).
+
+- **L2** (2026-11-29) — Committed the protocol alone (`626d818`). Scaffolded the experiment
+  directory and wrote `pipeline.py` (close-position classification, cohort split, dedup-interaction
+  check, Arm A/B run), `ledger_reconcile.py`, `report.py`, and 32 tests. 30 synthetic tests passed
+  immediately; the 2 real-data smoke tests failed on first run: `run_c1_c2.load_symbol_data`'s own
+  `DATA_DIR` is relative to where that file physically lives on disk (this worktree's checked-out
+  `audit/` copy, which has no `data/` next to it -- gitignored, only present in the main worktree).
+  Switched to `extract.funnel_reconstruction._load_symbol_data` (the established, cross-worktree-
+  aware loader every sibling experiment already uses for exactly this reason). Reran: both smoke
+  tests green. Full suite 32 passed, `lint-imports` 11/11 kept. Committed (`3f95818`).
+
+- **L3** (2026-11-29) — Ran the full 2015+ history for EURUSD/USDCAD/AUDUSD (faster than expected,
+  no OOM workaround needed beyond the existing one-process-per-symbol pattern). Headline counts
+  matched the published baseline on the FIRST run, before any fix: 3,311 confirmed total (1,039 +
+  1,202 + 1,070), 232 boundary cohort (72 + 81 + 79), zero dedup collisions, zero
+  `MISSING_OR_INCOMPLETE`/`after_13_anomaly` records. Ran an ad-hoc verification script for the
+  ledger join and got 100% "missing_from_ledger" -- traced to my own script passing
+  `(symbol, stable_id)`-tuple keys into `reconcile_ledger_join`, which expects plain `stable_id`
+  keys (matching its own unit tests); `stable_id` already embeds the symbol and is globally unique
+  on its own, so flattening the keys was the correct fix, not a change to `reconcile_ledger_join`
+  itself. Wrote `run_reconciliation.py` with the fix: population matches exactly, boundary cohort
+  matches exactly, ledger join 1,427 checked / 0 mismatches. Ran `raza_9am_stats/report.py`:
+  boundary-cohort funnel/decomposition/point-estimate reproduce `raza-crt-candle2-9am/docs/08`'s
+  own published numbers exactly (independent cross-validation of both pipelines). Primary
+  population: Arm B total R +36.75 vs. Arm A +50.51 (n=3,079 confirmed), paired diff
+  -0.0045R/confirmation, 95% CI [-0.031, +0.023] (crosses zero). Computed the two price/time traces
+  (EURUSD, first chronologically per category) via a scratch script. Wrote
+  `docs/02-results-report.md`, `docs/03-technical-checkpoint.md`, updated `README.md`.
+
+- **L4** (2026-11-29) — Final verification (tests + lint-imports), commit, push. See top-level
+  reply for exact SHAs.
