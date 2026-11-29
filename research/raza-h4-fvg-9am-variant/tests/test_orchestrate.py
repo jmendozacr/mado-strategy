@@ -1,6 +1,15 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from raza_h4fvg.orchestrate import NOT_QUALIFYING_H4_REASONS, QUALIFYING_H4_REASONS, run_symbol
+
+
+def test_saturday_and_sunday_produce_zero_scheduled_sessions():
+    """Protocol Amendment 1: the denominator never includes a weekend NY
+    calendar date -- it is not enumerated at all, not recorded under any
+    outcome."""
+    result = run_symbol("EURUSD", start_date=datetime(2015, 1, 1), end_date=datetime(2015, 2, 1))
+    for day_key in result["sessions"]:
+        assert date.fromisoformat(day_key).weekday() <= 4, f"{day_key} is a weekend session"
 
 
 def test_run_symbol_on_a_real_tight_range_produces_a_consistent_outcome_taxonomy():
@@ -9,7 +18,7 @@ def test_run_symbol_on_a_real_tight_range_produces_a_consistent_outcome_taxonomy
     all sessions, and every ENTERED session carries a resolved trade."""
     result = run_symbol("EURUSD", start_date=datetime(2015, 1, 1), end_date=datetime(2015, 6, 1))
     sessions = result["sessions"]
-    assert len(sessions) > 100  # roughly one row per NY calendar day in range
+    assert len(sessions) > 100  # roughly one row per scheduled NY weekday session in range
 
     n_qualifying = 0
     n_entered = 0

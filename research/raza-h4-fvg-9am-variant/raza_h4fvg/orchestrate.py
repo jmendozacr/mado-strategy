@@ -25,6 +25,7 @@ from primitives.swing import detect_swings  # noqa: E402
 
 from extract.funnel_reconstruction import START_DATE, _load_symbol_data  # noqa: E402
 
+from raza_h4fvg.calendar import is_scheduled_9am_session  # noqa: E402
 from raza_h4fvg.candidate_and_fill import resolve_candidate  # noqa: E402
 from raza_h4fvg.daily_bias import daily_bias_for_session  # noqa: E402
 from raza_h4fvg.h4_setup import h4_decision, known_fvgs_at  # noqa: E402
@@ -54,10 +55,14 @@ def run_symbol(symbol: str, start_date=START_DATE, end_date=None) -> dict:
     sessions: dict[str, dict] = {}
     day = first_day
     while day <= last_day:
-        current_open_ts = ci.ny_anchored_open_utc(day, 9)
-        day_key = day.isoformat()
-        day_next = day + ONE_DAY
-        day = day_next
+        current_day = day
+        day = day + ONE_DAY
+
+        if not is_scheduled_9am_session(current_day):
+            continue  # Protocol Amendment 1: weekends are never scheduled sessions
+
+        current_open_ts = ci.ny_anchored_open_utc(current_day, 9)
+        day_key = current_day.isoformat()
 
         if start_date is not None and current_open_ts < start_date:
             continue
