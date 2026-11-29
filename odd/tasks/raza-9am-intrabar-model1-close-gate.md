@@ -1,0 +1,111 @@
+# Raza 9AM intrabar Model-1 confirming-bar close-gate experiment
+
+Objective: new, separate experiment in `research/raza-9am-intrabar-model1/` testing whether
+requiring the CONFIRMING M15 bar's own close to sit strictly inside the 05:00-09:00 NY reference
+range improves net R per original D3/C2 9AM confirmation, vs. the unmodified control. Branch:
+`research/loss-pattern-discovery`. Checkpoint: `280c6d5`. Worktree:
+`D:\Josué\Documents\proyectos\mado-strategy-research-loss-pattern-discovery`.
+
+## Specs
+
+- **S1** — Control = unmodified D3/C2 9AM pipeline (`run_d1_d2_d3.run_d_c2`, `anchor_source="new"`,
+  `windows_9am="new"`, `arm_name="d3_c2"`, same `activation_window_open/close_ts` (11:00 NY
+  activation cutoff), same `build_stage6_population`/`fill_pass_c`/`_resolve_exits`). EURUSD/USDCAD/
+  AUDUSD, 2015-01-01+.
+- **S2** — Variant (Arm B) = same confirmed signals, additionally gated BEFORE
+  `build_stage6_population` on: `m15.candles[record.confirmation_index].close` strictly between the
+  reference candle's low/high (`1e-9` tolerance, symmetric, same convention as
+  `raza-crt-candle2-9am/raza_extract/reference_candle_classification.py`). Boundary (`EXACT_BOUNDARY`)
+  rejected in B, reported as its own category. No later bar can rescue a rejected confirmation.
+- **S3** — Same signal IDs in both arms (Arm B's input is a strict subset of Arm A's). Primary
+  population = confirmations with `order_placed_ts` (== `model1_available_ts`) strictly before
+  13:00 NY. Boundary cohort = exactly at 13:00 NY (reported separately; expected to reconcile
+  against `raza-crt-candle2-9am/docs/07-08`'s own 232-confirmed/119-filled finding, since for that
+  cohort the confirming bar IS the H4 candle's own last bar).
+- **S4** — Preserve original sweep-direction treatment (no sweep_side filter), causal-only
+  information (reference candle + confirming bar close, both already known at confirmation).
+- **S5** — Primary metric: paired net R per original eligible confirmation (B - A), identical
+  denominator, 0 for rejected/skipped/unfilled, open trades censored and reported separately.
+- **S6** — Verify A reproduces the published D3/C2 9AM baseline (3,311 confirmed / 1,806 candidates
+  / 1,427 filled / 1,424 closed / 3 open) before interpreting B; reconcile by stable_id/order/fill
+  times/outcomes against `audit/2026-11-17-causal-lookahead-audit/trades_d3_c2_2015plus_run2.csv`
+  (filtered to `model=="9am"`). Check whether B's pre-dedup filtering changes which signal wins a
+  dedup-key collision in A vs B.
+- **S7** — Report: funnel/net-R/win-rate per arm; paired decomposition (losses avoided, gains
+  forgone) in counts and R; by-instrument breakdown; 95% CI on the primary paired difference via
+  block bootstrap, blocks = whole NY trading dates pooled across all 3 instruments (reuse
+  `research/loss-pattern-discovery/stats/bootstrap.py::block_bootstrap_paired_diff_ci` unmodified,
+  custom block key = NY date only). Boundary cohort kept separate from the headline result. Two
+  price/time traces (one both-arms-accepted, one A-only), selected by a rule fixed before
+  inspecting returns.
+- **S8** — Keep amendment/implementation/tests/report inside `research/raza-9am-intrabar-model1/`;
+  preserve published baselines/production detector/scanner/charters/human pilot untouched; run
+  tests + lint-imports; commit + push to `origin/research/loss-pattern-discovery`.
+
+## Tasks
+
+- [x] T1 — route: inline. Verify checkout (clean, pinned at `280c6d5`), confirm target dir absent.
+  DONE, see L1.
+- [x] T2 — route: delegated (Mapping trigger: pipeline tracing exceeded inline budget). Map the
+  D3/C2 9AM pipeline (signal IDs, confirmation-bar semantics, window cutoffs, candidate/fill/trade
+  chain, ledger shape, published-baseline provenance). DONE, see L1/L2 — found
+  `raza-crt-candle2-9am` sibling experiment already answers the 232/119 citation directly.
+- [ ] T3 — route: inline. Write protocol doc, commit alone.
+- [ ] T4 — route: inline. Failing tests first (close-gate classification, cohort split, dedup
+  interaction check, reconciliation join).
+- [ ] T5 — route: inline. Implement pipeline (Arm A/B, reconcile, report scaffolding), make tests
+  pass, run full suite + lint-imports.
+- [ ] T6 — route: inline (same one-process-per-symbol pattern as prior experiments; no independent-
+  unit reason fires). Full-history run, 3 symbols.
+- [ ] T7 — route: inline. Reconciliation against published D3/C2 baseline + real ledger.
+- [ ] T8 — route: inline. Report (funnel, decomposition, bootstrap CI, traces), commit, push.
+
+## Log
+
+- **L1** (2026-11-29) — User's original request verbatim: see conversation turn requesting a new,
+  separate experiment `research/raza-9am-intrabar-model1/` testing a confirming-M15-bar-close gate
+  against the D3/C2 9AM control, checkpoint `280c6d5`.
+  - Verified worktree: clean, `HEAD == origin == 280c6d5`. Target directory absent.
+  - Delegated a read-only explorer to map the D3/C2 9AM pipeline (signal IDs, confirmation-bar
+    semantics, 11:00/13:00 NY cutoffs, candidate/fill/trade chain, ledger shape). Found: published
+    baseline (3,311/1,806/1,427/1,424/3) is NOT reproducible from `run_d1_d2_d3.py`'s own committed
+    CSVs alone (per-model split requires `funnel_reconstruction.py`'s separate reconstruction, since
+    `process_arm` pools 1am+9am before writing); confirmed present in
+    `research/raza-crt-candle2-9am/artifacts/raza_9am_funnel_and_outcome_report.json` and
+    `docs/02-results-and-report.md:32`.
+  - Independently read `research/raza-crt-candle2-9am/docs/{01,02,05,06,07,08}` and
+    `raza_extract/reference_candle_classification.py` directly: this sibling experiment's own
+    "thirteen-oclock" unit (`docs/07`/`docs/08`) is EXACTLY this task's own boundary cohort
+    (232 confirmed pooled = 72 EURUSD + 81 USDCAD + 79 AUDUSD, 119 filled) — for a confirmation
+    resolving exactly at 13:00 NY, the confirming M15 bar IS the current H4 candle's own last bar,
+    so "confirming-bar close" and "H4 candle's own final close" (what `docs/07/08` gates on) are the
+    identical value. This task's own primary population (confirmations strictly BEFORE 13:00) is the
+    genuinely new question: the H4 candle isn't closed yet at confirmation time for those, but the
+    confirming bar's OWN close already is — resolving the causality gap `docs/05`'s correction
+    identified ("a prospective rule... requires one only for the ~92% that resolve strictly before
+    13:00").
+  - Read `run_d1_d2_d3.py` (`run_d_c2`, exact signature), `causal_anchor_v2.py` (`new_9am_window_fns`
+    = [09:00, 13:00] NY exactly; `activation_window_open/close_ts` = 11:00 NY activation cutoff,
+    injected by the caller), `backtest/population.py` (`build_stage6_population`, `_dedup` keys on
+    `(anchor_index, direction, entry_price, entry_type)`, lowest `origin_index` wins), `backtest/
+    candidate.py`, `extract/from_causal_lookahead_audit.py` (ledger extractor,
+    `trades_d3_c2_2015plus_run2.csv`, columns incl. `stable_id`/`model`/`order_placed_ts`/
+    `entry_timestamp_broker`/`outcome`/`r_multiple`), `extract/model1_rejection_diagnostics.py`
+    (`run_d_c2_instrumented`, `_window_open_ts_from_stable_id`), `detector/backtest/simulate.py`
+    (`Trade`, `_fill_sides`), `detector/entries/model1.py` (`Model1Signal.signal_id` format),
+    `detector/alignment/htf_ltf.py` (`AlignedSignal`), `detector/backtest/levels.py` (`entry_price`
+    public, needed for the dedup-interaction check without touching private population internals).
+  - Confirmed every D3/C2-confirmed 9AM signal has `aligned="aligned"` (hardcoded) and a non-None
+    `key_level` by construction, and `status==CONFIRMED` implies `retest_index is not None` and
+    `confirmation_type=="purge_engulf"` always (never `"fvg_fill"`) — so `_population_cuts` never
+    excludes a D3/C2 confirmed signal; every one of the 3,311 reaches dedup directly, simplifying
+    the dedup-interaction check to comparing `(anchor_index, direction, entry_price, entry_type)`
+    (computed via the public `backtest.levels.entry_price`) group winners between Arm A's full input
+    and Arm B's filtered input, with no private-function imports needed.
+  - Confirmed reusable bootstrap primitive: `research/loss-pattern-discovery/stats/
+    bootstrap.py::block_bootstrap_paired_diff_ci` already does exactly "resample whole blocks of
+    matched (A, B) pairs" — reuse unmodified, passing a custom `block=(ny_date_iso,)` key (not the
+    module's own per-instrument `block_key`) to match the user's explicit "whole NY trading dates
+    with all three instruments together" blocking requirement (same convention
+    `raza-crt-candle2-9am/docs/07` already used for its own analogous 13:00 cohort).
+  - Next: T3 (protocol doc).
