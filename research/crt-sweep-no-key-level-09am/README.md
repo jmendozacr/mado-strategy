@@ -10,7 +10,14 @@ also runs.
 
 ## Status
 
-Protocol pre-registered, `docs/01-protocol.md`, before any outcome is computed.
+Complete. `docs/01-protocol.md` (pre-registered before any outcome), `docs/02-results.md`
+(real-data results, both the standalone experiment and the paired 2D/3D amendment).
+
+Headline: standalone no-key-level recipe, 246 closed trades pooled (2015+, EURUSD/USDCAD/AUDUSD),
+net +43.53R, 41.1% win rate — carried by EURUSD/AUDUSD, not stable year-over-year. The key-level
+requirement's own incremental effect is explicitly **not identified** (no comparator holds the
+rest of the sequence constant). The 2D/3D bias-fallback amendment adds 2,869 sessions at a point
+estimate of +8.64R, but the paired bootstrap CI straddles zero.
 
 ## Layout
 

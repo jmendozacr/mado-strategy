@@ -36,23 +36,32 @@ labs.
 
 ## Tasks
 
-- [ ] T1 (S1-S9) — pre-register protocol. Route: inline. **DONE** — `docs/01-protocol.md`
-  committed before any outcome code runs.
-- [ ] T2 (S1-S9) — synthetic unit tests (worked examples: Enter/Wait/Discard/Expired/
-  RR-floor-rejected/1300-boundary-confirmation/missing-data/no-sweep), fixed before real data.
-  Route: inline.
-- [ ] T3 (S1-S9) — implement `nkl/` pipeline (reusing `raza_h4fvg`/`detector`/`causal_intrabar`
+- [x] T1 (S1-S9) — pre-register protocol. Route: inline. **DONE** — `docs/01-protocol.md`
+  committed before any outcome code runs (`021d330`).
+- [x] T2 (S1-S9) — synthetic unit tests (worked examples: Enter/Expired/RR-floor-rejected/
+  1300-boundary-confirmation/missing-data/no-sweep/equal-touch), fixed before real data. Route:
+  inline. **DONE** — 20 tests, `40f256a`.
+- [x] T3 (S1-S9) — implement `nkl/` pipeline (reusing `raza_h4fvg`/`detector`/`causal_intrabar`
   functions unmodified per the protocol's "Reused, unmodified" list) until T2's synthetic tests
-  pass. Route: inline.
-- [ ] T4 (S1-S9) — run on real EURUSD/USDCAD/AUDUSD data, full available history. Route: inline.
-- [ ] T5 (S10-S14) — implement 2D/3D construction + Version A/B, with S14's identity-preservation
-  check. Route: inline.
-- [ ] T6 (S10-S14) — run Version A/B on the same three instruments; paired bootstrap. Route:
-  inline.
-- [ ] T7 — write `docs/02-results.md`: funnel by instrument/year, standalone metrics (S8),
+  pass. Route: inline. **DONE** — `40f256a`.
+- [x] T4 (S1-S9) — run on real EURUSD/USDCAD/AUDUSD data, full available history from
+  2015-01-01. Route: inline. **DONE** — background runs, all 3 symbols, `s14_identity_violations:
+  0` on each; artifacts gitignored (regenerable, 3.8MB/symbol).
+- [x] T5 (S10-S14) — implement 2D/3D construction + Version A/B, with S14's identity-preservation
+  check. Route: inline. **DONE** — `nkl/bias_htf.py`, `b7d0d19`.
+- [x] T6 (S10-S14) — run Version A/B on the same three instruments; paired bootstrap. Route:
+  inline. **DONE** — 0 identity violations across 2,943 directional-1D sessions; point estimate
+  B-A = +8.64R, 95% date-block bootstrap CI [-39.28, +57.39] (straddles zero).
+- [x] T7 — write `docs/02-results.md`: funnel by instrument/year, standalone metrics (S8),
   key-level non-identification statement, 2D/3D paired comparison (S13-S14), and the two closing
-  questions the user asked (standalone performance; what this establishes about the key-level
-  rule's own contribution).
+  questions the user asked. Route: inline. **DONE**.
+
+**Closed.** Standalone (Version A): 246 closed trades (2.6% of 9,288 scheduled sessions), net
++43.53R, +0.177R/trade, 41.1% win rate, 19.81R max drawdown — carried by EURUSD/AUDUSD, USDCAD
+near breakeven, not stable year-over-year (2023: -16.48R). Key-level incremental effect: NOT
+identified (no sequence-held-constant comparator exists; stated explicitly, not asserted).
+2D/3D bias fallback (Version B): adds 2,869 sessions (243 trading), point estimate +8.64R, but
+the paired bootstrap CI straddles zero — not distinguishable from no effect on this sample.
 
 ## Log
 
