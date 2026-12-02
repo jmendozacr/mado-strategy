@@ -13,11 +13,11 @@ Complete. `docs/01-protocol.md` (pre-registered before any outcome), `docs/02-re
 (real-data results).
 
 Headline: Arm A reconciled exactly against the published no-key-level artifact (246 closed
-trades, +43.53R, every substantive field byte-identical). The rolling rule reads neutral while a
-persistent CRT is actually still live on 12.3% of sessions. But the paired trading-effect evidence
-is negative, not inconclusive: net R falls from +43.53R (Arm A) to +0.53R (Arm B), and both the
-full-population and unambiguous-subset 95% paired-bootstrap confidence intervals for B-A
-(-42.99R and -54.87R respectively) lie entirely below zero.
+trades, +43.53R, every substantive field byte-identical). The two bias definitions disagree on
+12.3% of all compared sessions (18.1% of the rolling rule's own neutral sessions). But the paired
+trading-effect evidence is negative, not inconclusive: net R falls from +43.53R (Arm A) to +0.53R
+(Arm B), and both the full-population and unambiguous-subset 95% paired-bootstrap confidence
+intervals for B-A (-42.99R and -53.65R respectively) lie entirely below zero.
 
 ## Layout
 

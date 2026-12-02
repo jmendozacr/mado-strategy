@@ -52,12 +52,22 @@ inventing a "newest wins" selection, per the user's explicit instruction.
   trade, 5 sampled and charted (`80cb279`).
 - [x] T8 (S10) — paired comparison: primary metric + unambiguous-subset metric, date-block
   bootstrap, shared/added/removed/changed trade breakdown, totals by instrument/year. Route:
-  inline. **DONE** — point estimate B-A = -42.99R (full population), -54.87R (unambiguous
-  subset); both 95% CIs exclude zero.
-- [x] T9 — write `docs/02-results.md` with the two closing questions. Route: inline. **DONE**.
+  inline. **DONE** — point estimate B-A = -42.99R (full population), -53.65R (unambiguous
+  subset, corrected T10); both 95% CIs exclude zero.
+- [x] T9 — write `docs/02-results.md` with the two closing questions. Route: inline. **DONE**
+  (corrected, T10).
+- [x] T10 (post-publication correction) — `common_evaluable_sessions`'s unambiguous subset
+  excluded only `CRT_DIRECTION_CONFLICT`, missing the `state_uncertain` exclusion S10 also
+  requires. Fixed (regression test added), artifact regenerated, report corrected: unambiguous
+  subset is 8,594 sessions (was 8,665), point estimate -53.65R (was -54.87R), 95% CI
+  [-93.59, -12.14] (was [-94.66, -12.61]) — substantive conclusion unchanged. Added by-outcome
+  breakdowns of the 59 removed and 113 added sessions; reported the classification-change count
+  against both denominators (12.3% of 9,115 / 18.1% of 6,194), reframed as a disagreement between
+  bias definitions rather than an error. Every other number re-checked against its own table and
+  reproduced exactly. Route: inline. **DONE** (`7a11f93`).
 
-**Closed.** Persisting the 1D CRT bias classifies 12.3% of previously-neutral sessions as
-directional (answering "how often the rolling rule missed a still-live CRT"), but the paired
+**Closed.** Persisting the 1D CRT bias disagrees with the rolling rule's neutral/directional read
+on 12.3% of compared sessions (18.1% of the rolling rule's own neutral sessions), but the paired
 trading-effect evidence is negative and reasonably well identified: both the full-population and
 unambiguous-subset 95% CIs for B-A lie entirely below zero. Net R falls from +43.53R to +0.53R,
 win rate from 41.1% to 36.1%, drawdown rises from 19.81R to 21.83R — driven by 113 new
