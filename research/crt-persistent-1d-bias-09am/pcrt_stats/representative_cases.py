@@ -9,6 +9,7 @@ from __future__ import annotations
 import bisect
 import json
 import sys
+from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -63,7 +64,7 @@ def find_persistence_enables_setup() -> dict | None:
         for day_key, rec in sessions.items():
             a, b = rec["arm_a"], rec["arm_b"]
             if a["daily_bias"] is None and b["outcome"] == "ENTERED":
-                supporting = [c for c in crts if c.crt_id in b["live_crt_ids"]]
+                supporting = [asdict(c) for c in crts if c.crt_id in b["live_crt_ids"]]
                 return {"symbol": symbol, "date": day_key, "record": rec, "supporting_crts": supporting}
     return None
 
@@ -74,7 +75,7 @@ def find_intraday_touch_prevents_confirmation() -> dict | None:
         for day_key, rec in sessions.items():
             if rec["arm_b"]["outcome"] == "CRT_RESOLVED_BEFORE_CONFIRMATION":
                 live_ids = rec["arm_b"]["live_crt_ids"]
-                supporting = [c for c in crts if c.crt_id in live_ids]
+                supporting = [asdict(c) for c in crts if c.crt_id in live_ids]
                 return {"symbol": symbol, "date": day_key, "record": rec, "supporting_crts": supporting}
     return None
 

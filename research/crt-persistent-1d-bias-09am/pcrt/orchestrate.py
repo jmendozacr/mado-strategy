@@ -84,6 +84,7 @@ def run_symbol(symbol: str, start_date=START_DATE, end_date=None) -> dict:
         bias_1d = daily_bias_for_session(m15_timestamps, m15.candles, current_day)
         outcome_a = evaluate_session_arm_a(
             m15, current_open_ts, bias_1d.bias, bias_1d.reason, config, swings, indices,
+            bias_source="1d" if bias_1d.bias is not None else None,
         )
         outcome_b = evaluate_session_arm_b(m15, current_open_ts, crts, k_0900, config, swings, indices)
 

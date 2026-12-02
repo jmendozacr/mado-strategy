@@ -98,7 +98,24 @@ def main() -> None:
             charts_dir / "intraday_touch_prevents_confirmation.png", hlines,
         )
 
-    for i, conflict in enumerate(cases.get("conflicts_that_would_change_the_trade", [])):
+    # 72 such conflicts were found in the real run -- too many to chart
+    # individually and review; the full dated list is reported in
+    # docs/02-results.md, and only a representative sample (one per
+    # instrument plus two more) is rendered here.
+    conflicts = cases.get("conflicts_that_would_change_the_trade", [])
+    seen_symbols: set[str] = set()
+    sample = []
+    for c in conflicts:
+        if c["symbol"] not in seen_symbols:
+            sample.append(c)
+            seen_symbols.add(c["symbol"])
+    for c in conflicts:
+        if len(sample) >= 5:
+            break
+        if c not in sample:
+            sample.append(c)
+
+    for i, conflict in enumerate(sample):
         render_case_chart(
             conflict["symbol"], conflict["date"], "competing CRTs -- choice would change the trade",
             charts_dir / f"conflict_changes_trade_{i}.png", {},
