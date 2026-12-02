@@ -10,7 +10,16 @@ fidelity checks against Josué's own reviewed replays.
 
 ## Status
 
-Protocol pre-registered, `docs/01-protocol.md`, before any outcome is computed.
+Complete. See `docs/02-results.md` for the full report.
+
+**Headline**: both of Josué's two reviewed zones were reproduced exactly by the mechanical rule
+(S8), after catching and fixing a real D1 close-timestamp bug via that same check. Requiring a
+fresh touch of one of the two selected zones removed 250 of Control's 300 filled trades
+(+12.88R it would otherwise have kept) and added none, keeping only 50 trades that performed
+markedly worse on their own (-12.34R net, 30% win rate) — concentrated almost entirely in EURUSD
+(17 kept trades, 1 win). Paired point estimate: **-12.88R** (95% bootstrap CI [-65.36R, +37.65R],
+does not exclude zero). The five-session age limit, not location eligibility or zone selection,
+is by far the biggest driver of this rule's selectivity (99.6% -> 43.0% pass rate on its own).
 
 ## Layout
 
