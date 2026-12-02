@@ -1,0 +1,4952 @@
+{
+  "exploratory": true,
+  "source_files": {
+    "D1": "D:\\Josu\u00e9\\Desktop\\data\\EURUSD_D1_200305050000_202611120000.csv",
+    "H4": "D:\\Josu\u00e9\\Desktop\\data\\EURUSD_H4_200305050000_202611122000.csv",
+    "M15": "D:\\Josu\u00e9\\Desktop\\data\\EURUSD_M15_200305042100_202611122345.csv"
+  },
+  "source_sha256": {
+    "D1": "ac13961b6bdcee5f0d80531be3cbe25268a0d7f0f8dd75f062fbbfb1aa313300",
+    "H4": "09f3bf873ca0ba251ffdc26dcf3902da18baf7eb2a508e011447e515891b7b10",
+    "M15": "3cbc6b894edfdee9bcd6f036a378efd46c86d5c79400e62480d74ef607f6dcb5"
+  },
+  "counts": {
+    "D1": 7361,
+    "H4": 37969,
+    "M15": 587607
+  },
+  "splits": {
+    "train": [
+      2003,
+      2015
+    ],
+    "validation": [
+      2016,
+      2021
+    ],
+    "test": [
+      2022,
+      2026
+    ]
+  },
+  "cost_scenarios_roundtrip_pips": [
+    0.9,
+    1.3,
+    2.0
+  ],
+  "financing_pips_per_midnight": {
+    "long": 0.2,
+    "short": 0.3
+  },
+  "bootstrap": {
+    "resamples_95pct": 500,
+    "resamples_adjusted_test": 5000,
+    "block_trades": 20,
+    "seed": 20261202,
+    "adjustment": "Bonferroni 0.05 / 6 for H1, H2, H4, H5, and two D1 baselines"
+  },
+  "results": {
+    "H1": {
+      "0.9": {
+        "train": {
+          "trades": 2331,
+          "first_entry": "2003-05-05",
+          "last_exit": "2015-12-29",
+          "gross_pips": -3207.2,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 1.6,
+          "net_pips": -5306.7,
+          "mean_net_pips": -2.2766,
+          "win_rate": 0.2797,
+          "max_drawdown_pips": 5312.5,
+          "exits": {
+            "stop": 1679,
+            "target": 646,
+            "time": 6
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -3.0775,
+            -1.5583
+          ]
+        },
+        "validation": {
+          "trades": 1096,
+          "first_entry": "2016-01-04",
+          "last_exit": "2021-12-31",
+          "gross_pips": -880.0,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 0.0,
+          "net_pips": -1866.4,
+          "mean_net_pips": -1.7029,
+          "win_rate": 0.2956,
+          "max_drawdown_pips": 1876.9,
+          "exits": {
+            "stop": 772,
+            "target": 324,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.3302,
+            -1.0981
+          ]
+        },
+        "test": {
+          "trades": 930,
+          "first_entry": "2022-01-03",
+          "last_exit": "2026-11-12",
+          "gross_pips": -412.3,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 0.0,
+          "net_pips": -1249.3,
+          "mean_net_pips": -1.3433,
+          "win_rate": 0.2839,
+          "max_drawdown_pips": 1310.3,
+          "exits": {
+            "stop": 666,
+            "target": 264,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.0513,
+            -0.5248
+          ]
+        }
+      },
+      "1.3": {
+        "train": {
+          "trades": 2331,
+          "first_entry": "2003-05-05",
+          "last_exit": "2015-12-29",
+          "gross_pips": -3207.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.6,
+          "net_pips": -6239.1,
+          "mean_net_pips": -2.6766,
+          "win_rate": 0.2797,
+          "max_drawdown_pips": 6243.3,
+          "exits": {
+            "stop": 1679,
+            "target": 646,
+            "time": 6
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -3.4775,
+            -1.9583
+          ]
+        },
+        "validation": {
+          "trades": 1096,
+          "first_entry": "2016-01-04",
+          "last_exit": "2021-12-31",
+          "gross_pips": -880.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -2304.8,
+          "mean_net_pips": -2.1029,
+          "win_rate": 0.2956,
+          "max_drawdown_pips": 2308.5,
+          "exits": {
+            "stop": 772,
+            "target": 324,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.7302,
+            -1.4981
+          ]
+        },
+        "test": {
+          "trades": 930,
+          "first_entry": "2022-01-03",
+          "last_exit": "2026-11-12",
+          "gross_pips": -412.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -1621.3,
+          "mean_net_pips": -1.7433,
+          "win_rate": 0.2839,
+          "max_drawdown_pips": 1671.9,
+          "exits": {
+            "stop": 666,
+            "target": 264,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.4557,
+            -0.9077
+          ],
+          "mean_net_pips_block_bootstrap_99_17pct": [
+            -2.6628,
+            -0.5949
+          ]
+        }
+      },
+      "2.0": {
+        "train": {
+          "trades": 2331,
+          "first_entry": "2003-05-05",
+          "last_exit": "2015-12-29",
+          "gross_pips": -3207.2,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 1.6,
+          "net_pips": -7870.8,
+          "mean_net_pips": -3.3766,
+          "win_rate": 0.2797,
+          "max_drawdown_pips": 7872.2,
+          "exits": {
+            "stop": 1679,
+            "target": 646,
+            "time": 6
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.1775,
+            -2.6583
+          ]
+        },
+        "validation": {
+          "trades": 1096,
+          "first_entry": "2016-01-04",
+          "last_exit": "2021-12-31",
+          "gross_pips": -880.0,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 0.0,
+          "net_pips": -3072.0,
+          "mean_net_pips": -2.8029,
+          "win_rate": 0.2956,
+          "max_drawdown_pips": 3072.9,
+          "exits": {
+            "stop": 772,
+            "target": 324,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -3.4302,
+            -2.1981
+          ]
+        },
+        "test": {
+          "trades": 930,
+          "first_entry": "2022-01-03",
+          "last_exit": "2026-11-12",
+          "gross_pips": -412.3,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 0.0,
+          "net_pips": -2272.3,
+          "mean_net_pips": -2.4433,
+          "win_rate": 0.2839,
+          "max_drawdown_pips": 2304.7,
+          "exits": {
+            "stop": 666,
+            "target": 264,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -3.1513,
+            -1.6248
+          ]
+        }
+      },
+      "yearly_base": {
+        "2003": {
+          "trades": 105,
+          "first_entry": "2003-05-05",
+          "last_exit": "2003-12-31",
+          "gross_pips": -471.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -607.8,
+          "mean_net_pips": -5.7886,
+          "win_rate": 0.181,
+          "max_drawdown_pips": 632.9,
+          "exits": {
+            "stop": 86,
+            "target": 19,
+            "time": 0
+          }
+        },
+        "2004": {
+          "trades": 185,
+          "first_entry": "2004-01-05",
+          "last_exit": "2004-12-31",
+          "gross_pips": -174.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.2,
+          "net_pips": -415.6,
+          "mean_net_pips": -2.2465,
+          "win_rate": 0.2595,
+          "max_drawdown_pips": 559.4,
+          "exits": {
+            "stop": 137,
+            "target": 47,
+            "time": 1
+          }
+        },
+        "2005": {
+          "trades": 172,
+          "first_entry": "2005-01-03",
+          "last_exit": "2005-12-30",
+          "gross_pips": -44.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -268.3,
+          "mean_net_pips": -1.5599,
+          "win_rate": 0.3081,
+          "max_drawdown_pips": 444.0,
+          "exits": {
+            "stop": 119,
+            "target": 53,
+            "time": 0
+          }
+        },
+        "2006": {
+          "trades": 159,
+          "first_entry": "2006-01-03",
+          "last_exit": "2006-12-29",
+          "gross_pips": -204.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -410.7,
+          "mean_net_pips": -2.583,
+          "win_rate": 0.2579,
+          "max_drawdown_pips": 481.8,
+          "exits": {
+            "stop": 118,
+            "target": 41,
+            "time": 0
+          }
+        },
+        "2007": {
+          "trades": 155,
+          "first_entry": "2007-01-02",
+          "last_exit": "2007-12-31",
+          "gross_pips": -32.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.4,
+          "net_pips": -234.8,
+          "mean_net_pips": -1.5148,
+          "win_rate": 0.2968,
+          "max_drawdown_pips": 348.0,
+          "exits": {
+            "stop": 109,
+            "target": 45,
+            "time": 1
+          }
+        },
+        "2008": {
+          "trades": 192,
+          "first_entry": "2008-01-02",
+          "last_exit": "2008-12-30",
+          "gross_pips": -24.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.3,
+          "net_pips": -274.0,
+          "mean_net_pips": -1.4271,
+          "win_rate": 0.3229,
+          "max_drawdown_pips": 618.5,
+          "exits": {
+            "stop": 130,
+            "target": 61,
+            "time": 1
+          }
+        },
+        "2009": {
+          "trades": 211,
+          "first_entry": "2009-01-02",
+          "last_exit": "2009-12-31",
+          "gross_pips": -485.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -759.7,
+          "mean_net_pips": -3.6005,
+          "win_rate": 0.2749,
+          "max_drawdown_pips": 1207.9,
+          "exits": {
+            "stop": 153,
+            "target": 58,
+            "time": 0
+          }
+        },
+        "2010": {
+          "trades": 204,
+          "first_entry": "2010-01-04",
+          "last_exit": "2010-12-31",
+          "gross_pips": -209.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.2,
+          "net_pips": -475.2,
+          "mean_net_pips": -2.3294,
+          "win_rate": 0.299,
+          "max_drawdown_pips": 607.9,
+          "exits": {
+            "stop": 143,
+            "target": 60,
+            "time": 1
+          }
+        },
+        "2011": {
+          "trades": 208,
+          "first_entry": "2011-01-03",
+          "last_exit": "2011-12-29",
+          "gross_pips": -497.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.2,
+          "net_pips": -768.4,
+          "mean_net_pips": -3.6942,
+          "win_rate": 0.2644,
+          "max_drawdown_pips": 832.6,
+          "exits": {
+            "stop": 153,
+            "target": 54,
+            "time": 1
+          }
+        },
+        "2012": {
+          "trades": 200,
+          "first_entry": "2012-01-02",
+          "last_exit": "2012-12-31",
+          "gross_pips": -352.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -612.2,
+          "mean_net_pips": -3.061,
+          "win_rate": 0.3,
+          "max_drawdown_pips": 688.2,
+          "exits": {
+            "stop": 140,
+            "target": 60,
+            "time": 0
+          }
+        },
+        "2013": {
+          "trades": 173,
+          "first_entry": "2013-01-02",
+          "last_exit": "2013-12-30",
+          "gross_pips": -209.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -434.0,
+          "mean_net_pips": -2.5087,
+          "win_rate": 0.2948,
+          "max_drawdown_pips": 501.5,
+          "exits": {
+            "stop": 122,
+            "target": 51,
+            "time": 0
+          }
+        },
+        "2014": {
+          "trades": 168,
+          "first_entry": "2014-01-06",
+          "last_exit": "2014-12-31",
+          "gross_pips": -221.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -439.5,
+          "mean_net_pips": -2.6161,
+          "win_rate": 0.2679,
+          "max_drawdown_pips": 451.7,
+          "exits": {
+            "stop": 123,
+            "target": 45,
+            "time": 0
+          }
+        },
+        "2015": {
+          "trades": 199,
+          "first_entry": "2015-01-02",
+          "last_exit": "2015-12-29",
+          "gross_pips": -279.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.3,
+          "net_pips": -538.9,
+          "mean_net_pips": -2.708,
+          "win_rate": 0.2663,
+          "max_drawdown_pips": 647.1,
+          "exits": {
+            "stop": 146,
+            "target": 52,
+            "time": 1
+          }
+        },
+        "2016": {
+          "trades": 206,
+          "first_entry": "2016-01-04",
+          "last_exit": "2016-12-29",
+          "gross_pips": -635.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -903.7,
+          "mean_net_pips": -4.3869,
+          "win_rate": 0.233,
+          "max_drawdown_pips": 910.3,
+          "exits": {
+            "stop": 158,
+            "target": 48,
+            "time": 0
+          }
+        },
+        "2017": {
+          "trades": 176,
+          "first_entry": "2017-01-03",
+          "last_exit": "2017-12-28",
+          "gross_pips": -42.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -271.6,
+          "mean_net_pips": -1.5432,
+          "win_rate": 0.3011,
+          "max_drawdown_pips": 315.5,
+          "exits": {
+            "stop": 123,
+            "target": 53,
+            "time": 0
+          }
+        },
+        "2018": {
+          "trades": 192,
+          "first_entry": "2018-01-02",
+          "last_exit": "2018-12-31",
+          "gross_pips": -105.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -355.2,
+          "mean_net_pips": -1.85,
+          "win_rate": 0.3125,
+          "max_drawdown_pips": 397.4,
+          "exits": {
+            "stop": 132,
+            "target": 60,
+            "time": 0
+          }
+        },
+        "2019": {
+          "trades": 142,
+          "first_entry": "2019-01-02",
+          "last_exit": "2019-12-31",
+          "gross_pips": -43.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -227.9,
+          "mean_net_pips": -1.6049,
+          "win_rate": 0.2958,
+          "max_drawdown_pips": 268.3,
+          "exits": {
+            "stop": 100,
+            "target": 42,
+            "time": 0
+          }
+        },
+        "2020": {
+          "trades": 192,
+          "first_entry": "2020-01-02",
+          "last_exit": "2020-12-30",
+          "gross_pips": 54.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -195.2,
+          "mean_net_pips": -1.0167,
+          "win_rate": 0.3229,
+          "max_drawdown_pips": 293.0,
+          "exits": {
+            "stop": 130,
+            "target": 62,
+            "time": 0
+          }
+        },
+        "2021": {
+          "trades": 188,
+          "first_entry": "2021-01-05",
+          "last_exit": "2021-12-31",
+          "gross_pips": -106.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -351.2,
+          "mean_net_pips": -1.8681,
+          "win_rate": 0.3138,
+          "max_drawdown_pips": 365.7,
+          "exits": {
+            "stop": 129,
+            "target": 59,
+            "time": 0
+          }
+        },
+        "2022": {
+          "trades": 209,
+          "first_entry": "2022-01-03",
+          "last_exit": "2022-12-30",
+          "gross_pips": -257.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -529.3,
+          "mean_net_pips": -2.5325,
+          "win_rate": 0.3014,
+          "max_drawdown_pips": 556.2,
+          "exits": {
+            "stop": 146,
+            "target": 63,
+            "time": 0
+          }
+        },
+        "2023": {
+          "trades": 198,
+          "first_entry": "2023-01-05",
+          "last_exit": "2023-12-29",
+          "gross_pips": -219.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -477.1,
+          "mean_net_pips": -2.4096,
+          "win_rate": 0.2727,
+          "max_drawdown_pips": 484.7,
+          "exits": {
+            "stop": 144,
+            "target": 54,
+            "time": 0
+          }
+        },
+        "2024": {
+          "trades": 164,
+          "first_entry": "2024-01-02",
+          "last_exit": "2024-12-31",
+          "gross_pips": -186.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -399.4,
+          "mean_net_pips": -2.4354,
+          "win_rate": 0.25,
+          "max_drawdown_pips": 407.2,
+          "exits": {
+            "stop": 123,
+            "target": 41,
+            "time": 0
+          }
+        },
+        "2025": {
+          "trades": 201,
+          "first_entry": "2025-01-02",
+          "last_exit": "2025-12-31",
+          "gross_pips": 261.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -0.0,
+          "mean_net_pips": -0.0,
+          "win_rate": 0.3085,
+          "max_drawdown_pips": 250.7,
+          "exits": {
+            "stop": 139,
+            "target": 62,
+            "time": 0
+          }
+        },
+        "2026": {
+          "trades": 158,
+          "first_entry": "2026-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": -10.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -215.5,
+          "mean_net_pips": -1.3639,
+          "win_rate": 0.2785,
+          "max_drawdown_pips": 254.3,
+          "exits": {
+            "stop": 114,
+            "target": 44,
+            "time": 0
+          }
+        }
+      },
+      "regime_base": {
+        "warmup": {
+          "trades": 101,
+          "first_entry": "2003-05-07",
+          "last_exit": "2003-12-19",
+          "gross_pips": -489.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.0,
+          "net_pips": -621.0,
+          "mean_net_pips": -6.1485,
+          "win_rate": 0.1683,
+          "max_drawdown_pips": 621.0,
+          "exits": {
+            "stop": 84,
+            "target": 17,
+            "time": 0
+          }
+        },
+        "up": {
+          "trades": 1193,
+          "first_entry": "2003-12-26",
+          "last_exit": "2025-11-28",
+          "gross_pips": -1484.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.6,
+          "net_pips": -3035.7,
+          "mean_net_pips": -2.5446,
+          "win_rate": 0.2833,
+          "max_drawdown_pips": 3166.1,
+          "exits": {
+            "stop": 855,
+            "target": 336,
+            "time": 2
+          }
+        },
+        "range": {
+          "trades": 2089,
+          "first_entry": "2004-01-20",
+          "last_exit": "2026-11-12",
+          "gross_pips": -1372.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.7,
+          "net_pips": -4088.8,
+          "mean_net_pips": -1.9573,
+          "win_rate": 0.2843,
+          "max_drawdown_pips": 4311.2,
+          "exits": {
+            "stop": 1495,
+            "target": 591,
+            "time": 3
+          }
+        },
+        "down": {
+          "trades": 973,
+          "first_entry": "2004-08-26",
+          "last_exit": "2026-10-14",
+          "gross_pips": -1150.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.3,
+          "net_pips": -2415.5,
+          "mean_net_pips": -2.4825,
+          "win_rate": 0.2991,
+          "max_drawdown_pips": 2511.3,
+          "exits": {
+            "stop": 682,
+            "target": 290,
+            "time": 1
+          }
+        }
+      }
+    },
+    "H2": {
+      "0.9": {
+        "train": {
+          "trades": 510,
+          "first_entry": "2003-05-09",
+          "last_exit": "2015-12-17",
+          "gross_pips": 2566.7,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 40.9,
+          "net_pips": 2066.8,
+          "mean_net_pips": 4.0525,
+          "win_rate": 0.1804,
+          "max_drawdown_pips": 920.6,
+          "exits": {
+            "stop": 417,
+            "target": 77,
+            "time": 16
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -0.4873,
+            8.7416
+          ]
+        },
+        "validation": {
+          "trades": 218,
+          "first_entry": "2016-01-07",
+          "last_exit": "2021-12-03",
+          "gross_pips": 945.6,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 19.9,
+          "net_pips": 729.5,
+          "mean_net_pips": 3.3463,
+          "win_rate": 0.2018,
+          "max_drawdown_pips": 193.6,
+          "exits": {
+            "stop": 173,
+            "target": 29,
+            "time": 16
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            0.5725,
+            6.1445
+          ]
+        },
+        "test": {
+          "trades": 202,
+          "first_entry": "2022-01-27",
+          "last_exit": "2026-11-06",
+          "gross_pips": 286.3,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 18.4,
+          "net_pips": 86.1,
+          "mean_net_pips": 0.4262,
+          "win_rate": 0.1832,
+          "max_drawdown_pips": 443.9,
+          "exits": {
+            "stop": 165,
+            "target": 25,
+            "time": 12
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.6832,
+            5.7233
+          ]
+        }
+      },
+      "1.3": {
+        "train": {
+          "trades": 510,
+          "first_entry": "2003-05-09",
+          "last_exit": "2015-12-17",
+          "gross_pips": 2566.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 40.9,
+          "net_pips": 1862.8,
+          "mean_net_pips": 3.6525,
+          "win_rate": 0.1804,
+          "max_drawdown_pips": 947.8,
+          "exits": {
+            "stop": 417,
+            "target": 77,
+            "time": 16
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -0.8873,
+            8.3416
+          ]
+        },
+        "validation": {
+          "trades": 218,
+          "first_entry": "2016-01-07",
+          "last_exit": "2021-12-03",
+          "gross_pips": 945.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 19.9,
+          "net_pips": 642.3,
+          "mean_net_pips": 2.9463,
+          "win_rate": 0.2018,
+          "max_drawdown_pips": 214.9,
+          "exits": {
+            "stop": 173,
+            "target": 29,
+            "time": 16
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            0.1725,
+            5.7445
+          ]
+        },
+        "test": {
+          "trades": 202,
+          "first_entry": "2022-01-27",
+          "last_exit": "2026-11-06",
+          "gross_pips": 286.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 18.4,
+          "net_pips": 5.3,
+          "mean_net_pips": 0.0262,
+          "win_rate": 0.1832,
+          "max_drawdown_pips": 476.3,
+          "exits": {
+            "stop": 165,
+            "target": 25,
+            "time": 12
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.9248,
+            5.9183
+          ],
+          "mean_net_pips_block_bootstrap_99_17pct": [
+            -6.2426,
+            8.5896
+          ]
+        }
+      },
+      "2.0": {
+        "train": {
+          "trades": 510,
+          "first_entry": "2003-05-09",
+          "last_exit": "2015-12-17",
+          "gross_pips": 2566.7,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 40.9,
+          "net_pips": 1505.8,
+          "mean_net_pips": 2.9525,
+          "win_rate": 0.1804,
+          "max_drawdown_pips": 995.4,
+          "exits": {
+            "stop": 417,
+            "target": 77,
+            "time": 16
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -1.5873,
+            7.6416
+          ]
+        },
+        "validation": {
+          "trades": 218,
+          "first_entry": "2016-01-07",
+          "last_exit": "2021-12-03",
+          "gross_pips": 945.6,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 19.9,
+          "net_pips": 489.7,
+          "mean_net_pips": 2.2463,
+          "win_rate": 0.2018,
+          "max_drawdown_pips": 254.1,
+          "exits": {
+            "stop": 173,
+            "target": 29,
+            "time": 16
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -0.5275,
+            5.0445
+          ]
+        },
+        "test": {
+          "trades": 202,
+          "first_entry": "2022-01-27",
+          "last_exit": "2026-11-06",
+          "gross_pips": 286.3,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 18.4,
+          "net_pips": -136.1,
+          "mean_net_pips": -0.6738,
+          "win_rate": 0.1832,
+          "max_drawdown_pips": 533.0,
+          "exits": {
+            "stop": 165,
+            "target": 25,
+            "time": 12
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -5.7832,
+            4.6233
+          ]
+        }
+      },
+      "yearly_base": {
+        "2003": {
+          "trades": 33,
+          "first_entry": "2003-05-09",
+          "last_exit": "2003-12-31",
+          "gross_pips": 277.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.6,
+          "net_pips": 231.3,
+          "mean_net_pips": 7.0091,
+          "win_rate": 0.2424,
+          "max_drawdown_pips": 205.6,
+          "exits": {
+            "stop": 25,
+            "target": 6,
+            "time": 2
+          }
+        },
+        "2004": {
+          "trades": 31,
+          "first_entry": "2004-01-05",
+          "last_exit": "2004-12-23",
+          "gross_pips": 124.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.4,
+          "net_pips": 82.5,
+          "mean_net_pips": 2.6613,
+          "win_rate": 0.1613,
+          "max_drawdown_pips": 188.4,
+          "exits": {
+            "stop": 26,
+            "target": 5,
+            "time": 0
+          }
+        },
+        "2005": {
+          "trades": 48,
+          "first_entry": "2005-01-03",
+          "last_exit": "2005-12-26",
+          "gross_pips": 170.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.1,
+          "net_pips": 104.6,
+          "mean_net_pips": 2.1792,
+          "win_rate": 0.1875,
+          "max_drawdown_pips": 170.5,
+          "exits": {
+            "stop": 39,
+            "target": 8,
+            "time": 1
+          }
+        },
+        "2006": {
+          "trades": 44,
+          "first_entry": "2006-01-03",
+          "last_exit": "2006-12-24",
+          "gross_pips": 41.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 7.0,
+          "net_pips": -22.6,
+          "mean_net_pips": -0.5136,
+          "win_rate": 0.1818,
+          "max_drawdown_pips": 241.8,
+          "exits": {
+            "stop": 36,
+            "target": 5,
+            "time": 3
+          }
+        },
+        "2007": {
+          "trades": 38,
+          "first_entry": "2007-01-02",
+          "last_exit": "2007-12-31",
+          "gross_pips": 394.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.6,
+          "net_pips": 342.0,
+          "mean_net_pips": 9.0,
+          "win_rate": 0.2632,
+          "max_drawdown_pips": 101.2,
+          "exits": {
+            "stop": 28,
+            "target": 8,
+            "time": 2
+          }
+        },
+        "2008": {
+          "trades": 37,
+          "first_entry": "2008-01-21",
+          "last_exit": "2008-12-29",
+          "gross_pips": 760.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.8,
+          "net_pips": 708.3,
+          "mean_net_pips": 19.1432,
+          "win_rate": 0.1622,
+          "max_drawdown_pips": 325.6,
+          "exits": {
+            "stop": 31,
+            "target": 4,
+            "time": 2
+          }
+        },
+        "2009": {
+          "trades": 49,
+          "first_entry": "2009-01-02",
+          "last_exit": "2009-12-31",
+          "gross_pips": 318.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.8,
+          "net_pips": 253.1,
+          "mean_net_pips": 5.1653,
+          "win_rate": 0.1429,
+          "max_drawdown_pips": 356.6,
+          "exits": {
+            "stop": 42,
+            "target": 7,
+            "time": 0
+          }
+        },
+        "2010": {
+          "trades": 52,
+          "first_entry": "2010-01-04",
+          "last_exit": "2010-12-28",
+          "gross_pips": -436.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.7,
+          "net_pips": -506.0,
+          "mean_net_pips": -9.7308,
+          "win_rate": 0.0577,
+          "max_drawdown_pips": 641.3,
+          "exits": {
+            "stop": 49,
+            "target": 2,
+            "time": 1
+          }
+        },
+        "2011": {
+          "trades": 43,
+          "first_entry": "2011-01-05",
+          "last_exit": "2011-12-20",
+          "gross_pips": 276.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.3,
+          "net_pips": 218.5,
+          "mean_net_pips": 5.0814,
+          "win_rate": 0.2093,
+          "max_drawdown_pips": 343.3,
+          "exits": {
+            "stop": 34,
+            "target": 8,
+            "time": 1
+          }
+        },
+        "2012": {
+          "trades": 38,
+          "first_entry": "2012-01-03",
+          "last_exit": "2012-12-21",
+          "gross_pips": 328.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.5,
+          "net_pips": 275.8,
+          "mean_net_pips": 7.2579,
+          "win_rate": 0.2368,
+          "max_drawdown_pips": 187.4,
+          "exits": {
+            "stop": 29,
+            "target": 9,
+            "time": 0
+          }
+        },
+        "2013": {
+          "trades": 31,
+          "first_entry": "2013-01-02",
+          "last_exit": "2013-12-27",
+          "gross_pips": 354.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 4.4,
+          "net_pips": 310.1,
+          "mean_net_pips": 10.0032,
+          "win_rate": 0.2903,
+          "max_drawdown_pips": 169.6,
+          "exits": {
+            "stop": 21,
+            "target": 7,
+            "time": 3
+          }
+        },
+        "2014": {
+          "trades": 28,
+          "first_entry": "2014-01-15",
+          "last_exit": "2014-12-30",
+          "gross_pips": -80.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.2,
+          "net_pips": -120.0,
+          "mean_net_pips": -4.2857,
+          "win_rate": 0.1786,
+          "max_drawdown_pips": 192.0,
+          "exits": {
+            "stop": 23,
+            "target": 5,
+            "time": 0
+          }
+        },
+        "2015": {
+          "trades": 38,
+          "first_entry": "2015-01-02",
+          "last_exit": "2015-12-17",
+          "gross_pips": 37.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.5,
+          "net_pips": -14.8,
+          "mean_net_pips": -0.3895,
+          "win_rate": 0.1053,
+          "max_drawdown_pips": 250.2,
+          "exits": {
+            "stop": 34,
+            "target": 3,
+            "time": 1
+          }
+        },
+        "2016": {
+          "trades": 33,
+          "first_entry": "2016-01-07",
+          "last_exit": "2016-12-28",
+          "gross_pips": 257.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 4.4,
+          "net_pips": 209.7,
+          "mean_net_pips": 6.3545,
+          "win_rate": 0.2727,
+          "max_drawdown_pips": 98.3,
+          "exits": {
+            "stop": 24,
+            "target": 7,
+            "time": 2
+          }
+        },
+        "2017": {
+          "trades": 41,
+          "first_entry": "2017-01-05",
+          "last_exit": "2017-12-24",
+          "gross_pips": 103.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 4.4,
+          "net_pips": 45.6,
+          "mean_net_pips": 1.1122,
+          "win_rate": 0.2195,
+          "max_drawdown_pips": 160.3,
+          "exits": {
+            "stop": 31,
+            "target": 5,
+            "time": 5
+          }
+        },
+        "2018": {
+          "trades": 27,
+          "first_entry": "2018-01-19",
+          "last_exit": "2018-12-28",
+          "gross_pips": -29.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.0,
+          "net_pips": -66.4,
+          "mean_net_pips": -2.4593,
+          "win_rate": 0.1111,
+          "max_drawdown_pips": 139.0,
+          "exits": {
+            "stop": 24,
+            "target": 2,
+            "time": 1
+          }
+        },
+        "2019": {
+          "trades": 36,
+          "first_entry": "2019-01-02",
+          "last_exit": "2019-12-30",
+          "gross_pips": 118.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.8,
+          "net_pips": 69.9,
+          "mean_net_pips": 1.9417,
+          "win_rate": 0.1944,
+          "max_drawdown_pips": 115.0,
+          "exits": {
+            "stop": 29,
+            "target": 6,
+            "time": 1
+          }
+        },
+        "2020": {
+          "trades": 44,
+          "first_entry": "2020-01-13",
+          "last_exit": "2020-12-21",
+          "gross_pips": 382.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.6,
+          "net_pips": 321.3,
+          "mean_net_pips": 7.3023,
+          "win_rate": 0.1818,
+          "max_drawdown_pips": 113.3,
+          "exits": {
+            "stop": 36,
+            "target": 4,
+            "time": 4
+          }
+        },
+        "2021": {
+          "trades": 37,
+          "first_entry": "2021-01-11",
+          "last_exit": "2021-12-03",
+          "gross_pips": 114.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.7,
+          "net_pips": 62.2,
+          "mean_net_pips": 1.6811,
+          "win_rate": 0.2162,
+          "max_drawdown_pips": 102.2,
+          "exits": {
+            "stop": 29,
+            "target": 5,
+            "time": 3
+          }
+        },
+        "2022": {
+          "trades": 33,
+          "first_entry": "2022-01-27",
+          "last_exit": "2022-12-11",
+          "gross_pips": -275.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 4.9,
+          "net_pips": -323.7,
+          "mean_net_pips": -9.8091,
+          "win_rate": 0.1515,
+          "max_drawdown_pips": 417.0,
+          "exits": {
+            "stop": 28,
+            "target": 0,
+            "time": 5
+          }
+        },
+        "2023": {
+          "trades": 47,
+          "first_entry": "2023-01-09",
+          "last_exit": "2023-12-26",
+          "gross_pips": 440.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.3,
+          "net_pips": 377.0,
+          "mean_net_pips": 8.0213,
+          "win_rate": 0.2128,
+          "max_drawdown_pips": 189.2,
+          "exits": {
+            "stop": 37,
+            "target": 8,
+            "time": 2
+          }
+        },
+        "2024": {
+          "trades": 45,
+          "first_entry": "2024-01-02",
+          "last_exit": "2024-12-13",
+          "gross_pips": -254.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.8,
+          "net_pips": -315.6,
+          "mean_net_pips": -7.0133,
+          "win_rate": 0.0889,
+          "max_drawdown_pips": 315.6,
+          "exits": {
+            "stop": 41,
+            "target": 1,
+            "time": 3
+          }
+        },
+        "2025": {
+          "trades": 40,
+          "first_entry": "2025-01-02",
+          "last_exit": "2025-12-31",
+          "gross_pips": 159.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.2,
+          "net_pips": 104.2,
+          "mean_net_pips": 2.605,
+          "win_rate": 0.175,
+          "max_drawdown_pips": 192.3,
+          "exits": {
+            "stop": 33,
+            "target": 7,
+            "time": 0
+          }
+        },
+        "2026": {
+          "trades": 37,
+          "first_entry": "2026-01-02",
+          "last_exit": "2026-11-06",
+          "gross_pips": 216.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 5.2,
+          "net_pips": 163.4,
+          "mean_net_pips": 4.4162,
+          "win_rate": 0.2973,
+          "max_drawdown_pips": 80.1,
+          "exits": {
+            "stop": 26,
+            "target": 9,
+            "time": 2
+          }
+        }
+      },
+      "regime_base": {
+        "warmup": {
+          "trades": 31,
+          "first_entry": "2003-05-09",
+          "last_exit": "2003-12-15",
+          "gross_pips": 259.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.6,
+          "net_pips": 215.3,
+          "mean_net_pips": 6.9452,
+          "win_rate": 0.2258,
+          "max_drawdown_pips": 205.6,
+          "exits": {
+            "stop": 24,
+            "target": 5,
+            "time": 2
+          }
+        },
+        "up": {
+          "trades": 264,
+          "first_entry": "2003-12-26",
+          "last_exit": "2025-11-20",
+          "gross_pips": 1348.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 20.5,
+          "net_pips": 985.1,
+          "mean_net_pips": 3.7314,
+          "win_rate": 0.197,
+          "max_drawdown_pips": 502.6,
+          "exits": {
+            "stop": 211,
+            "target": 40,
+            "time": 13
+          }
+        },
+        "range": {
+          "trades": 445,
+          "first_entry": "2004-05-17",
+          "last_exit": "2026-11-06",
+          "gross_pips": 1031.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 37.1,
+          "net_pips": 415.8,
+          "mean_net_pips": 0.9344,
+          "win_rate": 0.182,
+          "max_drawdown_pips": 750.6,
+          "exits": {
+            "stop": 363,
+            "target": 62,
+            "time": 20
+          }
+        },
+        "down": {
+          "trades": 190,
+          "first_entry": "2004-08-31",
+          "last_exit": "2026-10-14",
+          "gross_pips": 1159.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 18.0,
+          "net_pips": 894.2,
+          "mean_net_pips": 4.7063,
+          "win_rate": 0.1737,
+          "max_drawdown_pips": 402.2,
+          "exits": {
+            "stop": 157,
+            "target": 24,
+            "time": 9
+          }
+        }
+      }
+    },
+    "H2_daily": {
+      "0.9": {
+        "train": {
+          "trades": 521,
+          "first_entry": "2003-05-09",
+          "last_exit": "2015-12-28",
+          "gross_pips": 2577.6,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 24.3,
+          "net_pips": 2084.4,
+          "mean_net_pips": 4.0008,
+          "win_rate": 0.2476,
+          "max_drawdown_pips": 1080.4,
+          "exits": {
+            "stop": 386,
+            "target": 45,
+            "time": 90
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            0.1213,
+            7.3557
+          ]
+        },
+        "validation": {
+          "trades": 223,
+          "first_entry": "2016-01-07",
+          "last_exit": "2021-12-03",
+          "gross_pips": 572.8,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 12.0,
+          "net_pips": 360.1,
+          "mean_net_pips": 1.6148,
+          "win_rate": 0.2242,
+          "max_drawdown_pips": 199.0,
+          "exits": {
+            "stop": 169,
+            "target": 15,
+            "time": 39
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -0.8148,
+            4.1717
+          ]
+        },
+        "test": {
+          "trades": 208,
+          "first_entry": "2022-01-27",
+          "last_exit": "2026-11-12",
+          "gross_pips": 165.4,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 11.6,
+          "net_pips": -33.4,
+          "mean_net_pips": -0.1606,
+          "win_rate": 0.226,
+          "max_drawdown_pips": 562.5,
+          "exits": {
+            "stop": 157,
+            "target": 12,
+            "time": 39
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.0913,
+            3.9255
+          ]
+        }
+      },
+      "1.3": {
+        "train": {
+          "trades": 521,
+          "first_entry": "2003-05-09",
+          "last_exit": "2015-12-28",
+          "gross_pips": 2577.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 24.3,
+          "net_pips": 1876.0,
+          "mean_net_pips": 3.6008,
+          "win_rate": 0.2457,
+          "max_drawdown_pips": 1129.6,
+          "exits": {
+            "stop": 386,
+            "target": 45,
+            "time": 90
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -0.2787,
+            6.9557
+          ]
+        },
+        "validation": {
+          "trades": 223,
+          "first_entry": "2016-01-07",
+          "last_exit": "2021-12-03",
+          "gross_pips": 572.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 12.0,
+          "net_pips": 270.9,
+          "mean_net_pips": 1.2148,
+          "win_rate": 0.2242,
+          "max_drawdown_pips": 217.4,
+          "exits": {
+            "stop": 169,
+            "target": 15,
+            "time": 39
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -1.2148,
+            3.7717
+          ]
+        },
+        "test": {
+          "trades": 208,
+          "first_entry": "2022-01-27",
+          "last_exit": "2026-11-12",
+          "gross_pips": 165.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 11.6,
+          "net_pips": -116.6,
+          "mean_net_pips": -0.5606,
+          "win_rate": 0.226,
+          "max_drawdown_pips": 610.1,
+          "exits": {
+            "stop": 157,
+            "target": 12,
+            "time": 39
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.4913,
+            3.5255
+          ]
+        }
+      },
+      "2.0": {
+        "train": {
+          "trades": 521,
+          "first_entry": "2003-05-09",
+          "last_exit": "2015-12-28",
+          "gross_pips": 2577.6,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 24.3,
+          "net_pips": 1511.3,
+          "mean_net_pips": 2.9008,
+          "win_rate": 0.2438,
+          "max_drawdown_pips": 1215.7,
+          "exits": {
+            "stop": 386,
+            "target": 45,
+            "time": 90
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -0.9787,
+            6.2557
+          ]
+        },
+        "validation": {
+          "trades": 223,
+          "first_entry": "2016-01-07",
+          "last_exit": "2021-12-03",
+          "gross_pips": 572.8,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 12.0,
+          "net_pips": 114.8,
+          "mean_net_pips": 0.5148,
+          "win_rate": 0.2242,
+          "max_drawdown_pips": 287.5,
+          "exits": {
+            "stop": 169,
+            "target": 15,
+            "time": 39
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -1.9148,
+            3.0717
+          ]
+        },
+        "test": {
+          "trades": 208,
+          "first_entry": "2022-01-27",
+          "last_exit": "2026-11-12",
+          "gross_pips": 165.4,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 11.6,
+          "net_pips": -262.2,
+          "mean_net_pips": -1.2606,
+          "win_rate": 0.226,
+          "max_drawdown_pips": 693.4,
+          "exits": {
+            "stop": 157,
+            "target": 12,
+            "time": 39
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -5.1913,
+            2.8255
+          ]
+        }
+      },
+      "yearly_base": {
+        "2003": {
+          "trades": 33,
+          "first_entry": "2003-05-09",
+          "last_exit": "2003-12-31",
+          "gross_pips": 467.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.4,
+          "net_pips": 421.8,
+          "mean_net_pips": 12.7818,
+          "win_rate": 0.3939,
+          "max_drawdown_pips": 93.4,
+          "exits": {
+            "stop": 20,
+            "target": 4,
+            "time": 9
+          }
+        },
+        "2004": {
+          "trades": 31,
+          "first_entry": "2004-01-05",
+          "last_exit": "2004-12-23",
+          "gross_pips": 116.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.2,
+          "net_pips": 75.1,
+          "mean_net_pips": 2.4226,
+          "win_rate": 0.2258,
+          "max_drawdown_pips": 159.6,
+          "exits": {
+            "stop": 24,
+            "target": 2,
+            "time": 5
+          }
+        },
+        "2005": {
+          "trades": 49,
+          "first_entry": "2005-01-03",
+          "last_exit": "2005-12-26",
+          "gross_pips": 256.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.4,
+          "net_pips": 190.7,
+          "mean_net_pips": 3.8918,
+          "win_rate": 0.2449,
+          "max_drawdown_pips": 155.8,
+          "exits": {
+            "stop": 35,
+            "target": 5,
+            "time": 9
+          }
+        },
+        "2006": {
+          "trades": 45,
+          "first_entry": "2006-01-03",
+          "last_exit": "2006-12-21",
+          "gross_pips": 64.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.2,
+          "net_pips": 4.2,
+          "mean_net_pips": 0.0933,
+          "win_rate": 0.2222,
+          "max_drawdown_pips": 238.1,
+          "exits": {
+            "stop": 34,
+            "target": 3,
+            "time": 8
+          }
+        },
+        "2007": {
+          "trades": 38,
+          "first_entry": "2007-01-02",
+          "last_exit": "2007-12-31",
+          "gross_pips": 438.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.6,
+          "net_pips": 386.4,
+          "mean_net_pips": 10.1684,
+          "win_rate": 0.3421,
+          "max_drawdown_pips": 109.4,
+          "exits": {
+            "stop": 24,
+            "target": 6,
+            "time": 8
+          }
+        },
+        "2008": {
+          "trades": 37,
+          "first_entry": "2008-01-21",
+          "last_exit": "2008-12-29",
+          "gross_pips": 653.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.6,
+          "net_pips": 603.6,
+          "mean_net_pips": 16.3135,
+          "win_rate": 0.2162,
+          "max_drawdown_pips": 313.2,
+          "exits": {
+            "stop": 29,
+            "target": 2,
+            "time": 6
+          }
+        },
+        "2009": {
+          "trades": 50,
+          "first_entry": "2009-01-02",
+          "last_exit": "2009-12-31",
+          "gross_pips": 260.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.4,
+          "net_pips": 193.7,
+          "mean_net_pips": 3.874,
+          "win_rate": 0.18,
+          "max_drawdown_pips": 356.6,
+          "exits": {
+            "stop": 41,
+            "target": 3,
+            "time": 6
+          }
+        },
+        "2010": {
+          "trades": 52,
+          "first_entry": "2010-01-04",
+          "last_exit": "2010-12-28",
+          "gross_pips": -428.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.7,
+          "net_pips": -496.3,
+          "mean_net_pips": -9.5442,
+          "win_rate": 0.0962,
+          "max_drawdown_pips": 631.6,
+          "exits": {
+            "stop": 47,
+            "target": 2,
+            "time": 3
+          }
+        },
+        "2011": {
+          "trades": 44,
+          "first_entry": "2011-01-05",
+          "last_exit": "2011-12-20",
+          "gross_pips": -191.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.3,
+          "net_pips": -250.0,
+          "mean_net_pips": -5.6818,
+          "win_rate": 0.2045,
+          "max_drawdown_pips": 368.8,
+          "exits": {
+            "stop": 35,
+            "target": 4,
+            "time": 5
+          }
+        },
+        "2012": {
+          "trades": 40,
+          "first_entry": "2012-01-03",
+          "last_exit": "2012-12-21",
+          "gross_pips": 429.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.1,
+          "net_pips": 375.7,
+          "mean_net_pips": 9.3925,
+          "win_rate": 0.3,
+          "max_drawdown_pips": 95.5,
+          "exits": {
+            "stop": 27,
+            "target": 5,
+            "time": 8
+          }
+        },
+        "2013": {
+          "trades": 32,
+          "first_entry": "2013-01-02",
+          "last_exit": "2013-12-27",
+          "gross_pips": 315.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.2,
+          "net_pips": 271.2,
+          "mean_net_pips": 8.475,
+          "win_rate": 0.3125,
+          "max_drawdown_pips": 99.2,
+          "exits": {
+            "stop": 20,
+            "target": 6,
+            "time": 6
+          }
+        },
+        "2014": {
+          "trades": 31,
+          "first_entry": "2014-01-15",
+          "last_exit": "2014-12-30",
+          "gross_pips": 172.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.5,
+          "net_pips": 129.2,
+          "mean_net_pips": 4.1677,
+          "win_rate": 0.3871,
+          "max_drawdown_pips": 90.4,
+          "exits": {
+            "stop": 19,
+            "target": 2,
+            "time": 10
+          }
+        },
+        "2015": {
+          "trades": 39,
+          "first_entry": "2015-01-02",
+          "last_exit": "2015-12-28",
+          "gross_pips": 23.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.7,
+          "net_pips": -29.3,
+          "mean_net_pips": -0.7513,
+          "win_rate": 0.2051,
+          "max_drawdown_pips": 190.9,
+          "exits": {
+            "stop": 31,
+            "target": 1,
+            "time": 7
+          }
+        },
+        "2016": {
+          "trades": 35,
+          "first_entry": "2016-01-07",
+          "last_exit": "2016-12-28",
+          "gross_pips": 207.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.9,
+          "net_pips": 160.0,
+          "mean_net_pips": 4.5714,
+          "win_rate": 0.2857,
+          "max_drawdown_pips": 99.7,
+          "exits": {
+            "stop": 25,
+            "target": 3,
+            "time": 7
+          }
+        },
+        "2017": {
+          "trades": 42,
+          "first_entry": "2017-01-05",
+          "last_exit": "2017-12-24",
+          "gross_pips": 94.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.2,
+          "net_pips": 36.7,
+          "mean_net_pips": 0.8738,
+          "win_rate": 0.2143,
+          "max_drawdown_pips": 158.3,
+          "exits": {
+            "stop": 30,
+            "target": 3,
+            "time": 9
+          }
+        },
+        "2018": {
+          "trades": 27,
+          "first_entry": "2018-01-19",
+          "last_exit": "2018-12-28",
+          "gross_pips": -58.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.1,
+          "net_pips": -95.1,
+          "mean_net_pips": -3.5222,
+          "win_rate": 0.1481,
+          "max_drawdown_pips": 167.7,
+          "exits": {
+            "stop": 23,
+            "target": 1,
+            "time": 3
+          }
+        },
+        "2019": {
+          "trades": 36,
+          "first_entry": "2019-01-02",
+          "last_exit": "2019-12-30",
+          "gross_pips": 71.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.2,
+          "net_pips": 23.9,
+          "mean_net_pips": 0.6639,
+          "win_rate": 0.25,
+          "max_drawdown_pips": 112.3,
+          "exits": {
+            "stop": 27,
+            "target": 4,
+            "time": 5
+          }
+        },
+        "2020": {
+          "trades": 46,
+          "first_entry": "2020-01-13",
+          "last_exit": "2020-12-30",
+          "gross_pips": 99.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.4,
+          "net_pips": 36.8,
+          "mean_net_pips": 0.8,
+          "win_rate": 0.1739,
+          "max_drawdown_pips": 121.4,
+          "exits": {
+            "stop": 38,
+            "target": 1,
+            "time": 7
+          }
+        },
+        "2021": {
+          "trades": 37,
+          "first_entry": "2021-01-11",
+          "last_exit": "2021-12-03",
+          "gross_pips": 158.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.2,
+          "net_pips": 108.6,
+          "mean_net_pips": 2.9351,
+          "win_rate": 0.2703,
+          "max_drawdown_pips": 100.5,
+          "exits": {
+            "stop": 26,
+            "target": 3,
+            "time": 8
+          }
+        },
+        "2022": {
+          "trades": 33,
+          "first_entry": "2022-01-27",
+          "last_exit": "2022-12-11",
+          "gross_pips": -20.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.5,
+          "net_pips": -67.2,
+          "mean_net_pips": -2.0364,
+          "win_rate": 0.2424,
+          "max_drawdown_pips": 179.3,
+          "exits": {
+            "stop": 24,
+            "target": 0,
+            "time": 9
+          }
+        },
+        "2023": {
+          "trades": 49,
+          "first_entry": "2023-01-09",
+          "last_exit": "2023-12-26",
+          "gross_pips": 228.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.7,
+          "net_pips": 163.2,
+          "mean_net_pips": 3.3306,
+          "win_rate": 0.2041,
+          "max_drawdown_pips": 179.8,
+          "exits": {
+            "stop": 39,
+            "target": 4,
+            "time": 6
+          }
+        },
+        "2024": {
+          "trades": 45,
+          "first_entry": "2024-01-02",
+          "last_exit": "2024-12-13",
+          "gross_pips": -161.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.2,
+          "net_pips": -221.9,
+          "mean_net_pips": -4.9311,
+          "win_rate": 0.1778,
+          "max_drawdown_pips": 233.3,
+          "exits": {
+            "stop": 37,
+            "target": 0,
+            "time": 8
+          }
+        },
+        "2025": {
+          "trades": 42,
+          "first_entry": "2025-01-02",
+          "last_exit": "2025-12-31",
+          "gross_pips": -173.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.8,
+          "net_pips": -229.9,
+          "mean_net_pips": -5.4738,
+          "win_rate": 0.1667,
+          "max_drawdown_pips": 409.2,
+          "exits": {
+            "stop": 33,
+            "target": 2,
+            "time": 7
+          }
+        },
+        "2026": {
+          "trades": 39,
+          "first_entry": "2026-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": 292.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.4,
+          "net_pips": 239.2,
+          "mean_net_pips": 6.1333,
+          "win_rate": 0.359,
+          "max_drawdown_pips": 51.5,
+          "exits": {
+            "stop": 24,
+            "target": 6,
+            "time": 9
+          }
+        }
+      },
+      "regime_base": {
+        "warmup": {
+          "trades": 31,
+          "first_entry": "2003-05-09",
+          "last_exit": "2003-12-15",
+          "gross_pips": 448.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.4,
+          "net_pips": 405.8,
+          "mean_net_pips": 13.0903,
+          "win_rate": 0.3871,
+          "max_drawdown_pips": 93.4,
+          "exits": {
+            "stop": 19,
+            "target": 3,
+            "time": 9
+          }
+        },
+        "up": {
+          "trades": 268,
+          "first_entry": "2003-12-26",
+          "last_exit": "2025-11-20",
+          "gross_pips": 836.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 13.3,
+          "net_pips": 474.9,
+          "mean_net_pips": 1.772,
+          "win_rate": 0.2276,
+          "max_drawdown_pips": 518.2,
+          "exits": {
+            "stop": 200,
+            "target": 23,
+            "time": 45
+          }
+        },
+        "range": {
+          "trades": 457,
+          "first_entry": "2004-05-17",
+          "last_exit": "2026-11-12",
+          "gross_pips": 661.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 22.4,
+          "net_pips": 44.7,
+          "mean_net_pips": 0.0978,
+          "win_rate": 0.2319,
+          "max_drawdown_pips": 642.6,
+          "exits": {
+            "stop": 345,
+            "target": 33,
+            "time": 79
+          }
+        },
+        "down": {
+          "trades": 196,
+          "first_entry": "2004-08-31",
+          "last_exit": "2026-10-14",
+          "gross_pips": 1369.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 9.8,
+          "net_pips": 1104.9,
+          "mean_net_pips": 5.6372,
+          "win_rate": 0.2347,
+          "max_drawdown_pips": 247.7,
+          "exits": {
+            "stop": 148,
+            "target": 13,
+            "time": 35
+          }
+        }
+      }
+    },
+    "H4": {
+      "0.9": {
+        "train": {
+          "trades": 395,
+          "first_entry": "2003-05-12",
+          "last_exit": "2015-11-23",
+          "gross_pips": 1915.6,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 26.7,
+          "net_pips": 1533.4,
+          "mean_net_pips": 3.882,
+          "win_rate": 0.2253,
+          "max_drawdown_pips": 473.2,
+          "exits": {
+            "stop": 304,
+            "target": 1,
+            "time": 90
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            0.6008,
+            7.5443
+          ]
+        },
+        "validation": {
+          "trades": 198,
+          "first_entry": "2016-01-04",
+          "last_exit": "2021-11-24",
+          "gross_pips": 108.6,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 10.0,
+          "net_pips": -79.6,
+          "mean_net_pips": -0.402,
+          "win_rate": 0.1919,
+          "max_drawdown_pips": 523.0,
+          "exits": {
+            "stop": 159,
+            "target": 2,
+            "time": 37
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.2227,
+            3.9657
+          ]
+        },
+        "test": {
+          "trades": 182,
+          "first_entry": "2022-01-12",
+          "last_exit": "2026-11-04",
+          "gross_pips": 589.8,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 11.4,
+          "net_pips": 414.6,
+          "mean_net_pips": 2.278,
+          "win_rate": 0.2143,
+          "max_drawdown_pips": 170.1,
+          "exits": {
+            "stop": 143,
+            "target": 1,
+            "time": 38
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -0.7445,
+            5.5505
+          ]
+        }
+      },
+      "1.3": {
+        "train": {
+          "trades": 395,
+          "first_entry": "2003-05-12",
+          "last_exit": "2015-11-23",
+          "gross_pips": 1915.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 26.7,
+          "net_pips": 1375.4,
+          "mean_net_pips": 3.482,
+          "win_rate": 0.2253,
+          "max_drawdown_pips": 479.6,
+          "exits": {
+            "stop": 304,
+            "target": 1,
+            "time": 90
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            0.2008,
+            7.1443
+          ]
+        },
+        "validation": {
+          "trades": 198,
+          "first_entry": "2016-01-04",
+          "last_exit": "2021-11-24",
+          "gross_pips": 108.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 10.0,
+          "net_pips": -158.8,
+          "mean_net_pips": -0.802,
+          "win_rate": 0.1919,
+          "max_drawdown_pips": 572.2,
+          "exits": {
+            "stop": 159,
+            "target": 2,
+            "time": 37
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.6227,
+            3.5657
+          ]
+        },
+        "test": {
+          "trades": 182,
+          "first_entry": "2022-01-12",
+          "last_exit": "2026-11-04",
+          "gross_pips": 589.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 11.4,
+          "net_pips": 341.8,
+          "mean_net_pips": 1.878,
+          "win_rate": 0.2143,
+          "max_drawdown_pips": 213.1,
+          "exits": {
+            "stop": 143,
+            "target": 1,
+            "time": 38
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -1.1703,
+            5.1516
+          ],
+          "mean_net_pips_block_bootstrap_99_17pct": [
+            -2.2335,
+            6.2297
+          ]
+        }
+      },
+      "2.0": {
+        "train": {
+          "trades": 395,
+          "first_entry": "2003-05-12",
+          "last_exit": "2015-11-23",
+          "gross_pips": 1915.6,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 26.7,
+          "net_pips": 1098.9,
+          "mean_net_pips": 2.782,
+          "win_rate": 0.2253,
+          "max_drawdown_pips": 490.8,
+          "exits": {
+            "stop": 304,
+            "target": 1,
+            "time": 90
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -0.4992,
+            6.4443
+          ]
+        },
+        "validation": {
+          "trades": 198,
+          "first_entry": "2016-01-04",
+          "last_exit": "2021-11-24",
+          "gross_pips": 108.6,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 10.0,
+          "net_pips": -297.4,
+          "mean_net_pips": -1.502,
+          "win_rate": 0.1919,
+          "max_drawdown_pips": 658.3,
+          "exits": {
+            "stop": 159,
+            "target": 2,
+            "time": 37
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -5.3227,
+            2.8657
+          ]
+        },
+        "test": {
+          "trades": 182,
+          "first_entry": "2022-01-12",
+          "last_exit": "2026-11-04",
+          "gross_pips": 589.8,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 11.4,
+          "net_pips": 214.4,
+          "mean_net_pips": 1.178,
+          "win_rate": 0.2088,
+          "max_drawdown_pips": 291.5,
+          "exits": {
+            "stop": 143,
+            "target": 1,
+            "time": 38
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -1.8445,
+            4.4505
+          ]
+        }
+      },
+      "yearly_base": {
+        "2003": {
+          "trades": 30,
+          "first_entry": "2003-05-12",
+          "last_exit": "2003-12-02",
+          "gross_pips": 397.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.7,
+          "net_pips": 356.9,
+          "mean_net_pips": 11.8967,
+          "win_rate": 0.2,
+          "max_drawdown_pips": 251.2,
+          "exits": {
+            "stop": 24,
+            "target": 0,
+            "time": 6
+          }
+        },
+        "2004": {
+          "trades": 37,
+          "first_entry": "2004-01-05",
+          "last_exit": "2004-12-02",
+          "gross_pips": 474.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.2,
+          "net_pips": 423.6,
+          "mean_net_pips": 11.4486,
+          "win_rate": 0.3514,
+          "max_drawdown_pips": 63.7,
+          "exits": {
+            "stop": 24,
+            "target": 0,
+            "time": 13
+          }
+        },
+        "2005": {
+          "trades": 29,
+          "first_entry": "2005-01-18",
+          "last_exit": "2005-11-04",
+          "gross_pips": 175.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.1,
+          "net_pips": 135.9,
+          "mean_net_pips": 4.6862,
+          "win_rate": 0.2414,
+          "max_drawdown_pips": 217.6,
+          "exits": {
+            "stop": 22,
+            "target": 0,
+            "time": 7
+          }
+        },
+        "2006": {
+          "trades": 26,
+          "first_entry": "2006-01-04",
+          "last_exit": "2006-11-22",
+          "gross_pips": 122.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.5,
+          "net_pips": 85.9,
+          "mean_net_pips": 3.3038,
+          "win_rate": 0.2692,
+          "max_drawdown_pips": 52.9,
+          "exits": {
+            "stop": 19,
+            "target": 0,
+            "time": 7
+          }
+        },
+        "2007": {
+          "trades": 42,
+          "first_entry": "2007-01-02",
+          "last_exit": "2007-12-31",
+          "gross_pips": -75.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.6,
+          "net_pips": -133.6,
+          "mean_net_pips": -3.181,
+          "win_rate": 0.2143,
+          "max_drawdown_pips": 173.7,
+          "exits": {
+            "stop": 33,
+            "target": 0,
+            "time": 9
+          }
+        },
+        "2008": {
+          "trades": 35,
+          "first_entry": "2008-01-11",
+          "last_exit": "2008-12-18",
+          "gross_pips": 70.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.5,
+          "net_pips": 23.0,
+          "mean_net_pips": 0.6571,
+          "win_rate": 0.1429,
+          "max_drawdown_pips": 328.5,
+          "exits": {
+            "stop": 30,
+            "target": 0,
+            "time": 5
+          }
+        },
+        "2009": {
+          "trades": 33,
+          "first_entry": "2009-01-02",
+          "last_exit": "2009-12-30",
+          "gross_pips": 267.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.0,
+          "net_pips": 222.2,
+          "mean_net_pips": 6.7333,
+          "win_rate": 0.2121,
+          "max_drawdown_pips": 248.0,
+          "exits": {
+            "stop": 26,
+            "target": 1,
+            "time": 6
+          }
+        },
+        "2010": {
+          "trades": 42,
+          "first_entry": "2010-01-04",
+          "last_exit": "2010-12-31",
+          "gross_pips": 210.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.0,
+          "net_pips": 153.8,
+          "mean_net_pips": 3.6619,
+          "win_rate": 0.1905,
+          "max_drawdown_pips": 172.6,
+          "exits": {
+            "stop": 34,
+            "target": 0,
+            "time": 8
+          }
+        },
+        "2011": {
+          "trades": 21,
+          "first_entry": "2011-01-31",
+          "last_exit": "2011-12-29",
+          "gross_pips": 35.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.8,
+          "net_pips": 7.2,
+          "mean_net_pips": 0.3429,
+          "win_rate": 0.1429,
+          "max_drawdown_pips": 148.3,
+          "exits": {
+            "stop": 18,
+            "target": 0,
+            "time": 3
+          }
+        },
+        "2012": {
+          "trades": 32,
+          "first_entry": "2012-01-06",
+          "last_exit": "2012-12-05",
+          "gross_pips": -14.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.8,
+          "net_pips": -58.1,
+          "mean_net_pips": -1.8156,
+          "win_rate": 0.1875,
+          "max_drawdown_pips": 140.5,
+          "exits": {
+            "stop": 25,
+            "target": 0,
+            "time": 7
+          }
+        },
+        "2013": {
+          "trades": 28,
+          "first_entry": "2013-01-02",
+          "last_exit": "2013-12-27",
+          "gross_pips": 137.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.7,
+          "net_pips": 98.6,
+          "mean_net_pips": 3.5214,
+          "win_rate": 0.2857,
+          "max_drawdown_pips": 100.5,
+          "exits": {
+            "stop": 20,
+            "target": 0,
+            "time": 8
+          }
+        },
+        "2014": {
+          "trades": 22,
+          "first_entry": "2014-01-06",
+          "last_exit": "2014-12-18",
+          "gross_pips": 129.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.3,
+          "net_pips": 99.0,
+          "mean_net_pips": 4.5,
+          "win_rate": 0.3636,
+          "max_drawdown_pips": 70.5,
+          "exits": {
+            "stop": 13,
+            "target": 0,
+            "time": 9
+          }
+        },
+        "2015": {
+          "trades": 18,
+          "first_entry": "2015-01-23",
+          "last_exit": "2015-11-23",
+          "gross_pips": -15.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.5,
+          "net_pips": -39.0,
+          "mean_net_pips": -2.1667,
+          "win_rate": 0.1111,
+          "max_drawdown_pips": 220.1,
+          "exits": {
+            "stop": 16,
+            "target": 0,
+            "time": 2
+          }
+        },
+        "2016": {
+          "trades": 35,
+          "first_entry": "2016-01-04",
+          "last_exit": "2016-12-15",
+          "gross_pips": 284.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.5,
+          "net_pips": 236.5,
+          "mean_net_pips": 6.7571,
+          "win_rate": 0.2857,
+          "max_drawdown_pips": 152.4,
+          "exits": {
+            "stop": 25,
+            "target": 1,
+            "time": 9
+          }
+        },
+        "2017": {
+          "trades": 33,
+          "first_entry": "2017-01-10",
+          "last_exit": "2017-12-28",
+          "gross_pips": 13.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.5,
+          "net_pips": -31.3,
+          "mean_net_pips": -0.9485,
+          "win_rate": 0.1515,
+          "max_drawdown_pips": 147.3,
+          "exits": {
+            "stop": 28,
+            "target": 0,
+            "time": 5
+          }
+        },
+        "2018": {
+          "trades": 35,
+          "first_entry": "2018-01-12",
+          "last_exit": "2018-12-28",
+          "gross_pips": 68.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.7,
+          "net_pips": 20.9,
+          "mean_net_pips": 0.5971,
+          "win_rate": 0.2,
+          "max_drawdown_pips": 103.8,
+          "exits": {
+            "stop": 28,
+            "target": 0,
+            "time": 7
+          }
+        },
+        "2019": {
+          "trades": 23,
+          "first_entry": "2019-01-10",
+          "last_exit": "2019-11-18",
+          "gross_pips": -17.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.6,
+          "net_pips": -48.9,
+          "mean_net_pips": -2.1261,
+          "win_rate": 0.2609,
+          "max_drawdown_pips": 74.0,
+          "exits": {
+            "stop": 17,
+            "target": 0,
+            "time": 6
+          }
+        },
+        "2020": {
+          "trades": 34,
+          "first_entry": "2020-02-13",
+          "last_exit": "2020-12-30",
+          "gross_pips": -247.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.4,
+          "net_pips": -291.6,
+          "mean_net_pips": -8.5765,
+          "win_rate": 0.0588,
+          "max_drawdown_pips": 333.4,
+          "exits": {
+            "stop": 32,
+            "target": 1,
+            "time": 1
+          }
+        },
+        "2021": {
+          "trades": 38,
+          "first_entry": "2021-01-06",
+          "last_exit": "2021-11-24",
+          "gross_pips": 7.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.3,
+          "net_pips": -44.4,
+          "mean_net_pips": -1.1684,
+          "win_rate": 0.2105,
+          "max_drawdown_pips": 121.9,
+          "exits": {
+            "stop": 29,
+            "target": 0,
+            "time": 9
+          }
+        },
+        "2022": {
+          "trades": 41,
+          "first_entry": "2022-01-12",
+          "last_exit": "2022-12-27",
+          "gross_pips": 335.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.7,
+          "net_pips": 278.1,
+          "mean_net_pips": 6.7829,
+          "win_rate": 0.2683,
+          "max_drawdown_pips": 89.5,
+          "exits": {
+            "stop": 30,
+            "target": 0,
+            "time": 11
+          }
+        },
+        "2023": {
+          "trades": 35,
+          "first_entry": "2023-01-06",
+          "last_exit": "2023-12-14",
+          "gross_pips": 177.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.3,
+          "net_pips": 129.8,
+          "mean_net_pips": 3.7086,
+          "win_rate": 0.2286,
+          "max_drawdown_pips": 143.4,
+          "exits": {
+            "stop": 27,
+            "target": 1,
+            "time": 7
+          }
+        },
+        "2024": {
+          "trades": 40,
+          "first_entry": "2024-01-16",
+          "last_exit": "2024-12-13",
+          "gross_pips": 36.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.2,
+          "net_pips": -17.4,
+          "mean_net_pips": -0.435,
+          "win_rate": 0.2,
+          "max_drawdown_pips": 103.1,
+          "exits": {
+            "stop": 32,
+            "target": 0,
+            "time": 8
+          }
+        },
+        "2025": {
+          "trades": 38,
+          "first_entry": "2025-01-13",
+          "last_exit": "2025-12-25",
+          "gross_pips": 0.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.6,
+          "net_pips": -51.0,
+          "mean_net_pips": -1.3421,
+          "win_rate": 0.1579,
+          "max_drawdown_pips": 163.3,
+          "exits": {
+            "stop": 32,
+            "target": 0,
+            "time": 6
+          }
+        },
+        "2026": {
+          "trades": 28,
+          "first_entry": "2026-01-05",
+          "last_exit": "2026-11-04",
+          "gross_pips": 40.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.6,
+          "net_pips": 2.3,
+          "mean_net_pips": 0.0821,
+          "win_rate": 0.2143,
+          "max_drawdown_pips": 124.2,
+          "exits": {
+            "stop": 22,
+            "target": 0,
+            "time": 6
+          }
+        }
+      },
+      "regime_base": {
+        "warmup": {
+          "trades": 30,
+          "first_entry": "2003-05-12",
+          "last_exit": "2003-12-02",
+          "gross_pips": 397.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.7,
+          "net_pips": 356.9,
+          "mean_net_pips": 11.8967,
+          "win_rate": 0.2,
+          "max_drawdown_pips": 251.2,
+          "exits": {
+            "stop": 24,
+            "target": 0,
+            "time": 6
+          }
+        },
+        "up": {
+          "trades": 212,
+          "first_entry": "2004-01-05",
+          "last_exit": "2025-11-27",
+          "gross_pips": 539.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 12.5,
+          "net_pips": 251.0,
+          "mean_net_pips": 1.184,
+          "win_rate": 0.1887,
+          "max_drawdown_pips": 490.1,
+          "exits": {
+            "stop": 172,
+            "target": 2,
+            "time": 38
+          }
+        },
+        "range": {
+          "trades": 375,
+          "first_entry": "2004-05-27",
+          "last_exit": "2026-11-04",
+          "gross_pips": 678.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 23.1,
+          "net_pips": 168.1,
+          "mean_net_pips": 0.4483,
+          "win_rate": 0.2267,
+          "max_drawdown_pips": 598.4,
+          "exits": {
+            "stop": 288,
+            "target": 2,
+            "time": 85
+          }
+        },
+        "down": {
+          "trades": 158,
+          "first_entry": "2004-08-26",
+          "last_exit": "2022-11-21",
+          "gross_pips": 998.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 10.8,
+          "net_pips": 782.4,
+          "mean_net_pips": 4.9519,
+          "win_rate": 0.2215,
+          "max_drawdown_pips": 479.6,
+          "exits": {
+            "stop": 122,
+            "target": 0,
+            "time": 36
+          }
+        }
+      }
+    },
+    "H5": {
+      "0.9": {
+        "train": {
+          "trades": 256,
+          "first_entry": "2003-05-18",
+          "last_exit": "2015-12-06",
+          "gross_pips": 186.7,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 19.4,
+          "net_pips": -63.1,
+          "mean_net_pips": -0.2465,
+          "win_rate": 0.4336,
+          "max_drawdown_pips": 523.0,
+          "exits": {
+            "stop": 145,
+            "target": 111,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.5328,
+            2.0578
+          ]
+        },
+        "validation": {
+          "trades": 80,
+          "first_entry": "2016-02-07",
+          "last_exit": "2021-05-03",
+          "gross_pips": -152.9,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 8.7,
+          "net_pips": -233.6,
+          "mean_net_pips": -2.92,
+          "win_rate": 0.4375,
+          "max_drawdown_pips": 275.9,
+          "exits": {
+            "stop": 45,
+            "target": 35,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -5.8725,
+            -0.3237
+          ]
+        },
+        "test": {
+          "trades": 74,
+          "first_entry": "2022-02-06",
+          "last_exit": "2026-10-26",
+          "gross_pips": 392.9,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 9.8,
+          "net_pips": 316.5,
+          "mean_net_pips": 4.277,
+          "win_rate": 0.527,
+          "max_drawdown_pips": 65.5,
+          "exits": {
+            "stop": 35,
+            "target": 39,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            1.9459,
+            7.1351
+          ]
+        }
+      },
+      "1.3": {
+        "train": {
+          "trades": 256,
+          "first_entry": "2003-05-18",
+          "last_exit": "2015-12-06",
+          "gross_pips": 186.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 19.4,
+          "net_pips": -165.5,
+          "mean_net_pips": -0.6465,
+          "win_rate": 0.4336,
+          "max_drawdown_pips": 593.8,
+          "exits": {
+            "stop": 145,
+            "target": 111,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.9328,
+            1.6578
+          ]
+        },
+        "validation": {
+          "trades": 80,
+          "first_entry": "2016-02-07",
+          "last_exit": "2021-05-03",
+          "gross_pips": -152.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 8.7,
+          "net_pips": -265.6,
+          "mean_net_pips": -3.32,
+          "win_rate": 0.4375,
+          "max_drawdown_pips": 305.3,
+          "exits": {
+            "stop": 45,
+            "target": 35,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -6.2725,
+            -0.7237
+          ]
+        },
+        "test": {
+          "trades": 74,
+          "first_entry": "2022-02-06",
+          "last_exit": "2026-10-26",
+          "gross_pips": 392.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 9.8,
+          "net_pips": 286.9,
+          "mean_net_pips": 3.877,
+          "win_rate": 0.527,
+          "max_drawdown_pips": 69.7,
+          "exits": {
+            "stop": 35,
+            "target": 39,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            1.5095,
+            6.5784
+          ],
+          "mean_net_pips_block_bootstrap_99_17pct": [
+            0.8338,
+            7.5216
+          ]
+        }
+      },
+      "2.0": {
+        "train": {
+          "trades": 256,
+          "first_entry": "2003-05-18",
+          "last_exit": "2015-12-06",
+          "gross_pips": 186.7,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 19.4,
+          "net_pips": -344.7,
+          "mean_net_pips": -1.3465,
+          "win_rate": 0.4297,
+          "max_drawdown_pips": 717.7,
+          "exits": {
+            "stop": 145,
+            "target": 111,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -3.6328,
+            0.9578
+          ]
+        },
+        "validation": {
+          "trades": 80,
+          "first_entry": "2016-02-07",
+          "last_exit": "2021-05-03",
+          "gross_pips": -152.9,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 8.7,
+          "net_pips": -321.6,
+          "mean_net_pips": -4.02,
+          "win_rate": 0.4125,
+          "max_drawdown_pips": 359.2,
+          "exits": {
+            "stop": 45,
+            "target": 35,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -6.9725,
+            -1.4237
+          ]
+        },
+        "test": {
+          "trades": 74,
+          "first_entry": "2022-02-06",
+          "last_exit": "2026-10-26",
+          "gross_pips": 392.9,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 9.8,
+          "net_pips": 235.1,
+          "mean_net_pips": 3.177,
+          "win_rate": 0.527,
+          "max_drawdown_pips": 77.4,
+          "exits": {
+            "stop": 35,
+            "target": 39,
+            "time": 0
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            0.8459,
+            6.0351
+          ]
+        }
+      },
+      "yearly_base": {
+        "2003": {
+          "trades": 15,
+          "first_entry": "2003-05-18",
+          "last_exit": "2003-12-21",
+          "gross_pips": 49.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.3,
+          "net_pips": 28.5,
+          "mean_net_pips": 1.9,
+          "win_rate": 0.4667,
+          "max_drawdown_pips": 51.7,
+          "exits": {
+            "stop": 8,
+            "target": 7,
+            "time": 0
+          }
+        },
+        "2004": {
+          "trades": 17,
+          "first_entry": "2004-01-11",
+          "last_exit": "2004-12-19",
+          "gross_pips": 178.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.3,
+          "net_pips": 155.1,
+          "mean_net_pips": 9.1235,
+          "win_rate": 0.5294,
+          "max_drawdown_pips": 40.7,
+          "exits": {
+            "stop": 8,
+            "target": 9,
+            "time": 0
+          }
+        },
+        "2005": {
+          "trades": 10,
+          "first_entry": "2005-02-13",
+          "last_exit": "2005-12-12",
+          "gross_pips": 35.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.8,
+          "net_pips": 22.1,
+          "mean_net_pips": 2.21,
+          "win_rate": 0.4,
+          "max_drawdown_pips": 30.7,
+          "exits": {
+            "stop": 6,
+            "target": 4,
+            "time": 0
+          }
+        },
+        "2006": {
+          "trades": 8,
+          "first_entry": "2006-01-29",
+          "last_exit": "2006-12-11",
+          "gross_pips": 59.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.1,
+          "net_pips": 48.1,
+          "mean_net_pips": 6.0125,
+          "win_rate": 0.5,
+          "max_drawdown_pips": 24.7,
+          "exits": {
+            "stop": 4,
+            "target": 4,
+            "time": 0
+          }
+        },
+        "2007": {
+          "trades": 14,
+          "first_entry": "2007-01-07",
+          "last_exit": "2007-12-17",
+          "gross_pips": 98.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.1,
+          "net_pips": 79.6,
+          "mean_net_pips": 5.6857,
+          "win_rate": 0.6429,
+          "max_drawdown_pips": 32.0,
+          "exits": {
+            "stop": 5,
+            "target": 9,
+            "time": 0
+          }
+        },
+        "2008": {
+          "trades": 19,
+          "first_entry": "2008-01-20",
+          "last_exit": "2008-12-28",
+          "gross_pips": -76.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.3,
+          "net_pips": -102.7,
+          "mean_net_pips": -5.4053,
+          "win_rate": 0.3158,
+          "max_drawdown_pips": 139.7,
+          "exits": {
+            "stop": 13,
+            "target": 6,
+            "time": 0
+          }
+        },
+        "2009": {
+          "trades": 25,
+          "first_entry": "2009-01-04",
+          "last_exit": "2009-12-20",
+          "gross_pips": -27.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.0,
+          "net_pips": -60.5,
+          "mean_net_pips": -2.42,
+          "win_rate": 0.32,
+          "max_drawdown_pips": 130.2,
+          "exits": {
+            "stop": 17,
+            "target": 8,
+            "time": 0
+          }
+        },
+        "2010": {
+          "trades": 15,
+          "first_entry": "2010-01-03",
+          "last_exit": "2010-12-13",
+          "gross_pips": -24.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.2,
+          "net_pips": -43.7,
+          "mean_net_pips": -2.9133,
+          "win_rate": 0.4,
+          "max_drawdown_pips": 122.0,
+          "exits": {
+            "stop": 9,
+            "target": 6,
+            "time": 0
+          }
+        },
+        "2011": {
+          "trades": 35,
+          "first_entry": "2011-01-02",
+          "last_exit": "2011-12-05",
+          "gross_pips": -62.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.2,
+          "net_pips": -110.1,
+          "mean_net_pips": -3.1457,
+          "win_rate": 0.3429,
+          "max_drawdown_pips": 175.0,
+          "exits": {
+            "stop": 23,
+            "target": 12,
+            "time": 0
+          }
+        },
+        "2012": {
+          "trades": 33,
+          "first_entry": "2012-01-01",
+          "last_exit": "2012-12-24",
+          "gross_pips": 46.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 3.0,
+          "net_pips": 0.2,
+          "mean_net_pips": 0.0061,
+          "win_rate": 0.4242,
+          "max_drawdown_pips": 129.2,
+          "exits": {
+            "stop": 19,
+            "target": 14,
+            "time": 0
+          }
+        },
+        "2013": {
+          "trades": 23,
+          "first_entry": "2013-01-13",
+          "last_exit": "2013-12-15",
+          "gross_pips": -24.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.8,
+          "net_pips": -56.5,
+          "mean_net_pips": -2.4565,
+          "win_rate": 0.4348,
+          "max_drawdown_pips": 72.0,
+          "exits": {
+            "stop": 13,
+            "target": 10,
+            "time": 0
+          }
+        },
+        "2014": {
+          "trades": 15,
+          "first_entry": "2014-01-12",
+          "last_exit": "2014-12-14",
+          "gross_pips": -14.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.1,
+          "net_pips": -35.9,
+          "mean_net_pips": -2.3933,
+          "win_rate": 0.6,
+          "max_drawdown_pips": 73.5,
+          "exits": {
+            "stop": 6,
+            "target": 9,
+            "time": 0
+          }
+        },
+        "2015": {
+          "trades": 27,
+          "first_entry": "2015-01-04",
+          "last_exit": "2015-12-06",
+          "gross_pips": -52.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.2,
+          "net_pips": -89.7,
+          "mean_net_pips": -3.3222,
+          "win_rate": 0.4815,
+          "max_drawdown_pips": 153.3,
+          "exits": {
+            "stop": 14,
+            "target": 13,
+            "time": 0
+          }
+        },
+        "2016": {
+          "trades": 24,
+          "first_entry": "2016-02-07",
+          "last_exit": "2016-12-25",
+          "gross_pips": -118.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.3,
+          "net_pips": -152.4,
+          "mean_net_pips": -6.35,
+          "win_rate": 0.4583,
+          "max_drawdown_pips": 152.8,
+          "exits": {
+            "stop": 13,
+            "target": 11,
+            "time": 0
+          }
+        },
+        "2017": {
+          "trades": 17,
+          "first_entry": "2017-01-15",
+          "last_exit": "2017-12-04",
+          "gross_pips": -96.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.3,
+          "net_pips": -120.5,
+          "mean_net_pips": -7.0882,
+          "win_rate": 0.2941,
+          "max_drawdown_pips": 120.5,
+          "exits": {
+            "stop": 12,
+            "target": 5,
+            "time": 0
+          }
+        },
+        "2018": {
+          "trades": 11,
+          "first_entry": "2018-01-21",
+          "last_exit": "2018-12-09",
+          "gross_pips": 39.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.5,
+          "net_pips": 23.4,
+          "mean_net_pips": 2.1273,
+          "win_rate": 0.4545,
+          "max_drawdown_pips": 40.4,
+          "exits": {
+            "stop": 6,
+            "target": 5,
+            "time": 0
+          }
+        },
+        "2019": {
+          "trades": 6,
+          "first_entry": "2019-03-03",
+          "last_exit": "2019-12-16",
+          "gross_pips": 21.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.8,
+          "net_pips": 13.0,
+          "mean_net_pips": 2.1667,
+          "win_rate": 0.5,
+          "max_drawdown_pips": 28.9,
+          "exits": {
+            "stop": 3,
+            "target": 3,
+            "time": 0
+          }
+        },
+        "2020": {
+          "trades": 19,
+          "first_entry": "2020-01-05",
+          "last_exit": "2020-12-20",
+          "gross_pips": -42.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.3,
+          "net_pips": -68.8,
+          "mean_net_pips": -3.6211,
+          "win_rate": 0.4211,
+          "max_drawdown_pips": 68.8,
+          "exits": {
+            "stop": 11,
+            "target": 8,
+            "time": 0
+          }
+        },
+        "2021": {
+          "trades": 3,
+          "first_entry": "2021-02-07",
+          "last_exit": "2021-05-03",
+          "gross_pips": 44.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 0.5,
+          "net_pips": 39.7,
+          "mean_net_pips": 13.2333,
+          "win_rate": 1.0,
+          "max_drawdown_pips": 0.0,
+          "exits": {
+            "stop": 0,
+            "target": 3,
+            "time": 0
+          }
+        },
+        "2022": {
+          "trades": 16,
+          "first_entry": "2022-02-06",
+          "last_exit": "2022-11-28",
+          "gross_pips": 39.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.5,
+          "net_pips": 16.4,
+          "mean_net_pips": 1.025,
+          "win_rate": 0.5625,
+          "max_drawdown_pips": 52.7,
+          "exits": {
+            "stop": 7,
+            "target": 9,
+            "time": 0
+          }
+        },
+        "2023": {
+          "trades": 11,
+          "first_entry": "2023-01-22",
+          "last_exit": "2023-10-09",
+          "gross_pips": 22.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.6,
+          "net_pips": 6.2,
+          "mean_net_pips": 0.5636,
+          "win_rate": 0.5455,
+          "max_drawdown_pips": 20.3,
+          "exits": {
+            "stop": 5,
+            "target": 6,
+            "time": 0
+          }
+        },
+        "2024": {
+          "trades": 12,
+          "first_entry": "2024-02-25",
+          "last_exit": "2024-12-15",
+          "gross_pips": 52.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.9,
+          "net_pips": 34.5,
+          "mean_net_pips": 2.875,
+          "win_rate": 0.6667,
+          "max_drawdown_pips": 21.0,
+          "exits": {
+            "stop": 4,
+            "target": 8,
+            "time": 0
+          }
+        },
+        "2025": {
+          "trades": 17,
+          "first_entry": "2025-01-26",
+          "last_exit": "2025-10-20",
+          "gross_pips": 94.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.8,
+          "net_pips": 70.5,
+          "mean_net_pips": 4.1471,
+          "win_rate": 0.3529,
+          "max_drawdown_pips": 40.3,
+          "exits": {
+            "stop": 11,
+            "target": 6,
+            "time": 0
+          }
+        },
+        "2026": {
+          "trades": 18,
+          "first_entry": "2026-01-18",
+          "last_exit": "2026-10-26",
+          "gross_pips": 184.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 2.0,
+          "net_pips": 159.3,
+          "mean_net_pips": 8.85,
+          "win_rate": 0.5556,
+          "max_drawdown_pips": 48.6,
+          "exits": {
+            "stop": 8,
+            "target": 10,
+            "time": 0
+          }
+        }
+      },
+      "regime_base": {
+        "warmup": {
+          "trades": 15,
+          "first_entry": "2003-05-18",
+          "last_exit": "2003-12-21",
+          "gross_pips": 49.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1.3,
+          "net_pips": 28.5,
+          "mean_net_pips": 1.9,
+          "win_rate": 0.4667,
+          "max_drawdown_pips": 51.7,
+          "exits": {
+            "stop": 8,
+            "target": 7,
+            "time": 0
+          }
+        },
+        "up": {
+          "trades": 109,
+          "first_entry": "2004-01-11",
+          "last_exit": "2025-10-20",
+          "gross_pips": 315.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 9.3,
+          "net_pips": 164.9,
+          "mean_net_pips": 1.5128,
+          "win_rate": 0.4404,
+          "max_drawdown_pips": 174.8,
+          "exits": {
+            "stop": 61,
+            "target": 48,
+            "time": 0
+          }
+        },
+        "range": {
+          "trades": 177,
+          "first_entry": "2004-01-18",
+          "last_exit": "2026-10-26",
+          "gross_pips": 342.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 17.7,
+          "net_pips": 94.8,
+          "mean_net_pips": 0.5356,
+          "win_rate": 0.4972,
+          "max_drawdown_pips": 229.2,
+          "exits": {
+            "stop": 89,
+            "target": 88,
+            "time": 0
+          }
+        },
+        "down": {
+          "trades": 109,
+          "first_entry": "2005-10-09",
+          "last_exit": "2022-11-14",
+          "gross_pips": -281.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 9.6,
+          "net_pips": -432.4,
+          "mean_net_pips": -3.967,
+          "win_rate": 0.3853,
+          "max_drawdown_pips": 544.2,
+          "exits": {
+            "stop": 67,
+            "target": 42,
+            "time": 0
+          }
+        }
+      }
+    },
+    "D1_momentum_20": {
+      "0.9": {
+        "train": {
+          "trades": 3940,
+          "first_entry": "2003-05-29",
+          "last_exit": "2015-12-31",
+          "gross_pips": -862.8,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 1144.5,
+          "net_pips": -5553.3,
+          "mean_net_pips": -1.4095,
+          "win_rate": 0.4916,
+          "max_drawdown_pips": 6900.6,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 3940
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -3.7579,
+            0.8236
+          ]
+        },
+        "validation": {
+          "trades": 1875,
+          "first_entry": "2016-01-03",
+          "last_exit": "2021-12-31",
+          "gross_pips": -2925.3,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 553.0,
+          "net_pips": -5165.8,
+          "mean_net_pips": -2.7551,
+          "win_rate": 0.4795,
+          "max_drawdown_pips": 5935.5,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1875
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.9781,
+            -0.4518
+          ]
+        },
+        "test": {
+          "trades": 1521,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": 1588.3,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 444.6,
+          "net_pips": -225.2,
+          "mean_net_pips": -0.1481,
+          "win_rate": 0.4852,
+          "max_drawdown_pips": 1890.9,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1521
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.2537,
+            1.9794
+          ]
+        }
+      },
+      "1.3": {
+        "train": {
+          "trades": 3940,
+          "first_entry": "2003-05-29",
+          "last_exit": "2015-12-31",
+          "gross_pips": -862.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1144.5,
+          "net_pips": -7129.3,
+          "mean_net_pips": -1.8095,
+          "win_rate": 0.4873,
+          "max_drawdown_pips": 8375.8,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 3940
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.1579,
+            0.4236
+          ]
+        },
+        "validation": {
+          "trades": 1875,
+          "first_entry": "2016-01-03",
+          "last_exit": "2021-12-31",
+          "gross_pips": -2925.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 553.0,
+          "net_pips": -5915.8,
+          "mean_net_pips": -3.1551,
+          "win_rate": 0.4736,
+          "max_drawdown_pips": 6464.7,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1875
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -5.3781,
+            -0.8518
+          ]
+        },
+        "test": {
+          "trades": 1521,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": 1588.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 444.6,
+          "net_pips": -833.6,
+          "mean_net_pips": -0.5481,
+          "win_rate": 0.4793,
+          "max_drawdown_pips": 2048.1,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1521
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.732,
+            1.572
+          ],
+          "mean_net_pips_block_bootstrap_99_17pct": [
+            -3.5349,
+            2.3345
+          ]
+        }
+      },
+      "2.0": {
+        "train": {
+          "trades": 3940,
+          "first_entry": "2003-05-29",
+          "last_exit": "2015-12-31",
+          "gross_pips": -862.8,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 1144.5,
+          "net_pips": -9887.3,
+          "mean_net_pips": -2.5095,
+          "win_rate": 0.4787,
+          "max_drawdown_pips": 10979.2,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 3940
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.8579,
+            -0.2764
+          ]
+        },
+        "validation": {
+          "trades": 1875,
+          "first_entry": "2016-01-03",
+          "last_exit": "2021-12-31",
+          "gross_pips": -2925.3,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 553.0,
+          "net_pips": -7228.3,
+          "mean_net_pips": -3.8551,
+          "win_rate": 0.4629,
+          "max_drawdown_pips": 7425.8,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1875
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -6.0781,
+            -1.5518
+          ]
+        },
+        "test": {
+          "trades": 1521,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": 1588.3,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 444.6,
+          "net_pips": -1898.3,
+          "mean_net_pips": -1.2481,
+          "win_rate": 0.4701,
+          "max_drawdown_pips": 2516.2,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1521
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -3.3537,
+            0.8794
+          ]
+        }
+      },
+      "yearly_base": {
+        "2003": {
+          "trades": 184,
+          "first_entry": "2003-05-29",
+          "last_exit": "2003-12-31",
+          "gross_pips": 1155.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 52.2,
+          "net_pips": 864.1,
+          "mean_net_pips": 4.6962,
+          "win_rate": 0.5815,
+          "max_drawdown_pips": 654.1,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 184
+          }
+        },
+        "2004": {
+          "trades": 313,
+          "first_entry": "2004-01-01",
+          "last_exit": "2004-12-31",
+          "gross_pips": -1606.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 87.6,
+          "net_pips": -2100.8,
+          "mean_net_pips": -6.7118,
+          "win_rate": 0.4856,
+          "max_drawdown_pips": 3739.2,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 313
+          }
+        },
+        "2005": {
+          "trades": 311,
+          "first_entry": "2005-01-02",
+          "last_exit": "2005-12-30",
+          "gross_pips": -448.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 94.7,
+          "net_pips": -947.1,
+          "mean_net_pips": -3.0453,
+          "win_rate": 0.4759,
+          "max_drawdown_pips": 1474.1,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2006": {
+          "trades": 312,
+          "first_entry": "2006-01-01",
+          "last_exit": "2006-12-31",
+          "gross_pips": -158.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 86.5,
+          "net_pips": -650.4,
+          "mean_net_pips": -2.0846,
+          "win_rate": 0.4583,
+          "max_drawdown_pips": 1702.5,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2007": {
+          "trades": 312,
+          "first_entry": "2007-01-01",
+          "last_exit": "2007-12-31",
+          "gross_pips": 682.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 85.8,
+          "net_pips": 191.2,
+          "mean_net_pips": 0.6128,
+          "win_rate": 0.4808,
+          "max_drawdown_pips": 682.3,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2008": {
+          "trades": 313,
+          "first_entry": "2008-01-01",
+          "last_exit": "2008-12-31",
+          "gross_pips": 974.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 91.7,
+          "net_pips": 476.2,
+          "mean_net_pips": 1.5214,
+          "win_rate": 0.492,
+          "max_drawdown_pips": 1844.6,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 313
+          }
+        },
+        "2009": {
+          "trades": 311,
+          "first_entry": "2009-01-01",
+          "last_exit": "2009-12-31",
+          "gross_pips": 540.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 86.8,
+          "net_pips": 49.1,
+          "mean_net_pips": 0.1579,
+          "win_rate": 0.4984,
+          "max_drawdown_pips": 1393.9,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2010": {
+          "trades": 312,
+          "first_entry": "2010-01-01",
+          "last_exit": "2010-12-31",
+          "gross_pips": 1677.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 95.1,
+          "net_pips": 1177.2,
+          "mean_net_pips": 3.7731,
+          "win_rate": 0.5288,
+          "max_drawdown_pips": 1145.5,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2011": {
+          "trades": 311,
+          "first_entry": "2011-01-02",
+          "last_exit": "2011-12-30",
+          "gross_pips": -206.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 89.3,
+          "net_pips": -700.0,
+          "mean_net_pips": -2.2508,
+          "win_rate": 0.4727,
+          "max_drawdown_pips": 2960.7,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2012": {
+          "trades": 313,
+          "first_entry": "2012-01-01",
+          "last_exit": "2012-12-31",
+          "gross_pips": -1535.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 90.4,
+          "net_pips": -2033.2,
+          "mean_net_pips": -6.4958,
+          "win_rate": 0.4409,
+          "max_drawdown_pips": 2627.2,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 313
+          }
+        },
+        "2013": {
+          "trades": 312,
+          "first_entry": "2013-01-01",
+          "last_exit": "2013-12-31",
+          "gross_pips": -452.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 87.8,
+          "net_pips": -945.7,
+          "mean_net_pips": -3.0311,
+          "win_rate": 0.484,
+          "max_drawdown_pips": 1349.4,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2014": {
+          "trades": 312,
+          "first_entry": "2014-01-01",
+          "last_exit": "2014-12-31",
+          "gross_pips": -111.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 98.3,
+          "net_pips": -614.9,
+          "mean_net_pips": -1.9708,
+          "win_rate": 0.484,
+          "max_drawdown_pips": 893.8,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2015": {
+          "trades": 312,
+          "first_entry": "2015-01-01",
+          "last_exit": "2015-12-31",
+          "gross_pips": -1075.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 94.6,
+          "net_pips": -1576.1,
+          "mean_net_pips": -5.0516,
+          "win_rate": 0.4904,
+          "max_drawdown_pips": 2753.8,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2016": {
+          "trades": 311,
+          "first_entry": "2016-01-03",
+          "last_exit": "2016-12-30",
+          "gross_pips": -2409.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 92.1,
+          "net_pips": -2906.3,
+          "mean_net_pips": -9.345,
+          "win_rate": 0.418,
+          "max_drawdown_pips": 3024.2,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2017": {
+          "trades": 311,
+          "first_entry": "2017-01-01",
+          "last_exit": "2017-12-29",
+          "gross_pips": -386.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 85.4,
+          "net_pips": -876.6,
+          "mean_net_pips": -2.8186,
+          "win_rate": 0.4823,
+          "max_drawdown_pips": 1182.3,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2018": {
+          "trades": 312,
+          "first_entry": "2018-01-01",
+          "last_exit": "2018-12-31",
+          "gross_pips": 53.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 94.1,
+          "net_pips": -446.0,
+          "mean_net_pips": -1.4295,
+          "win_rate": 0.4968,
+          "max_drawdown_pips": 1380.5,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2019": {
+          "trades": 312,
+          "first_entry": "2019-01-01",
+          "last_exit": "2019-12-31",
+          "gross_pips": -589.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 96.2,
+          "net_pips": -1091.1,
+          "mean_net_pips": -3.4971,
+          "win_rate": 0.4391,
+          "max_drawdown_pips": 1205.2,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2020": {
+          "trades": 313,
+          "first_entry": "2020-01-01",
+          "last_exit": "2020-12-31",
+          "gross_pips": 382.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 87.6,
+          "net_pips": -112.5,
+          "mean_net_pips": -0.3594,
+          "win_rate": 0.5272,
+          "max_drawdown_pips": 1253.5,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 313
+          }
+        },
+        "2021": {
+          "trades": 311,
+          "first_entry": "2021-01-03",
+          "last_exit": "2021-12-31",
+          "gross_pips": -70.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 95.4,
+          "net_pips": -570.4,
+          "mean_net_pips": -1.8341,
+          "win_rate": 0.4727,
+          "max_drawdown_pips": 1064.0,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2022": {
+          "trades": 311,
+          "first_entry": "2022-01-02",
+          "last_exit": "2022-12-30",
+          "gross_pips": 616.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 92.6,
+          "net_pips": 119.9,
+          "mean_net_pips": 0.3855,
+          "win_rate": 0.4791,
+          "max_drawdown_pips": 816.2,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2023": {
+          "trades": 311,
+          "first_entry": "2023-01-01",
+          "last_exit": "2023-12-29",
+          "gross_pips": -26.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 88.8,
+          "net_pips": -519.3,
+          "mean_net_pips": -1.6698,
+          "win_rate": 0.4791,
+          "max_drawdown_pips": 731.4,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2024": {
+          "trades": 313,
+          "first_entry": "2024-01-01",
+          "last_exit": "2024-12-31",
+          "gross_pips": -411.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 93.5,
+          "net_pips": -911.8,
+          "mean_net_pips": -2.9131,
+          "win_rate": 0.4569,
+          "max_drawdown_pips": 1053.3,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 313
+          }
+        },
+        "2025": {
+          "trades": 312,
+          "first_entry": "2025-01-01",
+          "last_exit": "2025-12-31",
+          "gross_pips": 320.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 85.6,
+          "net_pips": -170.8,
+          "mean_net_pips": -0.5474,
+          "win_rate": 0.4904,
+          "max_drawdown_pips": 782.6,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2026": {
+          "trades": 270,
+          "first_entry": "2026-01-01",
+          "last_exit": "2026-11-12",
+          "gross_pips": 1028.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 82.6,
+          "net_pips": 594.8,
+          "mean_net_pips": 2.203,
+          "win_rate": 0.4926,
+          "max_drawdown_pips": 278.7,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 270
+          }
+        }
+      },
+      "regime_base": {
+        "warmup": {
+          "trades": 180,
+          "first_entry": "2003-05-29",
+          "last_exit": "2003-12-26",
+          "gross_pips": 1055.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 51.2,
+          "net_pips": 769.9,
+          "mean_net_pips": 4.2772,
+          "win_rate": 0.5778,
+          "max_drawdown_pips": 654.1,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 180
+          }
+        },
+        "up": {
+          "trades": 1987,
+          "first_entry": "2003-12-26",
+          "last_exit": "2026-01-29",
+          "gross_pips": -134.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 551.3,
+          "net_pips": -3268.7,
+          "mean_net_pips": -1.645,
+          "win_rate": 0.4872,
+          "max_drawdown_pips": 4404.4,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1987
+          }
+        },
+        "range": {
+          "trades": 3640,
+          "first_entry": "2004-01-18",
+          "last_exit": "2026-11-12",
+          "gross_pips": -3017.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1065.2,
+          "net_pips": -8814.7,
+          "mean_net_pips": -2.4216,
+          "win_rate": 0.4772,
+          "max_drawdown_pips": 10520.3,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 3640
+          }
+        },
+        "down": {
+          "trades": 1531,
+          "first_entry": "2004-08-26",
+          "last_exit": "2026-10-15",
+          "gross_pips": -117.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 475.4,
+          "net_pips": -2583.6,
+          "mean_net_pips": -1.6875,
+          "win_rate": 0.4762,
+          "max_drawdown_pips": 4904.3,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1531
+          }
+        }
+      }
+    },
+    "D1_reversal_1": {
+      "0.9": {
+        "train": {
+          "trades": 3956,
+          "first_entry": "2003-05-07",
+          "last_exit": "2015-12-31",
+          "gross_pips": 8289.4,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 1155.2,
+          "net_pips": 3573.8,
+          "mean_net_pips": 0.9034,
+          "win_rate": 0.5061,
+          "max_drawdown_pips": 5505.6,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 3956
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.1563,
+            3.3014
+          ]
+        },
+        "validation": {
+          "trades": 1871,
+          "first_entry": "2016-01-03",
+          "last_exit": "2021-12-31",
+          "gross_pips": 1420.1,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 547.7,
+          "net_pips": -811.5,
+          "mean_net_pips": -0.4337,
+          "win_rate": 0.4832,
+          "max_drawdown_pips": 3916.7,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1871
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.401,
+            1.8035
+          ]
+        },
+        "test": {
+          "trades": 1516,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": -1626.3,
+          "roundtrip_pips": 0.9,
+          "financing_pips": 440.7,
+          "net_pips": -3431.4,
+          "mean_net_pips": -2.2635,
+          "win_rate": 0.4763,
+          "max_drawdown_pips": 3782.0,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1516
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.41,
+            -0.0451
+          ]
+        }
+      },
+      "1.3": {
+        "train": {
+          "trades": 3956,
+          "first_entry": "2003-05-07",
+          "last_exit": "2015-12-31",
+          "gross_pips": 8289.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1155.2,
+          "net_pips": 1991.4,
+          "mean_net_pips": 0.5034,
+          "win_rate": 0.5028,
+          "max_drawdown_pips": 6324.0,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 3956
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.5563,
+            2.9014
+          ]
+        },
+        "validation": {
+          "trades": 1871,
+          "first_entry": "2016-01-03",
+          "last_exit": "2021-12-31",
+          "gross_pips": 1420.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 547.7,
+          "net_pips": -1559.9,
+          "mean_net_pips": -0.8337,
+          "win_rate": 0.48,
+          "max_drawdown_pips": 4411.9,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1871
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -2.801,
+            1.4035
+          ]
+        },
+        "test": {
+          "trades": 1516,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": -1626.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 440.7,
+          "net_pips": -4037.8,
+          "mean_net_pips": -2.6635,
+          "win_rate": 0.469,
+          "max_drawdown_pips": 4303.2,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1516
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -4.9025,
+            -0.3374
+          ],
+          "mean_net_pips_block_bootstrap_99_17pct": [
+            -5.716,
+            0.4367
+          ]
+        }
+      },
+      "2.0": {
+        "train": {
+          "trades": 3956,
+          "first_entry": "2003-05-07",
+          "last_exit": "2015-12-31",
+          "gross_pips": 8289.4,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 1155.2,
+          "net_pips": -777.8,
+          "mean_net_pips": -0.1966,
+          "win_rate": 0.496,
+          "max_drawdown_pips": 7765.9,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 3956
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -3.2563,
+            2.2014
+          ]
+        },
+        "validation": {
+          "trades": 1871,
+          "first_entry": "2016-01-03",
+          "last_exit": "2021-12-31",
+          "gross_pips": 1420.1,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 547.7,
+          "net_pips": -2869.6,
+          "mean_net_pips": -1.5337,
+          "win_rate": 0.4682,
+          "max_drawdown_pips": 5298.7,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1871
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -3.501,
+            0.7035
+          ]
+        },
+        "test": {
+          "trades": 1516,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": -1626.3,
+          "roundtrip_pips": 2.0,
+          "financing_pips": 440.7,
+          "net_pips": -5099.0,
+          "mean_net_pips": -3.3635,
+          "win_rate": 0.4584,
+          "max_drawdown_pips": 5237.9,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1516
+          },
+          "mean_net_pips_block_bootstrap_95pct": [
+            -5.51,
+            -1.1451
+          ]
+        }
+      },
+      "yearly_base": {
+        "2003": {
+          "trades": 203,
+          "first_entry": "2003-05-07",
+          "last_exit": "2003-12-31",
+          "gross_pips": 967.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 59.6,
+          "net_pips": 644.4,
+          "mean_net_pips": 3.1744,
+          "win_rate": 0.5222,
+          "max_drawdown_pips": 956.9,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 203
+          }
+        },
+        "2004": {
+          "trades": 313,
+          "first_entry": "2004-01-01",
+          "last_exit": "2004-12-31",
+          "gross_pips": 2160.9,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 92.5,
+          "net_pips": 1661.5,
+          "mean_net_pips": 5.3083,
+          "win_rate": 0.5112,
+          "max_drawdown_pips": 1844.6,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 313
+          }
+        },
+        "2005": {
+          "trades": 311,
+          "first_entry": "2005-01-02",
+          "last_exit": "2005-12-30",
+          "gross_pips": 706.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 87.9,
+          "net_pips": 213.9,
+          "mean_net_pips": 0.6878,
+          "win_rate": 0.508,
+          "max_drawdown_pips": 1246.1,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2006": {
+          "trades": 312,
+          "first_entry": "2006-01-01",
+          "last_exit": "2006-12-31",
+          "gross_pips": -185.1,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 91.5,
+          "net_pips": -682.2,
+          "mean_net_pips": -2.1865,
+          "win_rate": 0.484,
+          "max_drawdown_pips": 1369.4,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2007": {
+          "trades": 312,
+          "first_entry": "2007-01-01",
+          "last_exit": "2007-12-31",
+          "gross_pips": 586.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 93.0,
+          "net_pips": 88.2,
+          "mean_net_pips": 0.2827,
+          "win_rate": 0.4872,
+          "max_drawdown_pips": 702.7,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2008": {
+          "trades": 313,
+          "first_entry": "2008-01-01",
+          "last_exit": "2008-12-31",
+          "gross_pips": -1224.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 90.3,
+          "net_pips": -1721.6,
+          "mean_net_pips": -5.5003,
+          "win_rate": 0.5208,
+          "max_drawdown_pips": 2676.5,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 313
+          }
+        },
+        "2009": {
+          "trades": 312,
+          "first_entry": "2009-01-01",
+          "last_exit": "2009-12-31",
+          "gross_pips": 983.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 91.8,
+          "net_pips": 485.9,
+          "mean_net_pips": 1.5574,
+          "win_rate": 0.5032,
+          "max_drawdown_pips": 1673.3,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2010": {
+          "trades": 312,
+          "first_entry": "2010-01-01",
+          "last_exit": "2010-12-31",
+          "gross_pips": -1696.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 91.1,
+          "net_pips": -2193.4,
+          "mean_net_pips": -7.0301,
+          "win_rate": 0.4519,
+          "max_drawdown_pips": 3092.2,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2011": {
+          "trades": 311,
+          "first_entry": "2011-01-02",
+          "last_exit": "2011-12-30",
+          "gross_pips": 788.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 91.1,
+          "net_pips": 292.8,
+          "mean_net_pips": 0.9415,
+          "win_rate": 0.5048,
+          "max_drawdown_pips": 1582.4,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2012": {
+          "trades": 312,
+          "first_entry": "2012-01-01",
+          "last_exit": "2012-12-31",
+          "gross_pips": 628.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 89.9,
+          "net_pips": 133.3,
+          "mean_net_pips": 0.4272,
+          "win_rate": 0.4679,
+          "max_drawdown_pips": 1748.8,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2013": {
+          "trades": 312,
+          "first_entry": "2013-01-01",
+          "last_exit": "2013-12-31",
+          "gross_pips": 3040.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 92.4,
+          "net_pips": 2542.7,
+          "mean_net_pips": 8.1497,
+          "win_rate": 0.5417,
+          "max_drawdown_pips": 419.1,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2014": {
+          "trades": 309,
+          "first_entry": "2014-01-01",
+          "last_exit": "2014-12-31",
+          "gross_pips": 1773.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 89.2,
+          "net_pips": 1282.7,
+          "mean_net_pips": 4.1511,
+          "win_rate": 0.5307,
+          "max_drawdown_pips": 713.9,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 309
+          }
+        },
+        "2015": {
+          "trades": 312,
+          "first_entry": "2015-01-01",
+          "last_exit": "2015-12-31",
+          "gross_pips": -690.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 90.2,
+          "net_pips": -1186.5,
+          "mean_net_pips": -3.8029,
+          "win_rate": 0.5,
+          "max_drawdown_pips": 2725.2,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2016": {
+          "trades": 310,
+          "first_entry": "2016-01-03",
+          "last_exit": "2016-12-30",
+          "gross_pips": 800.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 89.3,
+          "net_pips": 308.4,
+          "mean_net_pips": 0.9948,
+          "win_rate": 0.4935,
+          "max_drawdown_pips": 1095.4,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 310
+          }
+        },
+        "2017": {
+          "trades": 311,
+          "first_entry": "2017-01-01",
+          "last_exit": "2017-12-29",
+          "gross_pips": 2494.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 90.6,
+          "net_pips": 1999.8,
+          "mean_net_pips": 6.4302,
+          "win_rate": 0.5273,
+          "max_drawdown_pips": 412.1,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2018": {
+          "trades": 311,
+          "first_entry": "2018-01-01",
+          "last_exit": "2018-12-31",
+          "gross_pips": -412.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 91.2,
+          "net_pips": -907.5,
+          "mean_net_pips": -2.918,
+          "win_rate": 0.4727,
+          "max_drawdown_pips": 1323.2,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2019": {
+          "trades": 311,
+          "first_entry": "2019-01-01",
+          "last_exit": "2019-12-31",
+          "gross_pips": -349.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 91.6,
+          "net_pips": -845.6,
+          "mean_net_pips": -2.719,
+          "win_rate": 0.4469,
+          "max_drawdown_pips": 1023.0,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2020": {
+          "trades": 313,
+          "first_entry": "2020-01-01",
+          "last_exit": "2020-12-31",
+          "gross_pips": -1232.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 92.7,
+          "net_pips": -1731.8,
+          "mean_net_pips": -5.5329,
+          "win_rate": 0.4537,
+          "max_drawdown_pips": 2100.6,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 313
+          }
+        },
+        "2021": {
+          "trades": 310,
+          "first_entry": "2021-01-03",
+          "last_exit": "2021-12-31",
+          "gross_pips": 70.8,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 89.4,
+          "net_pips": -421.6,
+          "mean_net_pips": -1.36,
+          "win_rate": 0.4839,
+          "max_drawdown_pips": 821.0,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 310
+          }
+        },
+        "2022": {
+          "trades": 311,
+          "first_entry": "2022-01-02",
+          "last_exit": "2022-12-30",
+          "gross_pips": -755.6,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 90.0,
+          "net_pips": -1249.9,
+          "mean_net_pips": -4.019,
+          "win_rate": 0.4662,
+          "max_drawdown_pips": 1559.9,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 311
+          }
+        },
+        "2023": {
+          "trades": 310,
+          "first_entry": "2023-01-01",
+          "last_exit": "2023-12-29",
+          "gross_pips": -943.2,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 91.5,
+          "net_pips": -1437.7,
+          "mean_net_pips": -4.6377,
+          "win_rate": 0.4355,
+          "max_drawdown_pips": 1573.0,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 310
+          }
+        },
+        "2024": {
+          "trades": 312,
+          "first_entry": "2024-01-01",
+          "last_exit": "2024-12-31",
+          "gross_pips": 391.4,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 90.6,
+          "net_pips": -104.8,
+          "mean_net_pips": -0.3359,
+          "win_rate": 0.4776,
+          "max_drawdown_pips": 527.8,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 312
+          }
+        },
+        "2025": {
+          "trades": 310,
+          "first_entry": "2025-01-01",
+          "last_exit": "2025-12-30",
+          "gross_pips": -108.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 90.2,
+          "net_pips": -601.7,
+          "mean_net_pips": -1.941,
+          "win_rate": 0.4677,
+          "max_drawdown_pips": 1097.9,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 310
+          }
+        },
+        "2026": {
+          "trades": 269,
+          "first_entry": "2026-01-01",
+          "last_exit": "2026-11-12",
+          "gross_pips": -86.3,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 76.8,
+          "net_pips": -512.8,
+          "mean_net_pips": -1.9063,
+          "win_rate": 0.5093,
+          "max_drawdown_pips": 759.7,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 269
+          }
+        }
+      },
+      "regime_base": {
+        "warmup": {
+          "trades": 199,
+          "first_entry": "2003-05-07",
+          "last_exit": "2003-12-26",
+          "gross_pips": 1101.7,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 58.4,
+          "net_pips": 784.6,
+          "mean_net_pips": 3.9427,
+          "win_rate": 0.5276,
+          "max_drawdown_pips": 956.9,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 199
+          }
+        },
+        "up": {
+          "trades": 1986,
+          "first_entry": "2003-12-26",
+          "last_exit": "2026-01-29",
+          "gross_pips": 7555.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 590.4,
+          "net_pips": 4382.8,
+          "mean_net_pips": 2.2068,
+          "win_rate": 0.5,
+          "max_drawdown_pips": 2094.6,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1986
+          }
+        },
+        "range": {
+          "trades": 3630,
+          "first_entry": "2004-01-18",
+          "last_exit": "2026-11-12",
+          "gross_pips": -1379.5,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 1051.7,
+          "net_pips": -7150.2,
+          "mean_net_pips": -1.9698,
+          "win_rate": 0.4799,
+          "max_drawdown_pips": 8362.1,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 3630
+          }
+        },
+        "down": {
+          "trades": 1530,
+          "first_entry": "2004-08-26",
+          "last_exit": "2026-10-15",
+          "gross_pips": 915.0,
+          "roundtrip_pips": 1.3,
+          "financing_pips": 444.4,
+          "net_pips": -1518.4,
+          "mean_net_pips": -0.9924,
+          "win_rate": 0.4967,
+          "max_drawdown_pips": 4156.6,
+          "exits": {
+            "stop": 0,
+            "target": 0,
+            "time": 1530
+          }
+        }
+      }
+    },
+    "H3_frequency": {
+      "weeks": 1221,
+      "revisited": 1140,
+      "frequency": 0.9337,
+      "wilson_95pct": [
+        0.9183,
+        0.9463
+      ],
+      "by_period": {
+        "train": {
+          "weeks": 658,
+          "revisited": 612
+        },
+        "validation": {
+          "weeks": 311,
+          "revisited": 291
+        },
+        "test": {
+          "weeks": 252,
+          "revisited": 237
+        }
+      },
+      "by_year": {
+        "2003": {
+          "weeks": 34,
+          "revisited": 32
+        },
+        "2004": {
+          "weeks": 52,
+          "revisited": 50
+        },
+        "2005": {
+          "weeks": 52,
+          "revisited": 46
+        },
+        "2006": {
+          "weeks": 53,
+          "revisited": 50
+        },
+        "2007": {
+          "weeks": 51,
+          "revisited": 50
+        },
+        "2008": {
+          "weeks": 52,
+          "revisited": 49
+        },
+        "2009": {
+          "weeks": 52,
+          "revisited": 46
+        },
+        "2010": {
+          "weeks": 52,
+          "revisited": 48
+        },
+        "2011": {
+          "weeks": 52,
+          "revisited": 47
+        },
+        "2012": {
+          "weeks": 53,
+          "revisited": 48
+        },
+        "2013": {
+          "weeks": 51,
+          "revisited": 47
+        },
+        "2014": {
+          "weeks": 52,
+          "revisited": 49
+        },
+        "2015": {
+          "weeks": 52,
+          "revisited": 50
+        },
+        "2016": {
+          "weeks": 52,
+          "revisited": 50
+        },
+        "2017": {
+          "weeks": 51,
+          "revisited": 49
+        },
+        "2018": {
+          "weeks": 52,
+          "revisited": 51
+        },
+        "2019": {
+          "weeks": 52,
+          "revisited": 45
+        },
+        "2020": {
+          "weeks": 52,
+          "revisited": 46
+        },
+        "2021": {
+          "weeks": 52,
+          "revisited": 50
+        },
+        "2022": {
+          "weeks": 52,
+          "revisited": 47
+        },
+        "2023": {
+          "weeks": 51,
+          "revisited": 49
+        },
+        "2024": {
+          "weeks": 52,
+          "revisited": 50
+        },
+        "2025": {
+          "weeks": 52,
+          "revisited": 50
+        },
+        "2026": {
+          "weeks": 45,
+          "revisited": 41
+        }
+      },
+      "by_regime": {
+        "warmup": {
+          "weeks": 33,
+          "revisited": 31
+        },
+        "up": {
+          "weeks": 328,
+          "revisited": 313
+        },
+        "range": {
+          "weeks": 608,
+          "revisited": 568
+        },
+        "down": {
+          "weeks": 252,
+          "revisited": 228
+        }
+      }
+    }
+  }
+}

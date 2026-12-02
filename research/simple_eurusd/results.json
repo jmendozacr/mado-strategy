@@ -1,0 +1,229 @@
+{
+  "source": "D:\\Josu\u00e9\\Desktop\\data\\EURUSD_D1_200305050000_202611120000.csv",
+  "sha256": "ac13961b6bdcee5f0d80531be3cbe25268a0d7f0f8dd75f062fbbfb1aa313300",
+  "bars": 7361,
+  "first_bar": "2003-05-05T00:00:00",
+  "last_bar": "2026-11-12T00:00:00",
+  "base_costs_pips": {
+    "spread": 0.8,
+    "slippage": 0.1,
+    "long_financing": 0.2,
+    "short_financing": 0.3
+  },
+  "results": {
+    "momentum_20": {
+      "zero_cost": {
+        "train": {
+          "trades": 4253,
+          "first_entry": "2003-05-29",
+          "last_exit": "2017-01-01",
+          "gross_pips": -3283.7,
+          "net_pips": -3283.7,
+          "mean_net_pips": -0.7721,
+          "win_rate": 0.4987,
+          "profit_factor": 0.9716,
+          "max_drawdown_pips": 7190.6
+        },
+        "validation": {
+          "trades": 1563,
+          "first_entry": "2017-01-01",
+          "last_exit": "2021-12-31",
+          "gross_pips": -566.3,
+          "net_pips": -566.3,
+          "mean_net_pips": -0.3623,
+          "win_rate": 0.5131,
+          "profit_factor": 0.9773,
+          "max_drawdown_pips": 2619.4
+        },
+        "test": {
+          "trades": 1521,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": 1588.3,
+          "net_pips": 1588.3,
+          "mean_net_pips": 1.0442,
+          "win_rate": 0.4997,
+          "profit_factor": 1.0639,
+          "max_drawdown_pips": 1421.7
+        }
+      },
+      "base": {
+        "train": {
+          "trades": 4253,
+          "first_entry": "2003-05-29",
+          "last_exit": "2017-01-01",
+          "gross_pips": -3283.7,
+          "net_pips": -8774.5,
+          "mean_net_pips": -2.0631,
+          "win_rate": 0.4851,
+          "profit_factor": 0.9259,
+          "max_drawdown_pips": 10041.2
+        },
+        "validation": {
+          "trades": 1563,
+          "first_entry": "2017-01-01",
+          "last_exit": "2021-12-31",
+          "gross_pips": -566.3,
+          "net_pips": -2589.6,
+          "mean_net_pips": -1.6568,
+          "win_rate": 0.4882,
+          "profit_factor": 0.9001,
+          "max_drawdown_pips": 3407.0
+        },
+        "test": {
+          "trades": 1521,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": 1588.3,
+          "net_pips": -377.3,
+          "mean_net_pips": -0.2481,
+          "win_rate": 0.4826,
+          "profit_factor": 0.9854,
+          "max_drawdown_pips": 1930.2
+        }
+      },
+      "double_cost": {
+        "train": {
+          "trades": 4253,
+          "first_entry": "2003-05-29",
+          "last_exit": "2017-01-01",
+          "gross_pips": -3283.7,
+          "net_pips": -14265.3,
+          "mean_net_pips": -3.3542,
+          "win_rate": 0.4698,
+          "profit_factor": 0.8824,
+          "max_drawdown_pips": 15283.0
+        },
+        "validation": {
+          "trades": 1563,
+          "first_entry": "2017-01-01",
+          "last_exit": "2021-12-31",
+          "gross_pips": -566.3,
+          "net_pips": -4612.9,
+          "mean_net_pips": -2.9513,
+          "win_rate": 0.4722,
+          "profit_factor": 0.8289,
+          "max_drawdown_pips": 4868.2
+        },
+        "test": {
+          "trades": 1521,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": 1588.3,
+          "net_pips": -2342.9,
+          "mean_net_pips": -1.5404,
+          "win_rate": 0.4655,
+          "profit_factor": 0.9128,
+          "max_drawdown_pips": 2851.3
+        }
+      }
+    },
+    "reversal_1": {
+      "zero_cost": {
+        "train": {
+          "trades": 4268,
+          "first_entry": "2003-05-07",
+          "last_exit": "2017-01-01",
+          "gross_pips": 9202.9,
+          "net_pips": 9202.9,
+          "mean_net_pips": 2.1563,
+          "win_rate": 0.518,
+          "profit_factor": 1.0836,
+          "max_drawdown_pips": 4320.7
+        },
+        "validation": {
+          "trades": 1560,
+          "first_entry": "2017-01-01",
+          "last_exit": "2021-12-31",
+          "gross_pips": 568.5,
+          "net_pips": 568.5,
+          "mean_net_pips": 0.3644,
+          "win_rate": 0.4955,
+          "profit_factor": 1.0234,
+          "max_drawdown_pips": 2793.5
+        },
+        "test": {
+          "trades": 1516,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": -1626.3,
+          "net_pips": -1626.3,
+          "mean_net_pips": -1.0728,
+          "win_rate": 0.4921,
+          "profit_factor": 0.9384,
+          "max_drawdown_pips": 2497.5
+        }
+      },
+      "base": {
+        "train": {
+          "trades": 4268,
+          "first_entry": "2003-05-07",
+          "last_exit": "2017-01-01",
+          "gross_pips": 9202.9,
+          "net_pips": 3688.9,
+          "mean_net_pips": 0.8643,
+          "win_rate": 0.5042,
+          "profit_factor": 1.0327,
+          "max_drawdown_pips": 5710.2
+        },
+        "validation": {
+          "trades": 1560,
+          "first_entry": "2017-01-01",
+          "last_exit": "2021-12-31",
+          "gross_pips": 568.5,
+          "net_pips": -1449.3,
+          "mean_net_pips": -0.929,
+          "win_rate": 0.4776,
+          "profit_factor": 0.9428,
+          "max_drawdown_pips": 4040.5
+        },
+        "test": {
+          "trades": 1516,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": -1626.3,
+          "net_pips": -3583.0,
+          "mean_net_pips": -2.3635,
+          "win_rate": 0.473,
+          "profit_factor": 0.8692,
+          "max_drawdown_pips": 3912.3
+        }
+      },
+      "double_cost": {
+        "train": {
+          "trades": 4268,
+          "first_entry": "2003-05-07",
+          "last_exit": "2017-01-01",
+          "gross_pips": 9202.9,
+          "net_pips": -1825.1,
+          "mean_net_pips": -0.4276,
+          "win_rate": 0.4911,
+          "profit_factor": 0.9842,
+          "max_drawdown_pips": 8369.2
+        },
+        "validation": {
+          "trades": 1560,
+          "first_entry": "2017-01-01",
+          "last_exit": "2021-12-31",
+          "gross_pips": 568.5,
+          "net_pips": -3467.1,
+          "mean_net_pips": -2.2225,
+          "win_rate": 0.4641,
+          "profit_factor": 0.8687,
+          "max_drawdown_pips": 5674.3
+        },
+        "test": {
+          "trades": 1516,
+          "first_entry": "2022-01-02",
+          "last_exit": "2026-11-12",
+          "gross_pips": -1626.3,
+          "net_pips": -5539.7,
+          "mean_net_pips": -3.6542,
+          "win_rate": 0.4545,
+          "profit_factor": 0.8052,
+          "max_drawdown_pips": 5676.2
+        }
+      }
+    }
+  }
+}
