@@ -25,8 +25,13 @@ inputs, same output by construction).
 
 ## Headline finding: the filter almost never engages
 
-**736 sessions reached the point where the FVG gate is evaluated** (Model-1 confirmed, CRT still
-live). Of those, the gate **passed in 733 (99.6%)** and failed in only **3 (0.4%)** — one per
+> **Correction (post-publication review)**: this section originally read "736 sessions reached...
+> passed in 733" — an arithmetic slip; `RR_FLOOR_REJECTED + UNFILLED_ORDER + ENTERED` under
+> Control is 349+90+300 = **739**, not 736, and the gate passed in 736 (739-3), not 733. Fixed
+> below; the substantive finding (near-total pass rate, null paired effect) is unchanged.
+
+**739 sessions reached the point where the FVG gate is evaluated** (Model-1 confirmed, CRT still
+live). Of those, the gate **passed in 736 (99.6%)** and failed in only **3 (0.4%)** — one per
 instrument is not the pattern; the 3 failures are EURUSD (2), USDCAD (1), AUDUSD (0). **All 3
 failures were `zone_untouched`** — zero sessions failed on "no qualifying zone at all" and zero on
 "first touch after confirmation." **Every one of the 736 gate-passing sessions reconciled
@@ -118,7 +123,7 @@ figure identical to Control, by construction (S6).
 **Did the rule reproduce Josué's own chart reading?** Yes, exactly, on both reviewed replays.
 
 **Did it improve historical performance?** **The question is not answered by this run — the
-filter essentially never activates.** With the gate passing 733 of 736 reachable sessions (99.6%)
+filter essentially never activates.** With the gate passing 736 of 739 reachable sessions (99.6%)
 and every passing session reconciling exactly against Control, net R, win rate, and drawdown are
 **identical** between Control and Variant down to the fourth decimal. The 95% paired confidence
 interval is `[0.0, 0.0]` because there is, in this specific operationalization, essentially no

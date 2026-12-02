@@ -13,7 +13,8 @@ Complete. `docs/01-protocol.md` (pre-registered before any outcome), `docs/02-re
 (real-data results).
 
 Headline: both of Josué's reviewed replays reproduced exactly. The paired performance question is
-NOT answered by this run — the FVG-touch gate passes 99.6% of reachable sessions (733/736)
+NOT answered by this run — the FVG-touch gate passes 99.6% of reachable sessions (736/739,
+corrected — an earlier arithmetic slip read 733/736)
 because the no-expiry, any-known-zone, no-distance-limit eligibility rule (reused verbatim,
 distance optimization explicitly out of scope) accumulates thousands of zones per instrument over
 a decade. Net R, win rate, and drawdown are identical between Control and Variant; 95% paired CI

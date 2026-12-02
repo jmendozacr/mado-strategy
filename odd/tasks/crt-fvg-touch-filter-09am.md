@@ -50,7 +50,8 @@ change either reviewed decision).
   inline. **DONE** — background runs, all 3 symbols.
 - [x] T6 — funnel (no-zone / zone-untouched / touch-after-confirmation distinguished), paired
   comparison (primary metric, date-block bootstrap), totals by instrument/year. Route: inline.
-  **DONE** — gate passed 733/736 (99.6%); paired point estimate 0.0R, 95% CI [0.0, 0.0] (both
+  **DONE** — gate passed 736/739 (99.6%, corrected: an earlier arithmetic slip read 733/736);
+  paired point estimate 0.0R, 95% CI [0.0, 0.0] (both
   full-population and unambiguous subset); a post-hoc sensitivity check (fill-status-aware
   eligibility) still shows 98.4% (727/739) pass rate.
 - [x] T7 — dated charts (retained + rejected setup, if both exist). Route: inline. **DONE** — both
@@ -61,7 +62,7 @@ change either reviewed decision).
 
 **Closed.** The mechanical rule reproduces both of Josué's reviewed replays exactly. The paired
 performance question is NOT answered by this run: the FVG-touch gate passes 99.6% of reachable
-sessions (733/736) because the no-expiry, any-known-zone, no-distance-limit eligibility rule
+sessions (736/739) because the no-expiry, any-known-zone, no-distance-limit eligibility rule
 (reused verbatim per the protocol, distance optimization explicitly out of scope) accumulates
 thousands of zones per instrument over a decade, making the requirement nearly always satisfied.
 Net R, win rate, and drawdown are identical between Control and Variant; the 95% paired CI is
