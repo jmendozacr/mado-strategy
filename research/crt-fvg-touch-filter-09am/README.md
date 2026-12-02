@@ -9,7 +9,16 @@ exact matches) and every operational choice the existing FVG implementation leav
 
 ## Status
 
-Protocol pre-registered, `docs/01-protocol.md`, before any outcome is computed.
+Complete. `docs/01-protocol.md` (pre-registered before any outcome), `docs/02-results.md`
+(real-data results).
+
+Headline: both of Josué's reviewed replays reproduced exactly. The paired performance question is
+NOT answered by this run — the FVG-touch gate passes 99.6% of reachable sessions (733/736)
+because the no-expiry, any-known-zone, no-distance-limit eligibility rule (reused verbatim,
+distance optimization explicitly out of scope) accumulates thousands of zones per instrument over
+a decade. Net R, win rate, and drawdown are identical between Control and Variant; 95% paired CI
+is [0.0, 0.0]. Largest remaining limitation: this establishes that THIS specific rule does
+nothing, not whether a more selective (recency/proximity-constrained) version would help.
 
 ## Layout
 

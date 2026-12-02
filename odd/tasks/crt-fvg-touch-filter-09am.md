@@ -37,21 +37,38 @@ change either reviewed decision).
 
 ## Tasks
 
-- [ ] T1 (S0-S9) — pre-register protocol, including the fidelity checks. Route: inline.
-- [ ] T2 (S8) — synthetic unit tests (gate pass, no zone, zone untouched, touch-after-confirmation,
+- [x] T1 (S0-S9) — pre-register protocol, including the fidelity checks. Route: inline. **DONE**
+  (`fcc7cd0`).
+- [x] T2 (S8) — synthetic unit tests (gate pass, no zone, zone untouched, touch-after-confirmation,
   same-bar touch, D1/H4/both labelling, CRT-resolved short-circuit, 13:00 boundary), fixed before
-  real data. Route: inline.
-- [ ] T3 — implement `fvgf/zones.py` (D1/H4 construction, known-by-09:00, touch scan) and
-  `fvgf/session.py` (control + FVG gate) until T2 passes. Route: inline.
-- [ ] T4 — reconcile every retained trade against the control before trusting any Variant number.
-  Route: inline.
-- [ ] T5 — run Control/Variant on real EURUSD/USDCAD/AUDUSD data, full available history. Route:
-  inline.
-- [ ] T6 — funnel (no-zone / zone-untouched / touch-after-confirmation distinguished), paired
+  real data. Route: inline. **DONE** — 11 tests (`6df6964`).
+- [x] T3 — implement `fvgf/zones.py` (D1/H4 construction, known-by-09:00, touch scan) and
+  `fvgf/session.py` (control + FVG gate) until T2 passes. Route: inline. **DONE** (`6df6964`).
+- [x] T4 — reconcile every retained trade against the control before trusting any Variant number.
+  Route: inline. **DONE** — 736 gate-passing sessions checked field-by-field, 0 mismatches.
+- [x] T5 — run Control/Variant on real EURUSD/USDCAD/AUDUSD data, full available history. Route:
+  inline. **DONE** — background runs, all 3 symbols.
+- [x] T6 — funnel (no-zone / zone-untouched / touch-after-confirmation distinguished), paired
   comparison (primary metric, date-block bootstrap), totals by instrument/year. Route: inline.
-- [ ] T7 — dated charts (retained + rejected setup, if both exist). Route: inline.
-- [ ] T8 — write `docs/02-results.md`: whether the rule reproduced Josué's chart reading (yes,
-  both exact) and whether it improved historical performance (the paired result).
+  **DONE** — gate passed 733/736 (99.6%); paired point estimate 0.0R, 95% CI [0.0, 0.0] (both
+  full-population and unambiguous subset); a post-hoc sensitivity check (fill-status-aware
+  eligibility) still shows 98.4% (727/739) pass rate.
+- [x] T7 — dated charts (retained + rejected setup, if both exist). Route: inline. **DONE** — both
+  found and charted (EURUSD 2015-01-15 retained, EURUSD 2022-07-11 rejected).
+- [x] T8 — write `docs/02-results.md`: whether the rule reproduced Josué's chart reading (yes,
+  both exact) and whether it improved historical performance (the paired result). Route: inline.
+  **DONE**.
+
+**Closed.** The mechanical rule reproduces both of Josué's reviewed replays exactly. The paired
+performance question is NOT answered by this run: the FVG-touch gate passes 99.6% of reachable
+sessions (733/736) because the no-expiry, any-known-zone, no-distance-limit eligibility rule
+(reused verbatim per the protocol, distance optimization explicitly out of scope) accumulates
+thousands of zones per instrument over a decade, making the requirement nearly always satisfied.
+Net R, win rate, and drawdown are identical between Control and Variant; the 95% paired CI is
+[0.0, 0.0] because there is essentially no variation to estimate. Largest remaining limitation:
+this experiment establishes that THIS specific rule does nothing, not whether a more selective
+(recency- or proximity-constrained) version of the same idea would help — testing that would
+require a constraint this task was explicitly scoped not to add.
 
 ## Log
 
