@@ -3,10 +3,10 @@ from pcrt_stats.compare_versions import (
 )
 
 
-def _outcome(outcome, daily_bias=None, bias_reason=None, r_multiple=None, trade_outcome=None):
+def _outcome(outcome, daily_bias=None, bias_reason=None, r_multiple=None, trade_outcome=None, state_uncertain=False):
     return {
         "outcome": outcome, "daily_bias": daily_bias, "bias_reason": bias_reason,
-        "r_multiple": r_multiple, "trade_outcome": trade_outcome,
+        "r_multiple": r_multiple, "trade_outcome": trade_outcome, "state_uncertain": state_uncertain,
     }
 
 
@@ -20,6 +20,25 @@ def test_common_evaluable_excludes_only_both_missing_and_can_drop_conflicts():
     assert len(full) == 2  # only the first (both missing) is dropped
     unambiguous = common_evaluable_sessions(pairs, unambiguous_only=True)
     assert len(unambiguous) == 1  # the conflict session is also dropped here
+
+
+def test_unambiguous_subset_also_drops_state_uncertain_sessions_not_just_conflicts():
+    """Regression test for the post-publication correction: the first
+    published run excluded only CRT_DIRECTION_CONFLICT from the
+    unambiguous subset, missing state_uncertain entirely."""
+    pairs = {
+        ("EURUSD", "2024-01-01"): {"arm_a": _outcome("NO_DAILY_BIAS"), "arm_b": _outcome("NO_ACTIVE_CRT", bias_reason="NO_ACTIVE_CRT")},
+        ("EURUSD", "2024-01-02"): {"arm_a": _outcome("NO_DAILY_BIAS"), "arm_b": _outcome("NO_ACTIVE_CRT", bias_reason="CRT_DIRECTION_CONFLICT")},
+        ("EURUSD", "2024-01-03"): {
+            "arm_a": _outcome("ENTERED", daily_bias="bullish", trade_outcome="win", r_multiple=1.0),
+            "arm_b": _outcome("ENTERED", daily_bias="bullish", trade_outcome="win", r_multiple=1.0, state_uncertain=True),
+        },
+    }
+    full = common_evaluable_sessions(pairs)
+    assert len(full) == 3
+    unambiguous = common_evaluable_sessions(pairs, unambiguous_only=True)
+    assert len(unambiguous) == 1  # both the conflict AND the state_uncertain session are dropped
+    assert ("EURUSD", "2024-01-01") in unambiguous
 
 
 def test_added_removed_shared_changed_classification():

@@ -1,9 +1,17 @@
 """S10: paired Arm B vs. Arm A comparison. Primary metric: net R per
 common evaluable instrument-session, B minus A. Reported alongside the
-"unambiguous" subset (excludes `CRT_DIRECTION_CONFLICT` sessions, S4) --
-never substituted for the full-population metric. Shared/added/removed/
-changed trade breakdown; date-block paired bootstrap, same method as
+"unambiguous" subset -- the protocol (S10) excludes BOTH
+`CRT_DIRECTION_CONFLICT` sessions (S4) AND `state_uncertain` sessions
+(S2/S8's tracking-gap flag) from it, never substituted for the
+full-population metric. Shared/added/removed/changed trade breakdown;
+date-block paired bootstrap, same method as
 `research/crt-sweep-no-key-level-09am/nkl_stats/compare_versions.py`.
+
+CORRECTION (post-publication review): the first published run of this
+module excluded only `CRT_DIRECTION_CONFLICT` from the unambiguous
+subset, missing the `state_uncertain` exclusion the protocol also
+requires -- 71 additional sessions. Fixed here; see
+`docs/02-results.md`'s correction note for the reconciled numbers.
 """
 from __future__ import annotations
 
@@ -41,11 +49,18 @@ def _realized_r(outcome: dict) -> float:
 
 
 def common_evaluable_sessions(pairs: dict, unambiguous_only: bool = False) -> dict:
+    """"Unambiguous" (S10) excludes BOTH `CRT_DIRECTION_CONFLICT` sessions
+    (S4 -- no bias Arm B could honestly assign) AND `state_uncertain`
+    sessions (S2/S8 -- a data gap occurred during some live CRT's own
+    tracking window, so Arm B's read for that session is not fully
+    trustworthy either) -- never only the former."""
     out = {}
     for k, rec in pairs.items():
         if rec["arm_a"]["outcome"] == "MISSING_DATA" and rec["arm_b"]["outcome"] == "MISSING_DATA":
             continue
         if unambiguous_only and rec["arm_b"].get("bias_reason") == "CRT_DIRECTION_CONFLICT":
+            continue
+        if unambiguous_only and rec["arm_b"].get("state_uncertain"):
             continue
         out[k] = rec
     return out
@@ -111,10 +126,21 @@ def block_bootstrap_by_date(pairs: dict, unambiguous_only: bool, n_boot: int = N
 
 def run() -> dict:
     pairs = load_pairs()
+    full = common_evaluable_sessions(pairs)
+    unambiguous = common_evaluable_sessions(pairs, unambiguous_only=True)
+    conflicts_only_excluded = {
+        k: rec for k, rec in full.items() if rec["arm_b"].get("bias_reason") == "CRT_DIRECTION_CONFLICT"
+    }
+    state_uncertain_additionally_excluded = {
+        k: rec for k, rec in full.items()
+        if rec["arm_b"].get("bias_reason") != "CRT_DIRECTION_CONFLICT" and rec["arm_b"].get("state_uncertain")
+    }
     return {
-        "n_common_evaluable_sessions": len(common_evaluable_sessions(pairs)),
-        "n_unambiguous_sessions": len(common_evaluable_sessions(pairs, unambiguous_only=True)),
-        "n_conflict_excluded_from_unambiguous": len(common_evaluable_sessions(pairs)) - len(common_evaluable_sessions(pairs, unambiguous_only=True)),
+        "n_common_evaluable_sessions": len(full),
+        "n_unambiguous_sessions": len(unambiguous),
+        "n_excluded_from_unambiguous_total": len(full) - len(unambiguous),
+        "n_excluded_for_conflict": len(conflicts_only_excluded),
+        "n_excluded_additionally_for_state_uncertain": len(state_uncertain_additionally_excluded),
         "trade_change_breakdown": trade_change_breakdown(pairs),
         "primary_metric_full_population": block_bootstrap_by_date(pairs, unambiguous_only=False),
         "primary_metric_unambiguous_subset": block_bootstrap_by_date(pairs, unambiguous_only=True),
