@@ -8,7 +8,7 @@ from __future__ import annotations
 import bisect
 import sys
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -78,6 +78,23 @@ def _location_category(
     return "beyond"
 
 
+def _h4_close_instant(candle) -> datetime:
+    """The production H4 series' own `.timestamp` is each candle's OPEN
+    (the whole codebase's convention, `causal_intrabar.available_at`
+    adds the duration to reach the close)."""
+    return ci.available_at(candle, ci.H4_DURATION)
+
+
+def _d1_close_instant(candle) -> datetime:
+    """`fvgf.zones.build_daily_ohlc_series` sets each D1 candle's own
+    `.timestamp` to its CLOSE directly (not its open) -- using
+    `available_at` here would double-count the 24h duration and could
+    push a Friday close onto a Saturday, silently failing
+    `formation_trading_day_index`. Verified, not assumed: this is the
+    bug this function exists to avoid re-introducing."""
+    return candle.timestamp
+
+
 def select_zones(
     direction: str, current_open_ts: datetime, session_day_index: int, trading_days: list[date],
     open_price: float, reference_high: float, reference_low: float,
@@ -86,17 +103,17 @@ def select_zones(
     """S1-S4: known-by-09:00, age<=5, direction+location eligible, newest
     per timeframe -- at most one D1 and one H4 zone, frozen at 09:00."""
     sources = (
-        ("H4", h4_fvgs, h4_series, ci.H4_DURATION),
-        ("D1", d1_fvgs, d1_series, timedelta(hours=24)),
+        ("H4", h4_fvgs, h4_series, _h4_close_instant),
+        ("D1", d1_fvgs, d1_series, _d1_close_instant),
     )
     selected: list[SelectedZone] = []
-    for timeframe, fvgs, origin_series, duration in sources:
+    for timeframe, fvgs, origin_series, close_instant in sources:
         best: tuple[datetime, FVG, int, str, bool] | None = None
         for f in fvgs:
             if f.direction != direction:
                 continue
             origin_candle = origin_series.candles[f.end_index]
-            closed_at = ci.available_at(origin_candle, duration)
+            closed_at = close_instant(origin_candle)
             if not (closed_at < current_open_ts):
                 continue  # not yet known at 09:00
             j = formation_trading_day_index(closed_at, trading_days)
@@ -110,7 +127,7 @@ def select_zones(
                 continue
             already_filled = (
                 f.fill_status == "filled"
-                and origin_series.candles[f.fill_index].timestamp < current_open_ts
+                and close_instant(origin_series.candles[f.fill_index]) < current_open_ts
             )
             if best is None or closed_at > best[0]:
                 best = (closed_at, f, age, category, already_filled)

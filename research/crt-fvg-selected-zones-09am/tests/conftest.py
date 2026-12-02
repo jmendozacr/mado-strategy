@@ -81,6 +81,22 @@ def m15_series(candles):
     return OHLCSeries(candles=tuple(candles), instrument="TEST", timeframe="M15")
 
 
+def tiny_d1_origin_series(close_at):
+    """A 3-candle series matching `fvgf.zones.build_daily_ohlc_series`'s
+    own convention: each candle's `.timestamp` IS its own close directly
+    (never its open) -- the end_index=2 candle's own `.timestamp` is
+    exactly `close_at`."""
+    day = timedelta(hours=24)
+    return OHLCSeries(
+        candles=(
+            Candle(close_at - 2 * day, 1.0, 1.0, 1.0, 1.0),
+            Candle(close_at - day, 1.0, 1.0, 1.0, 1.0),
+            Candle(close_at, 1.0, 1.0, 1.0, 1.0),
+        ),
+        instrument="TEST", timeframe="D_NY17",
+    )
+
+
 def tiny_origin_series(close_at, duration):
     """A 3-candle series whose own end_index=2 candle's OWN close instant
     (`causal_intrabar.available_at`, i.e. its open + `duration`) is

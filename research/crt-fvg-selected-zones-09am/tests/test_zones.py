@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 
-from conftest import ny_ts, tiny_origin_series, trading_days_range
+from conftest import ny_ts, tiny_d1_origin_series, tiny_origin_series, trading_days_range
 
 from primitives.fvg import FVG
 
@@ -105,6 +105,32 @@ def test_newest_per_timeframe_selection_picks_the_younger_zone():
     )
     assert len(zones) == 1
     assert zones[0].top == 1.04 and zones[0].bottom == 1.02  # the younger zone, not the older one
+
+
+def test_d1_zone_formed_friday_is_age_one_on_monday_not_dropped_by_a_weekend_timestamp_bug():
+    """Regression test: `fvgf.zones.build_daily_ohlc_series` sets each D1
+    candle's own `.timestamp` to its CLOSE directly, never its open.
+    Calling `available_at` (which ADDS a duration) on a D1 candle would
+    double-count the 24h and could push a Friday close onto a Saturday,
+    which `formation_trading_day_index` cannot map to any trading day --
+    silently dropping the zone. Caught via the real chart-selection
+    check (S8) before this test existed; pinned here so it cannot
+    regress silently."""
+    session_date = date(2024, 6, 10)  # Monday
+    trading_days = trading_days_range(date(2024, 5, 1), session_date)
+    i = trading_days.index(session_date)
+    friday = date(2024, 6, 7)
+    close_at = ny_ts(friday.year, friday.month, friday.day, 17)  # Friday 17:00 NY close
+    series = tiny_d1_origin_series(close_at)
+    current_open_ts = ny_ts(session_date.year, session_date.month, session_date.day, 9)
+    fvg = FVG(start_index=0, end_index=2, top=1.03, bottom=1.01, direction="bearish", fill_status="open")
+
+    zones = select_zones(
+        "bearish", current_open_ts, i, trading_days, open_price=1.00, reference_high=1.05, reference_low=0.95,
+        h4_fvgs=[], h4_series=series, d1_fvgs=[fvg], d1_series=series,
+    )
+    assert len(zones) == 1
+    assert zones[0].age_sessions == 1  # Friday -> Monday is exactly 1 trading session, never age 2+
 
 
 def test_opening_inside_requires_exit_then_reentry():
