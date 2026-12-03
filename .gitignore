@@ -7,3 +7,4 @@ pairs/
 .env
 scanner/.env
 scanner/state.json
+__pycache__/
