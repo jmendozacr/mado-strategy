@@ -1,0 +1,2412 @@
+{
+  "source_sha256": "97e91f60c106dc72dfc11000fac91e9168d341c5da49f577915616838ef1db86",
+  "data_audit": {
+    "m15_count": 587607,
+    "h4_count": 37969,
+    "m15_first": "2003-05-04T21:00:00",
+    "m15_last": "2026-11-12T23:45:00",
+    "h4_first": "2003-05-05T00:00:00",
+    "h4_last": "2026-11-12T20:00:00",
+    "complete_h4_compared": 35461,
+    "h4_ohlc_mismatches": 0,
+    "h4_incomplete_m15_groups": 2508,
+    "mismatch_examples": [],
+    "m15_sha256": "3cbc6b894edfdee9bcd6f036a378efd46c86d5c79400e62480d74ef607f6dcb5",
+    "h4_sha256": "09f3bf873ca0ba251ffdc26dcf3902da18baf7eb2a508e011447e515891b7b10"
+  },
+  "results": {
+    "primary_tv_path": {
+      "counts": {
+        "crt_activations": 10465,
+        "setup_failures": 7172,
+        "limit_submissions": 1637,
+        "limit_fills": 1163,
+        "bracket_exits": 1091,
+        "limit_cancellations": 474,
+        "same_bar_exits": 72,
+        "pending_at_end": 0,
+        "open_at_end": 0
+      },
+      "splits": {
+        "train": {
+          "0": {
+            "count": 638,
+            "net_pips": -791.5,
+            "net_R": -29.2,
+            "expectancy_pips": -1.241,
+            "expectancy_R": -0.046,
+            "ci95_mean_pips": [
+              -3.538,
+              1.057
+            ],
+            "win_rate": 0.58,
+            "over_24h_count": 34,
+            "over_24h_fraction": 0.053,
+            "median_hours": 2.75,
+            "ambiguous_trades": 292
+          },
+          "0.9": {
+            "count": 638,
+            "net_pips": -1365.7,
+            "net_R": -55.24,
+            "expectancy_pips": -2.141,
+            "expectancy_R": -0.087,
+            "ci95_mean_pips": [
+              -4.438,
+              0.157
+            ],
+            "win_rate": 0.572,
+            "over_24h_count": 34,
+            "over_24h_fraction": 0.053,
+            "median_hours": 2.75,
+            "ambiguous_trades": 292
+          },
+          "1.3": {
+            "count": 638,
+            "net_pips": -1620.9,
+            "net_R": -66.82,
+            "expectancy_pips": -2.541,
+            "expectancy_R": -0.105,
+            "ci95_mean_pips": [
+              -4.838,
+              -0.243
+            ],
+            "win_rate": 0.569,
+            "over_24h_count": 34,
+            "over_24h_fraction": 0.053,
+            "median_hours": 2.75,
+            "ambiguous_trades": 292
+          },
+          "2": {
+            "count": 638,
+            "net_pips": -2067.5,
+            "net_R": -87.08,
+            "expectancy_pips": -3.241,
+            "expectancy_R": -0.136,
+            "ci95_mean_pips": [
+              -5.538,
+              -0.943
+            ],
+            "win_rate": 0.564,
+            "over_24h_count": 34,
+            "over_24h_fraction": 0.053,
+            "median_hours": 2.75,
+            "ambiguous_trades": 292
+          },
+          "3": {
+            "count": 638,
+            "net_pips": -2705.5,
+            "net_R": -116.02,
+            "expectancy_pips": -4.241,
+            "expectancy_R": -0.182,
+            "ci95_mean_pips": [
+              -6.538,
+              -1.943
+            ],
+            "win_rate": 0.547,
+            "over_24h_count": 34,
+            "over_24h_fraction": 0.053,
+            "median_hours": 2.75,
+            "ambiguous_trades": 292
+          },
+          "5": {
+            "count": 638,
+            "net_pips": -3981.5,
+            "net_R": -173.9,
+            "expectancy_pips": -6.241,
+            "expectancy_R": -0.273,
+            "ci95_mean_pips": [
+              -8.538,
+              -3.943
+            ],
+            "win_rate": 0.514,
+            "over_24h_count": 34,
+            "over_24h_fraction": 0.053,
+            "median_hours": 2.75,
+            "ambiguous_trades": 292
+          }
+        },
+        "validation": {
+          "0": {
+            "count": 262,
+            "net_pips": 315.5,
+            "net_R": 2.83,
+            "expectancy_pips": 1.204,
+            "expectancy_R": 0.011,
+            "ci95_mean_pips": [
+              -1.279,
+              3.687
+            ],
+            "win_rate": 0.634,
+            "over_24h_count": 6,
+            "over_24h_fraction": 0.023,
+            "median_hours": 2.5,
+            "ambiguous_trades": 132
+          },
+          "0.9": {
+            "count": 262,
+            "net_pips": 79.7,
+            "net_R": -11.03,
+            "expectancy_pips": 0.304,
+            "expectancy_R": -0.042,
+            "ci95_mean_pips": [
+              -2.179,
+              2.787
+            ],
+            "win_rate": 0.63,
+            "over_24h_count": 6,
+            "over_24h_fraction": 0.023,
+            "median_hours": 2.5,
+            "ambiguous_trades": 132
+          },
+          "1.3": {
+            "count": 262,
+            "net_pips": -25.1,
+            "net_R": -17.19,
+            "expectancy_pips": -0.096,
+            "expectancy_R": -0.066,
+            "ci95_mean_pips": [
+              -2.579,
+              2.387
+            ],
+            "win_rate": 0.622,
+            "over_24h_count": 6,
+            "over_24h_fraction": 0.023,
+            "median_hours": 2.5,
+            "ambiguous_trades": 132
+          },
+          "2": {
+            "count": 262,
+            "net_pips": -208.5,
+            "net_R": -27.97,
+            "expectancy_pips": -0.796,
+            "expectancy_R": -0.107,
+            "ci95_mean_pips": [
+              -3.279,
+              1.687
+            ],
+            "win_rate": 0.603,
+            "over_24h_count": 6,
+            "over_24h_fraction": 0.023,
+            "median_hours": 2.5,
+            "ambiguous_trades": 132
+          },
+          "3": {
+            "count": 262,
+            "net_pips": -470.5,
+            "net_R": -43.37,
+            "expectancy_pips": -1.796,
+            "expectancy_R": -0.166,
+            "ci95_mean_pips": [
+              -4.279,
+              0.687
+            ],
+            "win_rate": 0.58,
+            "over_24h_count": 6,
+            "over_24h_fraction": 0.023,
+            "median_hours": 2.5,
+            "ambiguous_trades": 132
+          },
+          "5": {
+            "count": 262,
+            "net_pips": -994.5,
+            "net_R": -74.16,
+            "expectancy_pips": -3.796,
+            "expectancy_R": -0.283,
+            "ci95_mean_pips": [
+              -6.279,
+              -1.313
+            ],
+            "win_rate": 0.511,
+            "over_24h_count": 6,
+            "over_24h_fraction": 0.023,
+            "median_hours": 2.5,
+            "ambiguous_trades": 132
+          }
+        },
+        "test": {
+          "0": {
+            "count": 263,
+            "net_pips": -61.9,
+            "net_R": -7.79,
+            "expectancy_pips": -0.235,
+            "expectancy_R": -0.03,
+            "ci95_mean_pips": [
+              -3.055,
+              2.584
+            ],
+            "win_rate": 0.601,
+            "over_24h_count": 19,
+            "over_24h_fraction": 0.072,
+            "median_hours": 4.25,
+            "ambiguous_trades": 132
+          },
+          "0.9": {
+            "count": 263,
+            "net_pips": -298.6,
+            "net_R": -22.29,
+            "expectancy_pips": -1.135,
+            "expectancy_R": -0.085,
+            "ci95_mean_pips": [
+              -3.955,
+              1.684
+            ],
+            "win_rate": 0.589,
+            "over_24h_count": 19,
+            "over_24h_fraction": 0.072,
+            "median_hours": 4.25,
+            "ambiguous_trades": 132
+          },
+          "1.3": {
+            "count": 263,
+            "net_pips": -403.8,
+            "net_R": -28.73,
+            "expectancy_pips": -1.535,
+            "expectancy_R": -0.109,
+            "ci95_mean_pips": [
+              -4.355,
+              1.284
+            ],
+            "win_rate": 0.586,
+            "over_24h_count": 19,
+            "over_24h_fraction": 0.072,
+            "median_hours": 4.25,
+            "ambiguous_trades": 132
+          },
+          "2": {
+            "count": 263,
+            "net_pips": -587.9,
+            "net_R": -40.0,
+            "expectancy_pips": -2.235,
+            "expectancy_R": -0.152,
+            "ci95_mean_pips": [
+              -5.055,
+              0.584
+            ],
+            "win_rate": 0.567,
+            "over_24h_count": 19,
+            "over_24h_fraction": 0.072,
+            "median_hours": 4.25,
+            "ambiguous_trades": 132
+          },
+          "3": {
+            "count": 263,
+            "net_pips": -850.9,
+            "net_R": -56.1,
+            "expectancy_pips": -3.235,
+            "expectancy_R": -0.213,
+            "ci95_mean_pips": [
+              -6.055,
+              -0.416
+            ],
+            "win_rate": 0.54,
+            "over_24h_count": 19,
+            "over_24h_fraction": 0.072,
+            "median_hours": 4.25,
+            "ambiguous_trades": 132
+          },
+          "5": {
+            "count": 263,
+            "net_pips": -1376.9,
+            "net_R": -88.31,
+            "expectancy_pips": -5.235,
+            "expectancy_R": -0.336,
+            "ci95_mean_pips": [
+              -8.055,
+              -2.416
+            ],
+            "win_rate": 0.49,
+            "over_24h_count": 19,
+            "over_24h_fraction": 0.072,
+            "median_hours": 4.25,
+            "ambiguous_trades": 132
+          }
+        }
+      },
+      "all": {
+        "0": {
+          "count": 1163,
+          "net_pips": -537.9,
+          "net_R": -34.15,
+          "expectancy_pips": -0.463,
+          "expectancy_R": -0.029,
+          "ci95_mean_pips": [
+            -1.982,
+            1.057
+          ],
+          "win_rate": 0.597,
+          "over_24h_count": 59,
+          "over_24h_fraction": 0.051,
+          "median_hours": 2.75,
+          "ambiguous_trades": 556
+        },
+        "0.9": {
+          "count": 1163,
+          "net_pips": -1584.6,
+          "net_R": -88.55,
+          "expectancy_pips": -1.363,
+          "expectancy_R": -0.076,
+          "ci95_mean_pips": [
+            -2.882,
+            0.157
+          ],
+          "win_rate": 0.589,
+          "over_24h_count": 59,
+          "over_24h_fraction": 0.051,
+          "median_hours": 2.75,
+          "ambiguous_trades": 556
+        },
+        "1.3": {
+          "count": 1163,
+          "net_pips": -2049.8,
+          "net_R": -112.73,
+          "expectancy_pips": -1.763,
+          "expectancy_R": -0.097,
+          "ci95_mean_pips": [
+            -3.282,
+            -0.243
+          ],
+          "win_rate": 0.585,
+          "over_24h_count": 59,
+          "over_24h_fraction": 0.051,
+          "median_hours": 2.75,
+          "ambiguous_trades": 556
+        },
+        "2": {
+          "count": 1163,
+          "net_pips": -2863.9,
+          "net_R": -155.04,
+          "expectancy_pips": -2.463,
+          "expectancy_R": -0.133,
+          "ci95_mean_pips": [
+            -3.982,
+            -0.943
+          ],
+          "win_rate": 0.574,
+          "over_24h_count": 59,
+          "over_24h_fraction": 0.051,
+          "median_hours": 2.75,
+          "ambiguous_trades": 556
+        },
+        "3": {
+          "count": 1163,
+          "net_pips": -4026.9,
+          "net_R": -215.49,
+          "expectancy_pips": -3.463,
+          "expectancy_R": -0.185,
+          "ci95_mean_pips": [
+            -4.982,
+            -1.943
+          ],
+          "win_rate": 0.553,
+          "over_24h_count": 59,
+          "over_24h_fraction": 0.051,
+          "median_hours": 2.75,
+          "ambiguous_trades": 556
+        },
+        "5": {
+          "count": 1163,
+          "net_pips": -6352.9,
+          "net_R": -336.37,
+          "expectancy_pips": -5.463,
+          "expectancy_R": -0.289,
+          "ci95_mean_pips": [
+            -6.982,
+            -3.943
+          ],
+          "win_rate": 0.508,
+          "over_24h_count": 59,
+          "over_24h_fraction": 0.051,
+          "median_hours": 2.75,
+          "ambiguous_trades": 556
+        }
+      },
+      "annual": {
+        "2003": {
+          "count": 35,
+          "net_pips": -31.2,
+          "net_R": -2.14,
+          "expectancy_pips": -0.891,
+          "expectancy_R": -0.061,
+          "ci95_mean_pips": [
+            -10.92,
+            9.137
+          ],
+          "win_rate": 0.6,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.057,
+          "median_hours": 3.0,
+          "ambiguous_trades": 16
+        },
+        "2004": {
+          "count": 49,
+          "net_pips": 145.5,
+          "net_R": 2.27,
+          "expectancy_pips": 2.969,
+          "expectancy_R": 0.046,
+          "ci95_mean_pips": [
+            -3.308,
+            9.247
+          ],
+          "win_rate": 0.694,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 2.75,
+          "ambiguous_trades": 17
+        },
+        "2005": {
+          "count": 63,
+          "net_pips": -327.5,
+          "net_R": -12.64,
+          "expectancy_pips": -5.198,
+          "expectancy_R": -0.201,
+          "ci95_mean_pips": [
+            -10.9,
+            0.504
+          ],
+          "win_rate": 0.571,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.048,
+          "median_hours": 1.5,
+          "ambiguous_trades": 38
+        },
+        "2006": {
+          "count": 47,
+          "net_pips": 1.0,
+          "net_R": -0.03,
+          "expectancy_pips": 0.021,
+          "expectancy_R": -0.001,
+          "ci95_mean_pips": [
+            -4.967,
+            5.01
+          ],
+          "win_rate": 0.596,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 2.75,
+          "ambiguous_trades": 27
+        },
+        "2007": {
+          "count": 58,
+          "net_pips": -265.5,
+          "net_R": -12.82,
+          "expectancy_pips": -4.578,
+          "expectancy_R": -0.221,
+          "ci95_mean_pips": [
+            -10.006,
+            0.851
+          ],
+          "win_rate": 0.5,
+          "over_24h_count": 4,
+          "over_24h_fraction": 0.069,
+          "median_hours": 4.0,
+          "ambiguous_trades": 16
+        },
+        "2008": {
+          "count": 56,
+          "net_pips": 287.8,
+          "net_R": 3.02,
+          "expectancy_pips": 5.139,
+          "expectancy_R": 0.054,
+          "ci95_mean_pips": [
+            -6.571,
+            16.85
+          ],
+          "win_rate": 0.696,
+          "over_24h_count": 4,
+          "over_24h_fraction": 0.071,
+          "median_hours": 2.5,
+          "ambiguous_trades": 26
+        },
+        "2009": {
+          "count": 56,
+          "net_pips": -125.5,
+          "net_R": -7.97,
+          "expectancy_pips": -2.241,
+          "expectancy_R": -0.142,
+          "ci95_mean_pips": [
+            -12.369,
+            7.887
+          ],
+          "win_rate": 0.554,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.036,
+          "median_hours": 2.5,
+          "ambiguous_trades": 20
+        },
+        "2010": {
+          "count": 52,
+          "net_pips": 200.8,
+          "net_R": 6.06,
+          "expectancy_pips": 3.862,
+          "expectancy_R": 0.116,
+          "ci95_mean_pips": [
+            -6.755,
+            14.478
+          ],
+          "win_rate": 0.692,
+          "over_24h_count": 4,
+          "over_24h_fraction": 0.077,
+          "median_hours": 2.25,
+          "ambiguous_trades": 24
+        },
+        "2011": {
+          "count": 53,
+          "net_pips": -517.0,
+          "net_R": -8.53,
+          "expectancy_pips": -9.755,
+          "expectancy_R": -0.161,
+          "ci95_mean_pips": [
+            -19.51,
+            0.0
+          ],
+          "win_rate": 0.491,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.057,
+          "median_hours": 3.75,
+          "ambiguous_trades": 23
+        },
+        "2012": {
+          "count": 44,
+          "net_pips": -269.2,
+          "net_R": -10.33,
+          "expectancy_pips": -6.118,
+          "expectancy_R": -0.235,
+          "ci95_mean_pips": [
+            -13.167,
+            0.931
+          ],
+          "win_rate": 0.477,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.068,
+          "median_hours": 3.25,
+          "ambiguous_trades": 27
+        },
+        "2013": {
+          "count": 65,
+          "net_pips": -432.7,
+          "net_R": -10.7,
+          "expectancy_pips": -6.657,
+          "expectancy_R": -0.165,
+          "ci95_mean_pips": [
+            -11.644,
+            -1.669
+          ],
+          "win_rate": 0.492,
+          "over_24h_count": 4,
+          "over_24h_fraction": 0.062,
+          "median_hours": 2.75,
+          "ambiguous_trades": 22
+        },
+        "2014": {
+          "count": 60,
+          "net_pips": -287.4,
+          "net_R": -13.01,
+          "expectancy_pips": -4.79,
+          "expectancy_R": -0.217,
+          "ci95_mean_pips": [
+            -10.346,
+            0.766
+          ],
+          "win_rate": 0.5,
+          "over_24h_count": 5,
+          "over_24h_fraction": 0.083,
+          "median_hours": 4.5,
+          "ambiguous_trades": 36
+        },
+        "2015": {
+          "count": 51,
+          "net_pips": -11.3,
+          "net_R": -2.67,
+          "expectancy_pips": -0.222,
+          "expectancy_R": -0.052,
+          "ci95_mean_pips": [
+            -7.752,
+            7.309
+          ],
+          "win_rate": 0.627,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.039,
+          "median_hours": 2.5,
+          "ambiguous_trades": 25
+        },
+        "2016": {
+          "count": 42,
+          "net_pips": -99.5,
+          "net_R": -6.23,
+          "expectancy_pips": -2.369,
+          "expectancy_R": -0.148,
+          "ci95_mean_pips": [
+            -8.061,
+            3.323
+          ],
+          "win_rate": 0.548,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 3.0,
+          "ambiguous_trades": 25
+        },
+        "2017": {
+          "count": 33,
+          "net_pips": 70.6,
+          "net_R": 1.16,
+          "expectancy_pips": 2.139,
+          "expectancy_R": 0.035,
+          "ci95_mean_pips": [
+            -2.402,
+            6.68
+          ],
+          "win_rate": 0.758,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 2.0,
+          "ambiguous_trades": 14
+        },
+        "2018": {
+          "count": 43,
+          "net_pips": 56.9,
+          "net_R": 2.67,
+          "expectancy_pips": 1.323,
+          "expectancy_R": 0.062,
+          "ci95_mean_pips": [
+            -4.88,
+            7.526
+          ],
+          "win_rate": 0.628,
+          "over_24h_count": 1,
+          "over_24h_fraction": 0.023,
+          "median_hours": 4.25,
+          "ambiguous_trades": 25
+        },
+        "2019": {
+          "count": 46,
+          "net_pips": -74.5,
+          "net_R": -9.38,
+          "expectancy_pips": -1.62,
+          "expectancy_R": -0.204,
+          "ci95_mean_pips": [
+            -5.553,
+            2.314
+          ],
+          "win_rate": 0.587,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.065,
+          "median_hours": 2.0,
+          "ambiguous_trades": 23
+        },
+        "2020": {
+          "count": 47,
+          "net_pips": 32.7,
+          "net_R": -2.74,
+          "expectancy_pips": 0.696,
+          "expectancy_R": -0.058,
+          "ci95_mean_pips": [
+            -5.951,
+            7.342
+          ],
+          "win_rate": 0.617,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 1.75,
+          "ambiguous_trades": 20
+        },
+        "2021": {
+          "count": 59,
+          "net_pips": -288.3,
+          "net_R": -17.0,
+          "expectancy_pips": -4.886,
+          "expectancy_R": -0.288,
+          "ci95_mean_pips": [
+            -10.162,
+            0.389
+          ],
+          "win_rate": 0.492,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.034,
+          "median_hours": 4.5,
+          "ambiguous_trades": 32
+        },
+        "2022": {
+          "count": 48,
+          "net_pips": 175.5,
+          "net_R": 5.04,
+          "expectancy_pips": 3.656,
+          "expectancy_R": 0.105,
+          "ci95_mean_pips": [
+            -5.986,
+            13.299
+          ],
+          "win_rate": 0.688,
+          "over_24h_count": 6,
+          "over_24h_fraction": 0.125,
+          "median_hours": 5.0,
+          "ambiguous_trades": 28
+        },
+        "2023": {
+          "count": 34,
+          "net_pips": -41.4,
+          "net_R": -4.14,
+          "expectancy_pips": -1.218,
+          "expectancy_R": -0.122,
+          "ci95_mean_pips": [
+            -8.218,
+            5.783
+          ],
+          "win_rate": 0.588,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.088,
+          "median_hours": 4.0,
+          "ambiguous_trades": 13
+        },
+        "2024": {
+          "count": 36,
+          "net_pips": -197.2,
+          "net_R": -10.07,
+          "expectancy_pips": -5.478,
+          "expectancy_R": -0.28,
+          "ci95_mean_pips": [
+            -11.22,
+            0.265
+          ],
+          "win_rate": 0.528,
+          "over_24h_count": 1,
+          "over_24h_fraction": 0.028,
+          "median_hours": 5.25,
+          "ambiguous_trades": 21
+        },
+        "2025": {
+          "count": 45,
+          "net_pips": 32.4,
+          "net_R": 1.35,
+          "expectancy_pips": 0.72,
+          "expectancy_R": 0.03,
+          "ci95_mean_pips": [
+            -6.415,
+            7.855
+          ],
+          "win_rate": 0.622,
+          "over_24h_count": 4,
+          "over_24h_fraction": 0.089,
+          "median_hours": 3.75,
+          "ambiguous_trades": 20
+        },
+        "2026": {
+          "count": 41,
+          "net_pips": -84.8,
+          "net_R": -3.9,
+          "expectancy_pips": -2.068,
+          "expectancy_R": -0.095,
+          "ci95_mean_pips": [
+            -6.682,
+            2.546
+          ],
+          "win_rate": 0.61,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.073,
+          "median_hours": 4.0,
+          "ambiguous_trades": 18
+        }
+      },
+      "exit_reasons": {
+        "stop": 469,
+        "target": 694
+      }
+    },
+    "primary_stop_first": {
+      "counts": {
+        "crt_activations": 10756,
+        "setup_failures": 7415,
+        "limit_submissions": 1657,
+        "limit_fills": 1175,
+        "bracket_exits": 573,
+        "limit_cancellations": 482,
+        "same_bar_exits": 602,
+        "pending_at_end": 0,
+        "open_at_end": 0
+      },
+      "splits": {
+        "train": {
+          "0": {
+            "count": 643,
+            "net_pips": -10999.9,
+            "net_R": -314.44,
+            "expectancy_pips": -17.107,
+            "expectancy_R": -0.489,
+            "ci95_mean_pips": [
+              -19.532,
+              -14.682
+            ],
+            "win_rate": 0.316,
+            "over_24h_count": 20,
+            "over_24h_fraction": 0.031,
+            "median_hours": 0.25,
+            "ambiguous_trades": 297
+          },
+          "0.9": {
+            "count": 643,
+            "net_pips": -11578.6,
+            "net_R": -340.7,
+            "expectancy_pips": -18.007,
+            "expectancy_R": -0.53,
+            "ci95_mean_pips": [
+              -20.432,
+              -15.582
+            ],
+            "win_rate": 0.313,
+            "over_24h_count": 20,
+            "over_24h_fraction": 0.031,
+            "median_hours": 0.25,
+            "ambiguous_trades": 297
+          },
+          "1.3": {
+            "count": 643,
+            "net_pips": -11835.8,
+            "net_R": -352.38,
+            "expectancy_pips": -18.407,
+            "expectancy_R": -0.548,
+            "ci95_mean_pips": [
+              -20.832,
+              -15.982
+            ],
+            "win_rate": 0.309,
+            "over_24h_count": 20,
+            "over_24h_fraction": 0.031,
+            "median_hours": 0.25,
+            "ambiguous_trades": 297
+          },
+          "2": {
+            "count": 643,
+            "net_pips": -12285.9,
+            "net_R": -372.8,
+            "expectancy_pips": -19.107,
+            "expectancy_R": -0.58,
+            "ci95_mean_pips": [
+              -21.532,
+              -16.682
+            ],
+            "win_rate": 0.305,
+            "over_24h_count": 20,
+            "over_24h_fraction": 0.031,
+            "median_hours": 0.25,
+            "ambiguous_trades": 297
+          },
+          "3": {
+            "count": 643,
+            "net_pips": -12928.9,
+            "net_R": -401.98,
+            "expectancy_pips": -20.107,
+            "expectancy_R": -0.625,
+            "ci95_mean_pips": [
+              -22.532,
+              -17.682
+            ],
+            "win_rate": 0.294,
+            "over_24h_count": 20,
+            "over_24h_fraction": 0.031,
+            "median_hours": 0.25,
+            "ambiguous_trades": 297
+          },
+          "5": {
+            "count": 643,
+            "net_pips": -14214.9,
+            "net_R": -460.34,
+            "expectancy_pips": -22.107,
+            "expectancy_R": -0.716,
+            "ci95_mean_pips": [
+              -24.532,
+              -19.682
+            ],
+            "win_rate": 0.277,
+            "over_24h_count": 20,
+            "over_24h_fraction": 0.031,
+            "median_hours": 0.25,
+            "ambiguous_trades": 297
+          }
+        },
+        "validation": {
+          "0": {
+            "count": 263,
+            "net_pips": -3178.1,
+            "net_R": -130.37,
+            "expectancy_pips": -12.084,
+            "expectancy_R": -0.496,
+            "ci95_mean_pips": [
+              -14.79,
+              -9.379
+            ],
+            "win_rate": 0.312,
+            "over_24h_count": 3,
+            "over_24h_fraction": 0.011,
+            "median_hours": 0.0,
+            "ambiguous_trades": 133
+          },
+          "0.9": {
+            "count": 263,
+            "net_pips": -3414.8,
+            "net_R": -144.24,
+            "expectancy_pips": -12.984,
+            "expectancy_R": -0.548,
+            "ci95_mean_pips": [
+              -15.69,
+              -10.279
+            ],
+            "win_rate": 0.312,
+            "over_24h_count": 3,
+            "over_24h_fraction": 0.011,
+            "median_hours": 0.0,
+            "ambiguous_trades": 133
+          },
+          "1.3": {
+            "count": 263,
+            "net_pips": -3520.0,
+            "net_R": -150.41,
+            "expectancy_pips": -13.384,
+            "expectancy_R": -0.572,
+            "ci95_mean_pips": [
+              -16.09,
+              -10.679
+            ],
+            "win_rate": 0.312,
+            "over_24h_count": 3,
+            "over_24h_fraction": 0.011,
+            "median_hours": 0.0,
+            "ambiguous_trades": 133
+          },
+          "2": {
+            "count": 263,
+            "net_pips": -3704.1,
+            "net_R": -161.2,
+            "expectancy_pips": -14.084,
+            "expectancy_R": -0.613,
+            "ci95_mean_pips": [
+              -16.79,
+              -11.379
+            ],
+            "win_rate": 0.304,
+            "over_24h_count": 3,
+            "over_24h_fraction": 0.011,
+            "median_hours": 0.0,
+            "ambiguous_trades": 133
+          },
+          "3": {
+            "count": 263,
+            "net_pips": -3967.1,
+            "net_R": -176.61,
+            "expectancy_pips": -15.084,
+            "expectancy_R": -0.672,
+            "ci95_mean_pips": [
+              -17.79,
+              -12.379
+            ],
+            "win_rate": 0.293,
+            "over_24h_count": 3,
+            "over_24h_fraction": 0.011,
+            "median_hours": 0.0,
+            "ambiguous_trades": 133
+          },
+          "5": {
+            "count": 263,
+            "net_pips": -4493.1,
+            "net_R": -207.44,
+            "expectancy_pips": -17.084,
+            "expectancy_R": -0.789,
+            "ci95_mean_pips": [
+              -19.79,
+              -14.379
+            ],
+            "win_rate": 0.262,
+            "over_24h_count": 3,
+            "over_24h_fraction": 0.011,
+            "median_hours": 0.0,
+            "ambiguous_trades": 133
+          }
+        },
+        "test": {
+          "0": {
+            "count": 269,
+            "net_pips": -3272.7,
+            "net_R": -145.04,
+            "expectancy_pips": -12.166,
+            "expectancy_R": -0.539,
+            "ci95_mean_pips": [
+              -14.901,
+              -9.432
+            ],
+            "win_rate": 0.286,
+            "over_24h_count": 10,
+            "over_24h_fraction": 0.037,
+            "median_hours": 0.0,
+            "ambiguous_trades": 138
+          },
+          "0.9": {
+            "count": 269,
+            "net_pips": -3514.8,
+            "net_R": -159.97,
+            "expectancy_pips": -13.066,
+            "expectancy_R": -0.595,
+            "ci95_mean_pips": [
+              -15.801,
+              -10.332
+            ],
+            "win_rate": 0.279,
+            "over_24h_count": 10,
+            "over_24h_fraction": 0.037,
+            "median_hours": 0.0,
+            "ambiguous_trades": 138
+          },
+          "1.3": {
+            "count": 269,
+            "net_pips": -3622.4,
+            "net_R": -166.61,
+            "expectancy_pips": -13.466,
+            "expectancy_R": -0.619,
+            "ci95_mean_pips": [
+              -16.201,
+              -10.732
+            ],
+            "win_rate": 0.275,
+            "over_24h_count": 10,
+            "over_24h_fraction": 0.037,
+            "median_hours": 0.0,
+            "ambiguous_trades": 138
+          },
+          "2": {
+            "count": 269,
+            "net_pips": -3810.7,
+            "net_R": -178.22,
+            "expectancy_pips": -14.166,
+            "expectancy_R": -0.663,
+            "ci95_mean_pips": [
+              -16.901,
+              -11.432
+            ],
+            "win_rate": 0.26,
+            "over_24h_count": 10,
+            "over_24h_fraction": 0.037,
+            "median_hours": 0.0,
+            "ambiguous_trades": 138
+          },
+          "3": {
+            "count": 269,
+            "net_pips": -4079.7,
+            "net_R": -194.82,
+            "expectancy_pips": -15.166,
+            "expectancy_R": -0.724,
+            "ci95_mean_pips": [
+              -17.901,
+              -12.432
+            ],
+            "win_rate": 0.253,
+            "over_24h_count": 10,
+            "over_24h_fraction": 0.037,
+            "median_hours": 0.0,
+            "ambiguous_trades": 138
+          },
+          "5": {
+            "count": 269,
+            "net_pips": -4617.7,
+            "net_R": -228.01,
+            "expectancy_pips": -17.166,
+            "expectancy_R": -0.848,
+            "ci95_mean_pips": [
+              -19.901,
+              -14.432
+            ],
+            "win_rate": 0.238,
+            "over_24h_count": 10,
+            "over_24h_fraction": 0.037,
+            "median_hours": 0.0,
+            "ambiguous_trades": 138
+          }
+        }
+      },
+      "all": {
+        "0": {
+          "count": 1175,
+          "net_pips": -17450.7,
+          "net_R": -589.84,
+          "expectancy_pips": -14.852,
+          "expectancy_R": -0.502,
+          "ci95_mean_pips": [
+            -16.444,
+            -13.259
+          ],
+          "win_rate": 0.308,
+          "over_24h_count": 33,
+          "over_24h_fraction": 0.028,
+          "median_hours": 0.0,
+          "ambiguous_trades": 568
+        },
+        "0.9": {
+          "count": 1175,
+          "net_pips": -18508.2,
+          "net_R": -644.91,
+          "expectancy_pips": -15.752,
+          "expectancy_R": -0.549,
+          "ci95_mean_pips": [
+            -17.344,
+            -14.159
+          ],
+          "win_rate": 0.305,
+          "over_24h_count": 33,
+          "over_24h_fraction": 0.028,
+          "median_hours": 0.0,
+          "ambiguous_trades": 568
+        },
+        "1.3": {
+          "count": 1175,
+          "net_pips": -18978.2,
+          "net_R": -669.39,
+          "expectancy_pips": -16.152,
+          "expectancy_R": -0.57,
+          "ci95_mean_pips": [
+            -17.744,
+            -14.559
+          ],
+          "win_rate": 0.302,
+          "over_24h_count": 33,
+          "over_24h_fraction": 0.028,
+          "median_hours": 0.0,
+          "ambiguous_trades": 568
+        },
+        "2": {
+          "count": 1175,
+          "net_pips": -19800.7,
+          "net_R": -712.22,
+          "expectancy_pips": -16.852,
+          "expectancy_R": -0.606,
+          "ci95_mean_pips": [
+            -18.444,
+            -15.259
+          ],
+          "win_rate": 0.294,
+          "over_24h_count": 33,
+          "over_24h_fraction": 0.028,
+          "median_hours": 0.0,
+          "ambiguous_trades": 568
+        },
+        "3": {
+          "count": 1175,
+          "net_pips": -20975.7,
+          "net_R": -773.41,
+          "expectancy_pips": -17.852,
+          "expectancy_R": -0.658,
+          "ci95_mean_pips": [
+            -19.444,
+            -16.259
+          ],
+          "win_rate": 0.284,
+          "over_24h_count": 33,
+          "over_24h_fraction": 0.028,
+          "median_hours": 0.0,
+          "ambiguous_trades": 568
+        },
+        "5": {
+          "count": 1175,
+          "net_pips": -23325.7,
+          "net_R": -895.79,
+          "expectancy_pips": -19.852,
+          "expectancy_R": -0.762,
+          "ci95_mean_pips": [
+            -21.444,
+            -18.259
+          ],
+          "win_rate": 0.265,
+          "over_24h_count": 33,
+          "over_24h_fraction": 0.028,
+          "median_hours": 0.0,
+          "ambiguous_trades": 568
+        }
+      },
+      "annual": {
+        "2003": {
+          "count": 35,
+          "net_pips": -660.1,
+          "net_R": -18.48,
+          "expectancy_pips": -18.86,
+          "expectancy_R": -0.528,
+          "ci95_mean_pips": [
+            -28.643,
+            -9.077
+          ],
+          "win_rate": 0.314,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 0.25,
+          "ambiguous_trades": 16
+        },
+        "2004": {
+          "count": 49,
+          "net_pips": -464.0,
+          "net_R": -12.35,
+          "expectancy_pips": -9.469,
+          "expectancy_R": -0.252,
+          "ci95_mean_pips": [
+            -17.859,
+            -1.08
+          ],
+          "win_rate": 0.51,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 1.0,
+          "ambiguous_trades": 17
+        },
+        "2005": {
+          "count": 63,
+          "net_pips": -1443.5,
+          "net_R": -49.41,
+          "expectancy_pips": -22.913,
+          "expectancy_R": -0.784,
+          "ci95_mean_pips": [
+            -27.966,
+            -17.86
+          ],
+          "win_rate": 0.19,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.032,
+          "median_hours": 0.0,
+          "ambiguous_trades": 38
+        },
+        "2006": {
+          "count": 49,
+          "net_pips": -674.3,
+          "net_R": -32.89,
+          "expectancy_pips": -13.761,
+          "expectancy_R": -0.671,
+          "ci95_mean_pips": [
+            -18.033,
+            -9.49
+          ],
+          "win_rate": 0.245,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 0.0,
+          "ambiguous_trades": 29
+        },
+        "2007": {
+          "count": 59,
+          "net_pips": -563.4,
+          "net_R": -25.67,
+          "expectancy_pips": -9.549,
+          "expectancy_R": -0.435,
+          "ci95_mean_pips": [
+            -14.493,
+            -4.606
+          ],
+          "win_rate": 0.39,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.051,
+          "median_hours": 1.0,
+          "ambiguous_trades": 17
+        },
+        "2008": {
+          "count": 56,
+          "net_pips": -1578.2,
+          "net_R": -24.34,
+          "expectancy_pips": -28.182,
+          "expectancy_R": -0.435,
+          "ci95_mean_pips": [
+            -41.722,
+            -14.642
+          ],
+          "win_rate": 0.393,
+          "over_24h_count": 1,
+          "over_24h_fraction": 0.018,
+          "median_hours": 0.25,
+          "ambiguous_trades": 26
+        },
+        "2009": {
+          "count": 56,
+          "net_pips": -1132.8,
+          "net_R": -27.98,
+          "expectancy_pips": -20.229,
+          "expectancy_R": -0.5,
+          "ci95_mean_pips": [
+            -30.829,
+            -9.628
+          ],
+          "win_rate": 0.339,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.036,
+          "median_hours": 0.75,
+          "ambiguous_trades": 20
+        },
+        "2010": {
+          "count": 53,
+          "net_pips": -1317.1,
+          "net_R": -21.49,
+          "expectancy_pips": -24.851,
+          "expectancy_R": -0.405,
+          "ci95_mean_pips": [
+            -36.398,
+            -13.304
+          ],
+          "win_rate": 0.377,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.057,
+          "median_hours": 0.0,
+          "ambiguous_trades": 25
+        },
+        "2011": {
+          "count": 53,
+          "net_pips": -1360.2,
+          "net_R": -28.98,
+          "expectancy_pips": -25.664,
+          "expectancy_R": -0.547,
+          "ci95_mean_pips": [
+            -35.944,
+            -15.384
+          ],
+          "win_rate": 0.283,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.057,
+          "median_hours": 0.5,
+          "ambiguous_trades": 23
+        },
+        "2012": {
+          "count": 45,
+          "net_pips": -941.9,
+          "net_R": -34.98,
+          "expectancy_pips": -20.931,
+          "expectancy_R": -0.777,
+          "ci95_mean_pips": [
+            -27.457,
+            -14.405
+          ],
+          "win_rate": 0.178,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 0.0,
+          "ambiguous_trades": 28
+        },
+        "2013": {
+          "count": 65,
+          "net_pips": -689.6,
+          "net_R": -23.45,
+          "expectancy_pips": -10.609,
+          "expectancy_R": -0.361,
+          "ci95_mean_pips": [
+            -15.56,
+            -5.659
+          ],
+          "win_rate": 0.369,
+          "over_24h_count": 4,
+          "over_24h_fraction": 0.062,
+          "median_hours": 0.75,
+          "ambiguous_trades": 22
+        },
+        "2014": {
+          "count": 60,
+          "net_pips": -1010.7,
+          "net_R": -52.35,
+          "expectancy_pips": -16.845,
+          "expectancy_R": -0.872,
+          "ci95_mean_pips": [
+            -21.203,
+            -12.487
+          ],
+          "win_rate": 0.133,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.033,
+          "median_hours": 0.0,
+          "ambiguous_trades": 36
+        },
+        "2015": {
+          "count": 52,
+          "net_pips": -1039.0,
+          "net_R": -30.84,
+          "expectancy_pips": -19.981,
+          "expectancy_R": -0.593,
+          "ci95_mean_pips": [
+            -27.64,
+            -12.321
+          ],
+          "win_rate": 0.308,
+          "over_24h_count": 1,
+          "over_24h_fraction": 0.019,
+          "median_hours": 0.25,
+          "ambiguous_trades": 26
+        },
+        "2016": {
+          "count": 42,
+          "net_pips": -700.7,
+          "net_R": -28.54,
+          "expectancy_pips": -16.683,
+          "expectancy_R": -0.679,
+          "ci95_mean_pips": [
+            -22.071,
+            -11.296
+          ],
+          "win_rate": 0.238,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 0.0,
+          "ambiguous_trades": 25
+        },
+        "2017": {
+          "count": 33,
+          "net_pips": -268.1,
+          "net_R": -11.42,
+          "expectancy_pips": -8.124,
+          "expectancy_R": -0.346,
+          "ci95_mean_pips": [
+            -14.698,
+            -1.551
+          ],
+          "win_rate": 0.485,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 0.25,
+          "ambiguous_trades": 14
+        },
+        "2018": {
+          "count": 43,
+          "net_pips": -629.1,
+          "net_R": -22.25,
+          "expectancy_pips": -14.63,
+          "expectancy_R": -0.518,
+          "ci95_mean_pips": [
+            -21.907,
+            -7.354
+          ],
+          "win_rate": 0.279,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 0.0,
+          "ambiguous_trades": 25
+        },
+        "2019": {
+          "count": 46,
+          "net_pips": -527.8,
+          "net_R": -37.66,
+          "expectancy_pips": -11.474,
+          "expectancy_R": -0.819,
+          "ci95_mean_pips": [
+            -14.712,
+            -8.236
+          ],
+          "win_rate": 0.217,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.043,
+          "median_hours": 0.0,
+          "ambiguous_trades": 23
+        },
+        "2020": {
+          "count": 47,
+          "net_pips": -355.3,
+          "net_R": -19.7,
+          "expectancy_pips": -7.56,
+          "expectancy_R": -0.419,
+          "ci95_mean_pips": [
+            -14.848,
+            -0.271
+          ],
+          "win_rate": 0.383,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 0.5,
+          "ambiguous_trades": 20
+        },
+        "2021": {
+          "count": 60,
+          "net_pips": -808.3,
+          "net_R": -44.43,
+          "expectancy_pips": -13.472,
+          "expectancy_R": -0.741,
+          "ci95_mean_pips": [
+            -18.179,
+            -8.764
+          ],
+          "win_rate": 0.217,
+          "over_24h_count": 1,
+          "over_24h_fraction": 0.017,
+          "median_hours": 0.0,
+          "ambiguous_trades": 33
+        },
+        "2022": {
+          "count": 49,
+          "net_pips": -1042.1,
+          "net_R": -28.31,
+          "expectancy_pips": -21.267,
+          "expectancy_R": -0.578,
+          "ci95_mean_pips": [
+            -30.278,
+            -12.257
+          ],
+          "win_rate": 0.286,
+          "over_24h_count": 4,
+          "over_24h_fraction": 0.082,
+          "median_hours": 0.0,
+          "ambiguous_trades": 29
+        },
+        "2023": {
+          "count": 35,
+          "net_pips": -280.5,
+          "net_R": -13.29,
+          "expectancy_pips": -8.014,
+          "expectancy_R": -0.38,
+          "ci95_mean_pips": [
+            -15.619,
+            -0.41
+          ],
+          "win_rate": 0.4,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.057,
+          "median_hours": 0.5,
+          "ambiguous_trades": 13
+        },
+        "2024": {
+          "count": 37,
+          "net_pips": -492.4,
+          "net_R": -30.94,
+          "expectancy_pips": -13.308,
+          "expectancy_R": -0.836,
+          "ci95_mean_pips": [
+            -18.366,
+            -8.25
+          ],
+          "win_rate": 0.189,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 0.0,
+          "ambiguous_trades": 22
+        },
+        "2025": {
+          "count": 47,
+          "net_pips": -555.7,
+          "net_R": -26.7,
+          "expectancy_pips": -11.823,
+          "expectancy_R": -0.568,
+          "ci95_mean_pips": [
+            -18.85,
+            -4.797
+          ],
+          "win_rate": 0.298,
+          "over_24h_count": 1,
+          "over_24h_fraction": 0.021,
+          "median_hours": 0.0,
+          "ambiguous_trades": 22
+        },
+        "2026": {
+          "count": 41,
+          "net_pips": -443.4,
+          "net_R": -22.94,
+          "expectancy_pips": -10.815,
+          "expectancy_R": -0.56,
+          "ci95_mean_pips": [
+            -15.933,
+            -5.697
+          ],
+          "win_rate": 0.293,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.049,
+          "median_hours": 0.25,
+          "ambiguous_trades": 19
+        }
+      },
+      "exit_reasons": {
+        "stop": 813,
+        "target": 362
+      }
+    },
+    "time_cap_24h_tv_path": {
+      "counts": {
+        "crt_activations": 10513,
+        "setup_failures": 7208,
+        "limit_submissions": 1646,
+        "limit_fills": 1172,
+        "bracket_exits": 1039,
+        "limit_cancellations": 474,
+        "same_bar_exits": 73,
+        "time_cap_exits": 60,
+        "pending_at_end": 0,
+        "open_at_end": 0
+      },
+      "splits": {
+        "train": {
+          "0": {
+            "count": 644,
+            "net_pips": -726.5,
+            "net_R": -26.39,
+            "expectancy_pips": -1.128,
+            "expectancy_R": -0.041,
+            "ci95_mean_pips": [
+              -3.272,
+              1.016
+            ],
+            "win_rate": 0.579,
+            "over_24h_count": 24,
+            "over_24h_fraction": 0.037,
+            "median_hours": 2.75,
+            "ambiguous_trades": 280
+          },
+          "0.9": {
+            "count": 644,
+            "net_pips": -1306.1,
+            "net_R": -52.69,
+            "expectancy_pips": -2.028,
+            "expectancy_R": -0.082,
+            "ci95_mean_pips": [
+              -4.172,
+              0.116
+            ],
+            "win_rate": 0.57,
+            "over_24h_count": 24,
+            "over_24h_fraction": 0.037,
+            "median_hours": 2.75,
+            "ambiguous_trades": 280
+          },
+          "1.3": {
+            "count": 644,
+            "net_pips": -1563.7,
+            "net_R": -64.38,
+            "expectancy_pips": -2.428,
+            "expectancy_R": -0.1,
+            "ci95_mean_pips": [
+              -4.572,
+              -0.284
+            ],
+            "win_rate": 0.567,
+            "over_24h_count": 24,
+            "over_24h_fraction": 0.037,
+            "median_hours": 2.75,
+            "ambiguous_trades": 280
+          },
+          "2": {
+            "count": 644,
+            "net_pips": -2014.5,
+            "net_R": -84.84,
+            "expectancy_pips": -3.128,
+            "expectancy_R": -0.132,
+            "ci95_mean_pips": [
+              -5.272,
+              -0.984
+            ],
+            "win_rate": 0.562,
+            "over_24h_count": 24,
+            "over_24h_fraction": 0.037,
+            "median_hours": 2.75,
+            "ambiguous_trades": 280
+          },
+          "3": {
+            "count": 644,
+            "net_pips": -2658.5,
+            "net_R": -114.06,
+            "expectancy_pips": -4.128,
+            "expectancy_R": -0.177,
+            "ci95_mean_pips": [
+              -6.272,
+              -1.984
+            ],
+            "win_rate": 0.54,
+            "over_24h_count": 24,
+            "over_24h_fraction": 0.037,
+            "median_hours": 2.75,
+            "ambiguous_trades": 280
+          },
+          "5": {
+            "count": 644,
+            "net_pips": -3946.5,
+            "net_R": -172.5,
+            "expectancy_pips": -6.128,
+            "expectancy_R": -0.268,
+            "ci95_mean_pips": [
+              -8.272,
+              -3.984
+            ],
+            "win_rate": 0.509,
+            "over_24h_count": 24,
+            "over_24h_fraction": 0.037,
+            "median_hours": 2.75,
+            "ambiguous_trades": 280
+          }
+        },
+        "validation": {
+          "0": {
+            "count": 263,
+            "net_pips": 265.3,
+            "net_R": 4.32,
+            "expectancy_pips": 1.009,
+            "expectancy_R": 0.016,
+            "ci95_mean_pips": [
+              -1.384,
+              3.402
+            ],
+            "win_rate": 0.635,
+            "over_24h_count": 4,
+            "over_24h_fraction": 0.015,
+            "median_hours": 2.5,
+            "ambiguous_trades": 130
+          },
+          "0.9": {
+            "count": 263,
+            "net_pips": 28.6,
+            "net_R": -9.55,
+            "expectancy_pips": 0.109,
+            "expectancy_R": -0.036,
+            "ci95_mean_pips": [
+              -2.284,
+              2.502
+            ],
+            "win_rate": 0.631,
+            "over_24h_count": 4,
+            "over_24h_fraction": 0.015,
+            "median_hours": 2.5,
+            "ambiguous_trades": 130
+          },
+          "1.3": {
+            "count": 263,
+            "net_pips": -76.6,
+            "net_R": -15.72,
+            "expectancy_pips": -0.291,
+            "expectancy_R": -0.06,
+            "ci95_mean_pips": [
+              -2.684,
+              2.102
+            ],
+            "win_rate": 0.624,
+            "over_24h_count": 4,
+            "over_24h_fraction": 0.015,
+            "median_hours": 2.5,
+            "ambiguous_trades": 130
+          },
+          "2": {
+            "count": 263,
+            "net_pips": -260.7,
+            "net_R": -26.51,
+            "expectancy_pips": -0.991,
+            "expectancy_R": -0.101,
+            "ci95_mean_pips": [
+              -3.384,
+              1.402
+            ],
+            "win_rate": 0.605,
+            "over_24h_count": 4,
+            "over_24h_fraction": 0.015,
+            "median_hours": 2.5,
+            "ambiguous_trades": 130
+          },
+          "3": {
+            "count": 263,
+            "net_pips": -523.7,
+            "net_R": -41.92,
+            "expectancy_pips": -1.991,
+            "expectancy_R": -0.159,
+            "ci95_mean_pips": [
+              -4.384,
+              0.402
+            ],
+            "win_rate": 0.582,
+            "over_24h_count": 4,
+            "over_24h_fraction": 0.015,
+            "median_hours": 2.5,
+            "ambiguous_trades": 130
+          },
+          "5": {
+            "count": 263,
+            "net_pips": -1049.7,
+            "net_R": -72.75,
+            "expectancy_pips": -3.991,
+            "expectancy_R": -0.277,
+            "ci95_mean_pips": [
+              -6.384,
+              -1.598
+            ],
+            "win_rate": 0.513,
+            "over_24h_count": 4,
+            "over_24h_fraction": 0.015,
+            "median_hours": 2.5,
+            "ambiguous_trades": 130
+          }
+        },
+        "test": {
+          "0": {
+            "count": 265,
+            "net_pips": -109.7,
+            "net_R": -10.77,
+            "expectancy_pips": -0.414,
+            "expectancy_R": -0.041,
+            "ci95_mean_pips": [
+              -2.788,
+              1.96
+            ],
+            "win_rate": 0.585,
+            "over_24h_count": 15,
+            "over_24h_fraction": 0.057,
+            "median_hours": 4.25,
+            "ambiguous_trades": 124
+          },
+          "0.9": {
+            "count": 265,
+            "net_pips": -348.2,
+            "net_R": -25.31,
+            "expectancy_pips": -1.314,
+            "expectancy_R": -0.096,
+            "ci95_mean_pips": [
+              -3.688,
+              1.06
+            ],
+            "win_rate": 0.574,
+            "over_24h_count": 15,
+            "over_24h_fraction": 0.057,
+            "median_hours": 4.25,
+            "ambiguous_trades": 124
+          },
+          "1.3": {
+            "count": 265,
+            "net_pips": -454.2,
+            "net_R": -31.78,
+            "expectancy_pips": -1.714,
+            "expectancy_R": -0.12,
+            "ci95_mean_pips": [
+              -4.088,
+              0.66
+            ],
+            "win_rate": 0.566,
+            "over_24h_count": 15,
+            "over_24h_fraction": 0.057,
+            "median_hours": 4.25,
+            "ambiguous_trades": 124
+          },
+          "2": {
+            "count": 265,
+            "net_pips": -639.7,
+            "net_R": -43.09,
+            "expectancy_pips": -2.414,
+            "expectancy_R": -0.163,
+            "ci95_mean_pips": [
+              -4.788,
+              -0.04
+            ],
+            "win_rate": 0.547,
+            "over_24h_count": 15,
+            "over_24h_fraction": 0.057,
+            "median_hours": 4.25,
+            "ambiguous_trades": 124
+          },
+          "3": {
+            "count": 265,
+            "net_pips": -904.7,
+            "net_R": -59.26,
+            "expectancy_pips": -3.414,
+            "expectancy_R": -0.224,
+            "ci95_mean_pips": [
+              -5.788,
+              -1.04
+            ],
+            "win_rate": 0.521,
+            "over_24h_count": 15,
+            "over_24h_fraction": 0.057,
+            "median_hours": 4.25,
+            "ambiguous_trades": 124
+          },
+          "5": {
+            "count": 265,
+            "net_pips": -1434.7,
+            "net_R": -91.58,
+            "expectancy_pips": -5.414,
+            "expectancy_R": -0.346,
+            "ci95_mean_pips": [
+              -7.788,
+              -3.04
+            ],
+            "win_rate": 0.46,
+            "over_24h_count": 15,
+            "over_24h_fraction": 0.057,
+            "median_hours": 4.25,
+            "ambiguous_trades": 124
+          }
+        }
+      },
+      "all": {
+        "0": {
+          "count": 1172,
+          "net_pips": -570.9,
+          "net_R": -32.84,
+          "expectancy_pips": -0.487,
+          "expectancy_R": -0.028,
+          "ci95_mean_pips": [
+            -1.889,
+            0.914
+          ],
+          "win_rate": 0.593,
+          "over_24h_count": 43,
+          "over_24h_fraction": 0.037,
+          "median_hours": 2.75,
+          "ambiguous_trades": 534
+        },
+        "0.9": {
+          "count": 1172,
+          "net_pips": -1625.7,
+          "net_R": -87.56,
+          "expectancy_pips": -1.387,
+          "expectancy_R": -0.075,
+          "ci95_mean_pips": [
+            -2.789,
+            0.014
+          ],
+          "win_rate": 0.584,
+          "over_24h_count": 43,
+          "over_24h_fraction": 0.037,
+          "median_hours": 2.75,
+          "ambiguous_trades": 534
+        },
+        "1.3": {
+          "count": 1172,
+          "net_pips": -2094.5,
+          "net_R": -111.88,
+          "expectancy_pips": -1.787,
+          "expectancy_R": -0.095,
+          "ci95_mean_pips": [
+            -3.189,
+            -0.386
+          ],
+          "win_rate": 0.579,
+          "over_24h_count": 43,
+          "over_24h_fraction": 0.037,
+          "median_hours": 2.75,
+          "ambiguous_trades": 534
+        },
+        "2": {
+          "count": 1172,
+          "net_pips": -2914.9,
+          "net_R": -154.44,
+          "expectancy_pips": -2.487,
+          "expectancy_R": -0.132,
+          "ci95_mean_pips": [
+            -3.889,
+            -1.086
+          ],
+          "win_rate": 0.568,
+          "over_24h_count": 43,
+          "over_24h_fraction": 0.037,
+          "median_hours": 2.75,
+          "ambiguous_trades": 534
+        },
+        "3": {
+          "count": 1172,
+          "net_pips": -4086.9,
+          "net_R": -215.24,
+          "expectancy_pips": -3.487,
+          "expectancy_R": -0.184,
+          "ci95_mean_pips": [
+            -4.889,
+            -2.086
+          ],
+          "win_rate": 0.545,
+          "over_24h_count": 43,
+          "over_24h_fraction": 0.037,
+          "median_hours": 2.75,
+          "ambiguous_trades": 534
+        },
+        "5": {
+          "count": 1172,
+          "net_pips": -6430.9,
+          "net_R": -336.84,
+          "expectancy_pips": -5.487,
+          "expectancy_R": -0.287,
+          "ci95_mean_pips": [
+            -6.889,
+            -4.086
+          ],
+          "win_rate": 0.499,
+          "over_24h_count": 43,
+          "over_24h_fraction": 0.037,
+          "median_hours": 2.75,
+          "ambiguous_trades": 534
+        }
+      },
+      "annual": {
+        "2003": {
+          "count": 35,
+          "net_pips": -91.7,
+          "net_R": -3.31,
+          "expectancy_pips": -2.62,
+          "expectancy_R": -0.095,
+          "ci95_mean_pips": [
+            -12.164,
+            6.924
+          ],
+          "win_rate": 0.571,
+          "over_24h_count": 1,
+          "over_24h_fraction": 0.029,
+          "median_hours": 3.0,
+          "ambiguous_trades": 14
+        },
+        "2004": {
+          "count": 49,
+          "net_pips": 145.5,
+          "net_R": 2.27,
+          "expectancy_pips": 2.969,
+          "expectancy_R": 0.046,
+          "ci95_mean_pips": [
+            -3.308,
+            9.247
+          ],
+          "win_rate": 0.694,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 2.75,
+          "ambiguous_trades": 17
+        },
+        "2005": {
+          "count": 64,
+          "net_pips": -351.5,
+          "net_R": -13.19,
+          "expectancy_pips": -5.492,
+          "expectancy_R": -0.206,
+          "ci95_mean_pips": [
+            -10.834,
+            -0.15
+          ],
+          "win_rate": 0.562,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.047,
+          "median_hours": 1.5,
+          "ambiguous_trades": 36
+        },
+        "2006": {
+          "count": 47,
+          "net_pips": 1.0,
+          "net_R": -0.03,
+          "expectancy_pips": 0.021,
+          "expectancy_R": -0.001,
+          "ci95_mean_pips": [
+            -4.967,
+            5.01
+          ],
+          "win_rate": 0.596,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 2.75,
+          "ambiguous_trades": 27
+        },
+        "2007": {
+          "count": 58,
+          "net_pips": -322.6,
+          "net_R": -14.56,
+          "expectancy_pips": -5.562,
+          "expectancy_R": -0.251,
+          "ci95_mean_pips": [
+            -10.711,
+            -0.413
+          ],
+          "win_rate": 0.466,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 4.0,
+          "ambiguous_trades": 15
+        },
+        "2008": {
+          "count": 56,
+          "net_pips": 327.8,
+          "net_R": 3.61,
+          "expectancy_pips": 5.854,
+          "expectancy_R": 0.065,
+          "ci95_mean_pips": [
+            -4.314,
+            16.021
+          ],
+          "win_rate": 0.679,
+          "over_24h_count": 4,
+          "over_24h_fraction": 0.071,
+          "median_hours": 2.5,
+          "ambiguous_trades": 23
+        },
+        "2009": {
+          "count": 56,
+          "net_pips": -108.3,
+          "net_R": -7.63,
+          "expectancy_pips": -1.934,
+          "expectancy_R": -0.136,
+          "ci95_mean_pips": [
+            -11.972,
+            8.104
+          ],
+          "win_rate": 0.554,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.036,
+          "median_hours": 2.5,
+          "ambiguous_trades": 20
+        },
+        "2010": {
+          "count": 53,
+          "net_pips": 154.0,
+          "net_R": 4.7,
+          "expectancy_pips": 2.906,
+          "expectancy_R": 0.089,
+          "ci95_mean_pips": [
+            -6.456,
+            12.267
+          ],
+          "win_rate": 0.679,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.038,
+          "median_hours": 2.25,
+          "ambiguous_trades": 24
+        },
+        "2011": {
+          "count": 54,
+          "net_pips": -548.1,
+          "net_R": -9.69,
+          "expectancy_pips": -10.15,
+          "expectancy_R": -0.179,
+          "ci95_mean_pips": [
+            -19.466,
+            -0.834
+          ],
+          "win_rate": 0.481,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.037,
+          "median_hours": 4.25,
+          "ambiguous_trades": 23
+        },
+        "2012": {
+          "count": 45,
+          "net_pips": -147.1,
+          "net_R": -5.32,
+          "expectancy_pips": -3.269,
+          "expectancy_R": -0.118,
+          "ci95_mean_pips": [
+            -10.208,
+            3.67
+          ],
+          "win_rate": 0.556,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.067,
+          "median_hours": 3.0,
+          "ambiguous_trades": 25
+        },
+        "2013": {
+          "count": 67,
+          "net_pips": -284.8,
+          "net_R": -7.82,
+          "expectancy_pips": -4.251,
+          "expectancy_R": -0.117,
+          "ci95_mean_pips": [
+            -8.429,
+            -0.073
+          ],
+          "win_rate": 0.522,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.045,
+          "median_hours": 2.75,
+          "ambiguous_trades": 23
+        },
+        "2014": {
+          "count": 60,
+          "net_pips": -337.9,
+          "net_R": -13.41,
+          "expectancy_pips": -5.632,
+          "expectancy_R": -0.224,
+          "ci95_mean_pips": [
+            -11.132,
+            -0.131
+          ],
+          "win_rate": 0.483,
+          "over_24h_count": 4,
+          "over_24h_fraction": 0.067,
+          "median_hours": 4.5,
+          "ambiguous_trades": 33
+        },
+        "2015": {
+          "count": 52,
+          "net_pips": -128.3,
+          "net_R": -5.59,
+          "expectancy_pips": -2.467,
+          "expectancy_R": -0.107,
+          "ci95_mean_pips": [
+            -9.206,
+            4.271
+          ],
+          "win_rate": 0.615,
+          "over_24h_count": 1,
+          "over_24h_fraction": 0.019,
+          "median_hours": 2.5,
+          "ambiguous_trades": 25
+        },
+        "2016": {
+          "count": 42,
+          "net_pips": -99.5,
+          "net_R": -6.23,
+          "expectancy_pips": -2.369,
+          "expectancy_R": -0.148,
+          "ci95_mean_pips": [
+            -8.061,
+            3.323
+          ],
+          "win_rate": 0.548,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 3.0,
+          "ambiguous_trades": 25
+        },
+        "2017": {
+          "count": 33,
+          "net_pips": 70.6,
+          "net_R": 1.16,
+          "expectancy_pips": 2.139,
+          "expectancy_R": 0.035,
+          "ci95_mean_pips": [
+            -2.402,
+            6.68
+          ],
+          "win_rate": 0.758,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 2.0,
+          "ambiguous_trades": 14
+        },
+        "2018": {
+          "count": 43,
+          "net_pips": 85.0,
+          "net_R": 4.27,
+          "expectancy_pips": 1.977,
+          "expectancy_R": 0.099,
+          "ci95_mean_pips": [
+            -4.163,
+            8.117
+          ],
+          "win_rate": 0.651,
+          "over_24h_count": 1,
+          "over_24h_fraction": 0.023,
+          "median_hours": 4.25,
+          "ambiguous_trades": 24
+        },
+        "2019": {
+          "count": 46,
+          "net_pips": -37.1,
+          "net_R": -6.58,
+          "expectancy_pips": -0.807,
+          "expectancy_R": -0.143,
+          "ci95_mean_pips": [
+            -4.588,
+            2.975
+          ],
+          "win_rate": 0.587,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.043,
+          "median_hours": 2.0,
+          "ambiguous_trades": 22
+        },
+        "2020": {
+          "count": 47,
+          "net_pips": 32.7,
+          "net_R": -2.74,
+          "expectancy_pips": 0.696,
+          "expectancy_R": -0.058,
+          "ci95_mean_pips": [
+            -5.951,
+            7.342
+          ],
+          "win_rate": 0.617,
+          "over_24h_count": 0,
+          "over_24h_fraction": 0.0,
+          "median_hours": 1.75,
+          "ambiguous_trades": 20
+        },
+        "2021": {
+          "count": 59,
+          "net_pips": -241.1,
+          "net_R": -17.3,
+          "expectancy_pips": -4.086,
+          "expectancy_R": -0.293,
+          "ci95_mean_pips": [
+            -7.912,
+            -0.261
+          ],
+          "win_rate": 0.475,
+          "over_24h_count": 1,
+          "over_24h_fraction": 0.017,
+          "median_hours": 4.5,
+          "ambiguous_trades": 31
+        },
+        "2022": {
+          "count": 50,
+          "net_pips": 66.6,
+          "net_R": 2.16,
+          "expectancy_pips": 1.332,
+          "expectancy_R": 0.043,
+          "ci95_mean_pips": [
+            -5.889,
+            8.553
+          ],
+          "win_rate": 0.64,
+          "over_24h_count": 5,
+          "over_24h_fraction": 0.1,
+          "median_hours": 5.25,
+          "ambiguous_trades": 26
+        },
+        "2023": {
+          "count": 34,
+          "net_pips": -47.4,
+          "net_R": -4.02,
+          "expectancy_pips": -1.394,
+          "expectancy_R": -0.118,
+          "ci95_mean_pips": [
+            -7.823,
+            5.034
+          ],
+          "win_rate": 0.559,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.088,
+          "median_hours": 4.0,
+          "ambiguous_trades": 12
+        },
+        "2024": {
+          "count": 36,
+          "net_pips": -182.5,
+          "net_R": -9.47,
+          "expectancy_pips": -5.069,
+          "expectancy_R": -0.263,
+          "ci95_mean_pips": [
+            -10.708,
+            0.569
+          ],
+          "win_rate": 0.528,
+          "over_24h_count": 1,
+          "over_24h_fraction": 0.028,
+          "median_hours": 5.25,
+          "ambiguous_trades": 20
+        },
+        "2025": {
+          "count": 45,
+          "net_pips": 37.2,
+          "net_R": 1.44,
+          "expectancy_pips": 0.827,
+          "expectancy_R": 0.032,
+          "ci95_mean_pips": [
+            -6.039,
+            7.693
+          ],
+          "win_rate": 0.622,
+          "over_24h_count": 2,
+          "over_24h_fraction": 0.044,
+          "median_hours": 3.75,
+          "ambiguous_trades": 17
+        },
+        "2026": {
+          "count": 41,
+          "net_pips": -87.0,
+          "net_R": -4.59,
+          "expectancy_pips": -2.122,
+          "expectancy_R": -0.112,
+          "ci95_mean_pips": [
+            -6.459,
+            2.215
+          ],
+          "win_rate": 0.585,
+          "over_24h_count": 3,
+          "over_24h_fraction": 0.073,
+          "median_hours": 4.0,
+          "ambiguous_trades": 18
+        }
+      },
+      "exit_reasons": {
+        "stop": 443,
+        "target": 669,
+        "time_cap": 60
+      }
+    }
+  }
+}
