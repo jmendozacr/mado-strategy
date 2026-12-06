@@ -1,0 +1,3101 @@
+{
+  "spec_sha256": "49b1c96991ee288c52c2682d2578eb33d584db1eaed13ae665c3d072b5d37ca1",
+  "data_sha256": {
+    "EURUSD": "3cbc6b894edfdee9bcd6f036a378efd46c86d5c79400e62480d74ef607f6dcb5",
+    "GBPUSD": "4c6f510fe477b0fbccfcec3fb90de47d82e4ac0de88f01bc018f9236bad40d98"
+  },
+  "source_rows": {
+    "EURUSD": 587607,
+    "GBPUSD": 587650
+  },
+  "aligned_rows": 587516,
+  "timezone": "UTC inferred, not source-confirmed",
+  "costs_pips": [
+    0,
+    0.9,
+    1.3,
+    2,
+    3,
+    5
+  ],
+  "financing_pips": 0,
+  "skips": {
+    "unclassified": 4561,
+    "missing_current_day": 21,
+    "missing_daily_q1": 17
+  },
+  "overlap": {
+    "same_day_both": 3,
+    "intersection_days": 3,
+    "daily_days": 145
+  },
+  "results": {
+    "intersection": {
+      "AMDX": {
+        "train": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 1,
+              "net_pips": 102.3,
+              "net_r": 3.0,
+              "mean_pips": 102.3
+            },
+            "0.9": {
+              "trades": 1,
+              "net_pips": 101.4,
+              "net_r": 2.9736,
+              "mean_pips": 101.4
+            },
+            "1.3": {
+              "trades": 1,
+              "net_pips": 101.0,
+              "net_r": 2.9619,
+              "mean_pips": 101.0
+            },
+            "2": {
+              "trades": 1,
+              "net_pips": 100.3,
+              "net_r": 2.9413,
+              "mean_pips": 100.3
+            },
+            "3": {
+              "trades": 1,
+              "net_pips": 99.3,
+              "net_r": 2.912,
+              "mean_pips": 99.3
+            },
+            "5": {
+              "trades": 1,
+              "net_pips": 97.3,
+              "net_r": 2.8534,
+              "mean_pips": 97.3
+            }
+          },
+          "mean_95_ci_pips": null,
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2011": {
+              "trades": 1,
+              "net_pips": 101.0
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 1,
+              "net_pips": 101.0
+            },
+            "low": {
+              "trades": 0,
+              "net_pips": 0
+            }
+          }
+        },
+        "validation": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 1,
+              "net_pips": -12.9,
+              "net_r": -1.0,
+              "mean_pips": -12.9
+            },
+            "0.9": {
+              "trades": 1,
+              "net_pips": -13.8,
+              "net_r": -1.0698,
+              "mean_pips": -13.8
+            },
+            "1.3": {
+              "trades": 1,
+              "net_pips": -14.2,
+              "net_r": -1.1008,
+              "mean_pips": -14.2
+            },
+            "2": {
+              "trades": 1,
+              "net_pips": -14.9,
+              "net_r": -1.155,
+              "mean_pips": -14.9
+            },
+            "3": {
+              "trades": 1,
+              "net_pips": -15.9,
+              "net_r": -1.2326,
+              "mean_pips": -15.9
+            },
+            "5": {
+              "trades": 1,
+              "net_pips": -17.9,
+              "net_r": -1.3876,
+              "mean_pips": -17.9
+            }
+          },
+          "mean_95_ci_pips": null,
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2019": {
+              "trades": 1,
+              "net_pips": -14.2
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 0,
+              "net_pips": 0
+            },
+            "low": {
+              "trades": 1,
+              "net_pips": -14.2
+            }
+          }
+        },
+        "test": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 1,
+              "net_pips": 4.2,
+              "net_r": 0.1615,
+              "mean_pips": 4.2
+            },
+            "0.9": {
+              "trades": 1,
+              "net_pips": 3.3,
+              "net_r": 0.1269,
+              "mean_pips": 3.3
+            },
+            "1.3": {
+              "trades": 1,
+              "net_pips": 2.9,
+              "net_r": 0.1115,
+              "mean_pips": 2.9
+            },
+            "2": {
+              "trades": 1,
+              "net_pips": 2.2,
+              "net_r": 0.0846,
+              "mean_pips": 2.2
+            },
+            "3": {
+              "trades": 1,
+              "net_pips": 1.2,
+              "net_r": 0.0462,
+              "mean_pips": 1.2
+            },
+            "5": {
+              "trades": 1,
+              "net_pips": -0.8,
+              "net_r": -0.0308,
+              "mean_pips": -0.8
+            }
+          },
+          "mean_95_ci_pips": null,
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2026": {
+              "trades": 1,
+              "net_pips": 2.9
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 0,
+              "net_pips": 0
+            },
+            "low": {
+              "trades": 1,
+              "net_pips": 2.9
+            }
+          }
+        }
+      },
+      "XAMD": {
+        "train": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "0.9": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "1.3": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "2": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "3": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "5": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            }
+          },
+          "mean_95_ci_pips": null,
+          "mean_98_75_ci_pips": null,
+          "yearly": {},
+          "regimes": {
+            "high": {
+              "trades": 0,
+              "net_pips": 0
+            },
+            "low": {
+              "trades": 0,
+              "net_pips": 0
+            }
+          }
+        },
+        "validation": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "0.9": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "1.3": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "2": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "3": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "5": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            }
+          },
+          "mean_95_ci_pips": null,
+          "mean_98_75_ci_pips": null,
+          "yearly": {},
+          "regimes": {
+            "high": {
+              "trades": 0,
+              "net_pips": 0
+            },
+            "low": {
+              "trades": 0,
+              "net_pips": 0
+            }
+          }
+        },
+        "test": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "0.9": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "1.3": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "2": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "3": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            },
+            "5": {
+              "trades": 0,
+              "net_pips": 0,
+              "net_r": 0,
+              "mean_pips": null
+            }
+          },
+          "mean_95_ci_pips": null,
+          "mean_98_75_ci_pips": null,
+          "yearly": {},
+          "regimes": {
+            "high": {
+              "trades": 0,
+              "net_pips": 0
+            },
+            "low": {
+              "trades": 0,
+              "net_pips": 0
+            }
+          }
+        }
+      },
+      "pooled": {
+        "train": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 1,
+              "net_pips": 102.3,
+              "net_r": 3.0,
+              "mean_pips": 102.3
+            },
+            "0.9": {
+              "trades": 1,
+              "net_pips": 101.4,
+              "net_r": 2.9736,
+              "mean_pips": 101.4
+            },
+            "1.3": {
+              "trades": 1,
+              "net_pips": 101.0,
+              "net_r": 2.9619,
+              "mean_pips": 101.0
+            },
+            "2": {
+              "trades": 1,
+              "net_pips": 100.3,
+              "net_r": 2.9413,
+              "mean_pips": 100.3
+            },
+            "3": {
+              "trades": 1,
+              "net_pips": 99.3,
+              "net_r": 2.912,
+              "mean_pips": 99.3
+            },
+            "5": {
+              "trades": 1,
+              "net_pips": 97.3,
+              "net_r": 2.8534,
+              "mean_pips": 97.3
+            }
+          },
+          "mean_95_ci_pips": null,
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2011": {
+              "trades": 1,
+              "net_pips": 101.0
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 1,
+              "net_pips": 101.0
+            },
+            "low": {
+              "trades": 0,
+              "net_pips": 0
+            }
+          }
+        },
+        "validation": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 1,
+              "net_pips": -12.9,
+              "net_r": -1.0,
+              "mean_pips": -12.9
+            },
+            "0.9": {
+              "trades": 1,
+              "net_pips": -13.8,
+              "net_r": -1.0698,
+              "mean_pips": -13.8
+            },
+            "1.3": {
+              "trades": 1,
+              "net_pips": -14.2,
+              "net_r": -1.1008,
+              "mean_pips": -14.2
+            },
+            "2": {
+              "trades": 1,
+              "net_pips": -14.9,
+              "net_r": -1.155,
+              "mean_pips": -14.9
+            },
+            "3": {
+              "trades": 1,
+              "net_pips": -15.9,
+              "net_r": -1.2326,
+              "mean_pips": -15.9
+            },
+            "5": {
+              "trades": 1,
+              "net_pips": -17.9,
+              "net_r": -1.3876,
+              "mean_pips": -17.9
+            }
+          },
+          "mean_95_ci_pips": null,
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2019": {
+              "trades": 1,
+              "net_pips": -14.2
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 0,
+              "net_pips": 0
+            },
+            "low": {
+              "trades": 1,
+              "net_pips": -14.2
+            }
+          }
+        },
+        "test": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 1,
+              "net_pips": 4.2,
+              "net_r": 0.1615,
+              "mean_pips": 4.2
+            },
+            "0.9": {
+              "trades": 1,
+              "net_pips": 3.3,
+              "net_r": 0.1269,
+              "mean_pips": 3.3
+            },
+            "1.3": {
+              "trades": 1,
+              "net_pips": 2.9,
+              "net_r": 0.1115,
+              "mean_pips": 2.9
+            },
+            "2": {
+              "trades": 1,
+              "net_pips": 2.2,
+              "net_r": 0.0846,
+              "mean_pips": 2.2
+            },
+            "3": {
+              "trades": 1,
+              "net_pips": 1.2,
+              "net_r": 0.0462,
+              "mean_pips": 1.2
+            },
+            "5": {
+              "trades": 1,
+              "net_pips": -0.8,
+              "net_r": -0.0308,
+              "mean_pips": -0.8
+            }
+          },
+          "mean_95_ci_pips": null,
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2026": {
+              "trades": 1,
+              "net_pips": 2.9
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 0,
+              "net_pips": 0
+            },
+            "low": {
+              "trades": 1,
+              "net_pips": 2.9
+            }
+          }
+        }
+      }
+    },
+    "daily": {
+      "AMDX": {
+        "train": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 64,
+              "net_pips": 40.2,
+              "net_r": -0.2378,
+              "mean_pips": 0.6281
+            },
+            "0.9": {
+              "trades": 64,
+              "net_pips": -17.4,
+              "net_r": -3.7992,
+              "mean_pips": -0.2719
+            },
+            "1.3": {
+              "trades": 64,
+              "net_pips": -43.0,
+              "net_r": -5.382,
+              "mean_pips": -0.6719
+            },
+            "2": {
+              "trades": 64,
+              "net_pips": -87.8,
+              "net_r": -8.1519,
+              "mean_pips": -1.3719
+            },
+            "3": {
+              "trades": 64,
+              "net_pips": -151.8,
+              "net_r": -12.109,
+              "mean_pips": -2.3719
+            },
+            "5": {
+              "trades": 64,
+              "net_pips": -279.8,
+              "net_r": -20.023,
+              "mean_pips": -4.3719
+            }
+          },
+          "mean_95_ci_pips": [
+            -4.9703,
+            3.5063
+          ],
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2003": {
+              "trades": 6,
+              "net_pips": 57.8
+            },
+            "2004": {
+              "trades": 8,
+              "net_pips": 25.1
+            },
+            "2005": {
+              "trades": 4,
+              "net_pips": 29.7
+            },
+            "2006": {
+              "trades": 8,
+              "net_pips": -109.2
+            },
+            "2007": {
+              "trades": 2,
+              "net_pips": 29.6
+            },
+            "2008": {
+              "trades": 3,
+              "net_pips": 40.3
+            },
+            "2009": {
+              "trades": 8,
+              "net_pips": -47.6
+            },
+            "2010": {
+              "trades": 2,
+              "net_pips": -56.2
+            },
+            "2011": {
+              "trades": 8,
+              "net_pips": 81.9
+            },
+            "2012": {
+              "trades": 4,
+              "net_pips": -60.1
+            },
+            "2013": {
+              "trades": 5,
+              "net_pips": 24.5
+            },
+            "2014": {
+              "trades": 4,
+              "net_pips": 11.1
+            },
+            "2015": {
+              "trades": 2,
+              "net_pips": -69.9
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 37,
+              "net_pips": 178.6
+            },
+            "low": {
+              "trades": 27,
+              "net_pips": -221.6
+            }
+          }
+        },
+        "validation": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 23,
+              "net_pips": -15.4,
+              "net_r": 2.8564,
+              "mean_pips": -0.6696
+            },
+            "0.9": {
+              "trades": 23,
+              "net_pips": -36.1,
+              "net_r": 0.8071,
+              "mean_pips": -1.5696
+            },
+            "1.3": {
+              "trades": 23,
+              "net_pips": -45.3,
+              "net_r": -0.1038,
+              "mean_pips": -1.9696
+            },
+            "2": {
+              "trades": 23,
+              "net_pips": -61.4,
+              "net_r": -1.6977,
+              "mean_pips": -2.6696
+            },
+            "3": {
+              "trades": 23,
+              "net_pips": -84.4,
+              "net_r": -3.9748,
+              "mean_pips": -3.6696
+            },
+            "5": {
+              "trades": 23,
+              "net_pips": -130.4,
+              "net_r": -8.5289,
+              "mean_pips": -5.6696
+            }
+          },
+          "mean_95_ci_pips": [
+            -6.5435,
+            2.9304
+          ],
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2016": {
+              "trades": 8,
+              "net_pips": 37.6
+            },
+            "2017": {
+              "trades": 3,
+              "net_pips": -57.0
+            },
+            "2018": {
+              "trades": 2,
+              "net_pips": 5.1
+            },
+            "2019": {
+              "trades": 5,
+              "net_pips": -36.7
+            },
+            "2020": {
+              "trades": 1,
+              "net_pips": -11.0
+            },
+            "2021": {
+              "trades": 4,
+              "net_pips": 16.7
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 12,
+              "net_pips": -33.9
+            },
+            "low": {
+              "trades": 11,
+              "net_pips": -11.4
+            }
+          }
+        },
+        "test": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 35,
+              "net_pips": 8.3,
+              "net_r": 2.0471,
+              "mean_pips": 0.2371
+            },
+            "0.9": {
+              "trades": 35,
+              "net_pips": -23.2,
+              "net_r": -1.0224,
+              "mean_pips": -0.6629
+            },
+            "1.3": {
+              "trades": 35,
+              "net_pips": -37.2,
+              "net_r": -2.3866,
+              "mean_pips": -1.0629
+            },
+            "2": {
+              "trades": 35,
+              "net_pips": -61.7,
+              "net_r": -4.774,
+              "mean_pips": -1.7629
+            },
+            "3": {
+              "trades": 35,
+              "net_pips": -96.7,
+              "net_r": -8.1846,
+              "mean_pips": -2.7629
+            },
+            "5": {
+              "trades": 35,
+              "net_pips": -166.7,
+              "net_r": -15.0058,
+              "mean_pips": -4.7629
+            }
+          },
+          "mean_95_ci_pips": [
+            -5.1686,
+            2.6714
+          ],
+          "mean_98_75_ci_pips": [
+            -6.3286,
+            3.8971
+          ],
+          "yearly": {
+            "2022": {
+              "trades": 10,
+              "net_pips": -60.4
+            },
+            "2023": {
+              "trades": 7,
+              "net_pips": 33.2
+            },
+            "2024": {
+              "trades": 4,
+              "net_pips": 20.9
+            },
+            "2025": {
+              "trades": 10,
+              "net_pips": -59.3
+            },
+            "2026": {
+              "trades": 4,
+              "net_pips": 28.4
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 19,
+              "net_pips": 27.7
+            },
+            "low": {
+              "trades": 16,
+              "net_pips": -64.9
+            }
+          }
+        }
+      },
+      "XAMD": {
+        "train": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 15,
+              "net_pips": 26.1,
+              "net_r": 2.4941,
+              "mean_pips": 1.74
+            },
+            "0.9": {
+              "trades": 15,
+              "net_pips": 12.6,
+              "net_r": 1.1955,
+              "mean_pips": 0.84
+            },
+            "1.3": {
+              "trades": 15,
+              "net_pips": 6.6,
+              "net_r": 0.6183,
+              "mean_pips": 0.44
+            },
+            "2": {
+              "trades": 15,
+              "net_pips": -3.9,
+              "net_r": -0.3918,
+              "mean_pips": -0.26
+            },
+            "3": {
+              "trades": 15,
+              "net_pips": -18.9,
+              "net_r": -1.8347,
+              "mean_pips": -1.26
+            },
+            "5": {
+              "trades": 15,
+              "net_pips": -48.9,
+              "net_r": -4.7206,
+              "mean_pips": -3.26
+            }
+          },
+          "mean_95_ci_pips": [
+            -4.76,
+            5.46
+          ],
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2003": {
+              "trades": 5,
+              "net_pips": 3.7
+            },
+            "2004": {
+              "trades": 1,
+              "net_pips": -6.5
+            },
+            "2005": {
+              "trades": 1,
+              "net_pips": 24.8
+            },
+            "2011": {
+              "trades": 1,
+              "net_pips": -17.2
+            },
+            "2012": {
+              "trades": 1,
+              "net_pips": -12.1
+            },
+            "2013": {
+              "trades": 2,
+              "net_pips": 21.8
+            },
+            "2014": {
+              "trades": 1,
+              "net_pips": -12.9
+            },
+            "2015": {
+              "trades": 3,
+              "net_pips": 5.0
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 15,
+              "net_pips": 6.6
+            },
+            "low": {
+              "trades": 0,
+              "net_pips": 0
+            }
+          }
+        },
+        "validation": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 5,
+              "net_pips": -40.8,
+              "net_r": -5.0,
+              "mean_pips": -8.16
+            },
+            "0.9": {
+              "trades": 5,
+              "net_pips": -45.3,
+              "net_r": -5.5823,
+              "mean_pips": -9.06
+            },
+            "1.3": {
+              "trades": 5,
+              "net_pips": -47.3,
+              "net_r": -5.841,
+              "mean_pips": -9.46
+            },
+            "2": {
+              "trades": 5,
+              "net_pips": -50.8,
+              "net_r": -6.2939,
+              "mean_pips": -10.16
+            },
+            "3": {
+              "trades": 5,
+              "net_pips": -55.8,
+              "net_r": -6.9409,
+              "mean_pips": -11.16
+            },
+            "5": {
+              "trades": 5,
+              "net_pips": -65.8,
+              "net_r": -8.2348,
+              "mean_pips": -13.16
+            }
+          },
+          "mean_95_ci_pips": [
+            -11.32,
+            -7.86
+          ],
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2017": {
+              "trades": 1,
+              "net_pips": -7.1
+            },
+            "2019": {
+              "trades": 3,
+              "net_pips": -32.1
+            },
+            "2021": {
+              "trades": 1,
+              "net_pips": -8.1
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 5,
+              "net_pips": -47.3
+            },
+            "low": {
+              "trades": 0,
+              "net_pips": 0
+            }
+          }
+        },
+        "test": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 3,
+              "net_pips": 20.4,
+              "net_r": 1.0,
+              "mean_pips": 6.8
+            },
+            "0.9": {
+              "trades": 3,
+              "net_pips": 17.7,
+              "net_r": 0.5783,
+              "mean_pips": 5.9
+            },
+            "1.3": {
+              "trades": 3,
+              "net_pips": 16.5,
+              "net_r": 0.3909,
+              "mean_pips": 5.5
+            },
+            "2": {
+              "trades": 3,
+              "net_pips": 14.4,
+              "net_r": 0.0629,
+              "mean_pips": 4.8
+            },
+            "3": {
+              "trades": 3,
+              "net_pips": 11.4,
+              "net_r": -0.4057,
+              "mean_pips": 3.8
+            },
+            "5": {
+              "trades": 3,
+              "net_pips": 5.4,
+              "net_r": -1.3428,
+              "mean_pips": 1.8
+            }
+          },
+          "mean_95_ci_pips": [
+            -7.1,
+            29.9
+          ],
+          "mean_98_75_ci_pips": [
+            -7.1,
+            29.9
+          ],
+          "yearly": {
+            "2024": {
+              "trades": 1,
+              "net_pips": -7.1
+            },
+            "2026": {
+              "trades": 2,
+              "net_pips": 23.6
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 3,
+              "net_pips": 16.5
+            },
+            "low": {
+              "trades": 0,
+              "net_pips": 0
+            }
+          }
+        }
+      },
+      "pooled": {
+        "train": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 79,
+              "net_pips": 66.3,
+              "net_r": 2.2563,
+              "mean_pips": 0.8392
+            },
+            "0.9": {
+              "trades": 79,
+              "net_pips": -4.8,
+              "net_r": -2.6037,
+              "mean_pips": -0.0608
+            },
+            "1.3": {
+              "trades": 79,
+              "net_pips": -36.4,
+              "net_r": -4.7637,
+              "mean_pips": -0.4608
+            },
+            "2": {
+              "trades": 79,
+              "net_pips": -91.7,
+              "net_r": -8.5437,
+              "mean_pips": -1.1608
+            },
+            "3": {
+              "trades": 79,
+              "net_pips": -170.7,
+              "net_r": -13.9437,
+              "mean_pips": -2.1608
+            },
+            "5": {
+              "trades": 79,
+              "net_pips": -328.7,
+              "net_r": -24.7436,
+              "mean_pips": -4.1608
+            }
+          },
+          "mean_95_ci_pips": [
+            -3.7203,
+            3.2468
+          ],
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2003": {
+              "trades": 11,
+              "net_pips": 61.5
+            },
+            "2004": {
+              "trades": 9,
+              "net_pips": 18.6
+            },
+            "2005": {
+              "trades": 5,
+              "net_pips": 54.5
+            },
+            "2006": {
+              "trades": 8,
+              "net_pips": -109.2
+            },
+            "2007": {
+              "trades": 2,
+              "net_pips": 29.6
+            },
+            "2008": {
+              "trades": 3,
+              "net_pips": 40.3
+            },
+            "2009": {
+              "trades": 8,
+              "net_pips": -47.6
+            },
+            "2010": {
+              "trades": 2,
+              "net_pips": -56.2
+            },
+            "2011": {
+              "trades": 9,
+              "net_pips": 64.7
+            },
+            "2012": {
+              "trades": 5,
+              "net_pips": -72.2
+            },
+            "2013": {
+              "trades": 7,
+              "net_pips": 46.3
+            },
+            "2014": {
+              "trades": 5,
+              "net_pips": -1.8
+            },
+            "2015": {
+              "trades": 5,
+              "net_pips": -64.9
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 52,
+              "net_pips": 185.2
+            },
+            "low": {
+              "trades": 27,
+              "net_pips": -221.6
+            }
+          }
+        },
+        "validation": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 28,
+              "net_pips": -56.2,
+              "net_r": -2.1436,
+              "mean_pips": -2.0071
+            },
+            "0.9": {
+              "trades": 28,
+              "net_pips": -81.4,
+              "net_r": -4.7752,
+              "mean_pips": -2.9071
+            },
+            "1.3": {
+              "trades": 28,
+              "net_pips": -92.6,
+              "net_r": -5.9448,
+              "mean_pips": -3.3071
+            },
+            "2": {
+              "trades": 28,
+              "net_pips": -112.2,
+              "net_r": -7.9916,
+              "mean_pips": -4.0071
+            },
+            "3": {
+              "trades": 28,
+              "net_pips": -140.2,
+              "net_r": -10.9156,
+              "mean_pips": -5.0071
+            },
+            "5": {
+              "trades": 28,
+              "net_pips": -196.2,
+              "net_r": -16.7636,
+              "mean_pips": -7.0071
+            }
+          },
+          "mean_95_ci_pips": [
+            -6.8321,
+            0.4821
+          ],
+          "mean_98_75_ci_pips": null,
+          "yearly": {
+            "2016": {
+              "trades": 8,
+              "net_pips": 37.6
+            },
+            "2017": {
+              "trades": 4,
+              "net_pips": -64.1
+            },
+            "2018": {
+              "trades": 2,
+              "net_pips": 5.1
+            },
+            "2019": {
+              "trades": 8,
+              "net_pips": -68.8
+            },
+            "2020": {
+              "trades": 1,
+              "net_pips": -11.0
+            },
+            "2021": {
+              "trades": 5,
+              "net_pips": 8.6
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 17,
+              "net_pips": -81.2
+            },
+            "low": {
+              "trades": 11,
+              "net_pips": -11.4
+            }
+          }
+        },
+        "test": {
+          "cost_sensitivity": {
+            "0": {
+              "trades": 38,
+              "net_pips": 28.7,
+              "net_r": 3.0471,
+              "mean_pips": 0.7553
+            },
+            "0.9": {
+              "trades": 38,
+              "net_pips": -5.5,
+              "net_r": -0.4441,
+              "mean_pips": -0.1447
+            },
+            "1.3": {
+              "trades": 38,
+              "net_pips": -20.7,
+              "net_r": -1.9958,
+              "mean_pips": -0.5447
+            },
+            "2": {
+              "trades": 38,
+              "net_pips": -47.3,
+              "net_r": -4.7112,
+              "mean_pips": -1.2447
+            },
+            "3": {
+              "trades": 38,
+              "net_pips": -85.3,
+              "net_r": -8.5903,
+              "mean_pips": -2.2447
+            },
+            "5": {
+              "trades": 38,
+              "net_pips": -161.3,
+              "net_r": -16.3486,
+              "mean_pips": -4.2447
+            }
+          },
+          "mean_95_ci_pips": [
+            -4.2789,
+            3.6105
+          ],
+          "mean_98_75_ci_pips": [
+            -5.2,
+            4.3
+          ],
+          "yearly": {
+            "2022": {
+              "trades": 10,
+              "net_pips": -60.4
+            },
+            "2023": {
+              "trades": 7,
+              "net_pips": 33.2
+            },
+            "2024": {
+              "trades": 5,
+              "net_pips": 13.8
+            },
+            "2025": {
+              "trades": 10,
+              "net_pips": -59.3
+            },
+            "2026": {
+              "trades": 6,
+              "net_pips": 52.0
+            }
+          },
+          "regimes": {
+            "high": {
+              "trades": 22,
+              "net_pips": 44.2
+            },
+            "low": {
+              "trades": 16,
+              "net_pips": -64.9
+            }
+          }
+        }
+      }
+    }
+  },
+  "trades": [
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2003-05-21",
+      "entry": "2003-05-21T11:45:00+00:00",
+      "exit_limit": "2003-05-21T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -14.299999999998203,
+      "risk_pips": 14.299999999998203,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2003-07-04",
+      "entry": "2003-07-04T15:00:00+00:00",
+      "exit_limit": "2003-07-04T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 14.800000000001479,
+      "risk_pips": 13.300000000000534,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2003-07-11",
+      "entry": "2003-07-11T12:30:00+00:00",
+      "exit_limit": "2003-07-11T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -18.400000000000638,
+      "risk_pips": 16.100000000001113,
+      "exit_reason": "gap_stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2003-07-15",
+      "entry": "2003-07-15T16:00:00+00:00",
+      "exit_limit": "2003-07-15T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 48.39999999999955,
+      "risk_pips": 59.59999999999965,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2003-07-17",
+      "entry": "2003-07-17T13:15:00+00:00",
+      "exit_limit": "2003-07-17T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -29.799999999999827,
+      "risk_pips": 29.799999999999827,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2003-08-20",
+      "entry": "2003-08-20T12:15:00+00:00",
+      "exit_limit": "2003-08-20T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 9.299999999998754,
+      "risk_pips": 14.600000000000168,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2003-10-01",
+      "entry": "2003-10-01T11:45:00+00:00",
+      "exit_limit": "2003-10-01T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -26.699999999999502,
+      "risk_pips": 26.699999999999502,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2003-10-20",
+      "entry": "2003-10-20T13:00:00+00:00",
+      "exit_limit": "2003-10-20T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 59.10000000000082,
+      "risk_pips": 19.700000000000273,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2003-10-27",
+      "entry": "2003-10-27T16:00:00+00:00",
+      "exit_limit": "2003-10-27T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -13.099999999999223,
+      "risk_pips": 13.099999999999223,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2003-11-07",
+      "entry": "2003-11-07T13:30:00+00:00",
+      "exit_limit": "2003-11-07T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -34.79999999999927,
+      "risk_pips": 34.79999999999927,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2003-12-02",
+      "entry": "2003-12-02T15:00:00+00:00",
+      "exit_limit": "2003-12-02T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 81.2999999999997,
+      "risk_pips": 27.099999999999902,
+      "exit_reason": "target",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2004-01-28",
+      "entry": "2004-01-28T17:00:00+00:00",
+      "exit_limit": "2004-01-28T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -39.39999999999833,
+      "risk_pips": 39.39999999999833,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2004-04-12",
+      "entry": "2004-04-12T15:15:00+00:00",
+      "exit_limit": "2004-04-12T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -7.200000000000539,
+      "risk_pips": 7.200000000000539,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2004-06-02",
+      "entry": "2004-06-02T16:00:00+00:00",
+      "exit_limit": "2004-06-02T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 38.000000000000256,
+      "risk_pips": 18.199999999999328,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2004-06-04",
+      "entry": "2004-06-04T12:30:00+00:00",
+      "exit_limit": "2004-06-04T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -44.49999999999843,
+      "risk_pips": 44.49999999999843,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2004-09-03",
+      "entry": "2004-09-03T12:45:00+00:00",
+      "exit_limit": "2004-09-03T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 54.199999999999804,
+      "risk_pips": 81.50000000000102,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2004-10-11",
+      "entry": "2004-10-11T11:15:00+00:00",
+      "exit_limit": "2004-10-11T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -5.199999999998539,
+      "risk_pips": 5.199999999998539,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2004-10-22",
+      "entry": "2004-10-22T12:15:00+00:00",
+      "exit_limit": "2004-10-22T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -29.50000000000008,
+      "risk_pips": 29.50000000000008,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2004-11-12",
+      "entry": "2004-11-12T13:45:00+00:00",
+      "exit_limit": "2004-11-12T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 34.20000000000422,
+      "risk_pips": 11.400000000001409,
+      "exit_reason": "target",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2004-11-29",
+      "entry": "2004-11-29T14:45:00+00:00",
+      "exit_limit": "2004-11-29T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 29.700000000001392,
+      "risk_pips": 9.900000000000464,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2005-02-07",
+      "entry": "2005-02-07T16:15:00+00:00",
+      "exit_limit": "2005-02-07T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 55.200000000001914,
+      "risk_pips": 18.400000000000638,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2005-02-16",
+      "entry": "2005-02-16T15:15:00+00:00",
+      "exit_limit": "2005-02-16T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -20.199999999999108,
+      "risk_pips": 20.199999999999108,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2005-06-16",
+      "entry": "2005-06-16T14:45:00+00:00",
+      "exit_limit": "2005-06-16T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 26.09999999999779,
+      "risk_pips": 8.699999999999264,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2005-10-14",
+      "entry": "2005-10-14T13:00:00+00:00",
+      "exit_limit": "2005-10-14T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -37.30000000000011,
+      "risk_pips": 37.30000000000011,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2005-10-20",
+      "entry": "2005-10-20T13:00:00+00:00",
+      "exit_limit": "2005-10-20T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 37.19999999999723,
+      "risk_pips": 12.399999999999078,
+      "exit_reason": "target",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2006-02-08",
+      "entry": "2006-02-08T13:45:00+00:00",
+      "exit_limit": "2006-02-08T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -15.400000000000968,
+      "risk_pips": 15.400000000000968,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2006-02-15",
+      "entry": "2006-02-15T13:45:00+00:00",
+      "exit_limit": "2006-02-15T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -16.299999999997983,
+      "risk_pips": 16.299999999997983,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2006-04-05",
+      "entry": "2006-04-05T14:30:00+00:00",
+      "exit_limit": "2006-04-05T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -23.999999999999577,
+      "risk_pips": 23.999999999999577,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2006-08-16",
+      "entry": "2006-08-16T12:30:00+00:00",
+      "exit_limit": "2006-08-16T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -14.600000000000168,
+      "risk_pips": 14.600000000000168,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2006-08-18",
+      "entry": "2006-08-18T14:15:00+00:00",
+      "exit_limit": "2006-08-18T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -10.399999999999299,
+      "risk_pips": 22.599999999999287,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2006-09-04",
+      "entry": "2006-09-04T10:45:00+00:00",
+      "exit_limit": "2006-09-04T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -8.199999999998209,
+      "risk_pips": 8.199999999998209,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2006-10-17",
+      "entry": "2006-10-17T13:30:00+00:00",
+      "exit_limit": "2006-10-17T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -4.60000000000127,
+      "risk_pips": 16.199999999999548,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2006-11-14",
+      "entry": "2006-11-14T15:15:00+00:00",
+      "exit_limit": "2006-11-14T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -5.299999999999194,
+      "risk_pips": 39.59999999999964,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2007-10-03",
+      "entry": "2007-10-03T13:30:00+00:00",
+      "exit_limit": "2007-10-03T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 38.7000000000004,
+      "risk_pips": 12.900000000000134,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2007-10-12",
+      "entry": "2007-10-12T13:15:00+00:00",
+      "exit_limit": "2007-10-12T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -6.500000000000394,
+      "risk_pips": 6.500000000000394,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2008-08-04",
+      "entry": "2008-08-04T11:30:00+00:00",
+      "exit_limit": "2008-08-04T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -11.700000000001154,
+      "risk_pips": 11.700000000001154,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2008-08-28",
+      "entry": "2008-08-28T13:45:00+00:00",
+      "exit_limit": "2008-08-28T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 76.1999999999996,
+      "risk_pips": 25.399999999999867,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2008-10-17",
+      "entry": "2008-10-17T14:00:00+00:00",
+      "exit_limit": "2008-10-17T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -20.299999999999763,
+      "risk_pips": 20.299999999999763,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2009-01-30",
+      "entry": "2009-01-30T14:30:00+00:00",
+      "exit_limit": "2009-01-30T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -40.000000000000036,
+      "risk_pips": 40.000000000000036,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2009-02-20",
+      "entry": "2009-02-20T14:45:00+00:00",
+      "exit_limit": "2009-02-20T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 99.00000000000242,
+      "risk_pips": 33.00000000000081,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2009-04-03",
+      "entry": "2009-04-03T15:45:00+00:00",
+      "exit_limit": "2009-04-03T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -20.999999999999908,
+      "risk_pips": 20.999999999999908,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2009-05-06",
+      "entry": "2009-05-06T14:30:00+00:00",
+      "exit_limit": "2009-05-06T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -26.000000000001577,
+      "risk_pips": 26.000000000001577,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2009-07-22",
+      "entry": "2009-07-22T15:00:00+00:00",
+      "exit_limit": "2009-07-22T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 8.500000000000174,
+      "risk_pips": 29.09999999999968,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2009-07-31",
+      "entry": "2009-07-31T12:45:00+00:00",
+      "exit_limit": "2009-07-31T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -25.299999999999212,
+      "risk_pips": 25.299999999999212,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2009-08-04",
+      "entry": "2009-08-04T13:15:00+00:00",
+      "exit_limit": "2009-08-04T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -11.299999999998533,
+      "risk_pips": 11.299999999998533,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2009-11-02",
+      "entry": "2009-11-02T14:00:00+00:00",
+      "exit_limit": "2009-11-02T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -21.099999999998342,
+      "risk_pips": 21.099999999998342,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2010-04-01",
+      "entry": "2010-04-01T14:00:00+00:00",
+      "exit_limit": "2010-04-01T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -17.80000000000115,
+      "risk_pips": 17.80000000000115,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2010-08-27",
+      "entry": "2010-08-27T14:15:00+00:00",
+      "exit_limit": "2010-08-27T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -35.799999999999166,
+      "risk_pips": 35.799999999999166,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2011-01-07",
+      "entry": "2011-01-07T14:00:00+00:00",
+      "exit_limit": "2011-01-07T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -48.99999999999905,
+      "risk_pips": 48.99999999999905,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2011-01-10",
+      "entry": "2011-01-10T14:15:00+00:00",
+      "exit_limit": "2011-01-10T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -15.699999999998493,
+      "risk_pips": 15.699999999998493,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2011-03-30",
+      "entry": "2011-03-30T11:30:00+00:00",
+      "exit_limit": "2011-03-30T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -4.3999999999999595,
+      "risk_pips": 4.3999999999999595,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2011-05-06",
+      "entry": "2011-05-06T13:15:00+00:00",
+      "exit_limit": "2011-05-06T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -47.900000000000716,
+      "risk_pips": 47.900000000000716,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2011-06-03",
+      "entry": "2011-06-03T13:15:00+00:00",
+      "exit_limit": "2011-06-03T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 122.70000000000003,
+      "risk_pips": 51.999999999998714,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2011-07-29",
+      "entry": "2011-07-29T13:15:00+00:00",
+      "exit_limit": "2011-07-29T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 67.50000000000256,
+      "risk_pips": 22.500000000000853,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2011-09-08",
+      "entry": "2011-09-08T11:15:00+00:00",
+      "exit_limit": "2011-09-08T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -15.899999999999803,
+      "risk_pips": 15.899999999999803,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2011-10-28",
+      "entry": "2011-10-28T11:15:00+00:00",
+      "exit_limit": "2011-10-28T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -20.800000000000818,
+      "risk_pips": 20.800000000000818,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2011-12-13",
+      "entry": "2011-12-13T12:15:00+00:00",
+      "exit_limit": "2011-12-13T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 39.9000000000016,
+      "risk_pips": 13.300000000000534,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "intersection",
+      "profile": "AMDX",
+      "date": "2011-12-13",
+      "entry": "2011-12-13T15:30:00+00:00",
+      "exit_limit": "2011-12-13T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 102.2999999999974,
+      "risk_pips": 34.09999999999913,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2012-05-09",
+      "entry": "2012-05-09T11:00:00+00:00",
+      "exit_limit": "2012-05-09T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -10.799999999999699,
+      "risk_pips": 10.799999999999699,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2012-05-11",
+      "entry": "2012-05-11T13:30:00+00:00",
+      "exit_limit": "2012-05-11T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -6.899999999998574,
+      "risk_pips": 6.899999999998574,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2012-07-09",
+      "entry": "2012-07-09T13:15:00+00:00",
+      "exit_limit": "2012-07-09T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -14.899999999999913,
+      "risk_pips": 14.899999999999913,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2012-09-17",
+      "entry": "2012-09-17T13:15:00+00:00",
+      "exit_limit": "2012-09-17T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -18.700000000000383,
+      "risk_pips": 18.700000000000383,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2012-11-20",
+      "entry": "2012-11-20T14:45:00+00:00",
+      "exit_limit": "2012-11-20T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -14.400000000001079,
+      "risk_pips": 14.400000000001079,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2013-03-14",
+      "entry": "2013-03-14T14:30:00+00:00",
+      "exit_limit": "2013-03-14T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 40.200000000001346,
+      "risk_pips": 23.199999999998777,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2013-05-02",
+      "entry": "2013-05-02T12:00:00+00:00",
+      "exit_limit": "2013-05-02T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -53.399999999999004,
+      "risk_pips": 53.399999999999004,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2013-05-07",
+      "entry": "2013-05-07T14:45:00+00:00",
+      "exit_limit": "2013-05-07T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -4.899999999998794,
+      "risk_pips": 4.899999999998794,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2013-06-27",
+      "entry": "2013-06-27T12:30:00+00:00",
+      "exit_limit": "2013-06-27T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -12.699999999998823,
+      "risk_pips": 12.699999999998823,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2013-06-28",
+      "entry": "2013-06-28T13:30:00+00:00",
+      "exit_limit": "2013-06-28T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 61.79999999999852,
+      "risk_pips": 20.599999999999508,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2013-08-15",
+      "entry": "2013-08-15T12:30:00+00:00",
+      "exit_limit": "2013-08-15T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 36.599999999999966,
+      "risk_pips": 12.199999999999989,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2013-11-06",
+      "entry": "2013-11-06T12:00:00+00:00",
+      "exit_limit": "2013-11-06T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -12.199999999999989,
+      "risk_pips": 12.199999999999989,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2014-05-05",
+      "entry": "2014-05-05T14:45:00+00:00",
+      "exit_limit": "2014-05-05T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -4.8000000000003595,
+      "risk_pips": 4.8000000000003595,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2014-09-12",
+      "entry": "2014-09-12T13:30:00+00:00",
+      "exit_limit": "2014-09-12T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -22.499999999998632,
+      "risk_pips": 22.499999999998632,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2014-10-01",
+      "entry": "2014-10-01T14:15:00+00:00",
+      "exit_limit": "2014-10-01T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -11.700000000001154,
+      "risk_pips": 11.700000000001154,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2014-10-13",
+      "entry": "2014-10-13T10:30:00+00:00",
+      "exit_limit": "2014-10-13T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -11.600000000000499,
+      "risk_pips": 11.600000000000499,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2014-11-06",
+      "entry": "2014-11-06T13:45:00+00:00",
+      "exit_limit": "2014-11-06T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 55.30000000000035,
+      "risk_pips": 95.70000000000078,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2015-05-11",
+      "entry": "2015-05-11T12:30:00+00:00",
+      "exit_limit": "2015-05-11T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -9.999999999998899,
+      "risk_pips": 9.999999999998899,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2015-08-05",
+      "entry": "2015-08-05T11:00:00+00:00",
+      "exit_limit": "2015-08-05T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 23.700000000002053,
+      "risk_pips": 7.900000000000684,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2015-08-19",
+      "entry": "2015-08-19T12:45:00+00:00",
+      "exit_limit": "2015-08-19T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -51.20000000000013,
+      "risk_pips": 51.20000000000013,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2015-09-23",
+      "entry": "2015-09-23T12:45:00+00:00",
+      "exit_limit": "2015-09-23T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -16.099999999998893,
+      "risk_pips": 16.099999999998893,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2015-11-19",
+      "entry": "2015-11-19T12:00:00+00:00",
+      "exit_limit": "2015-11-19T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -4.8000000000003595,
+      "risk_pips": 4.8000000000003595,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2016-05-26",
+      "entry": "2016-05-26T11:00:00+00:00",
+      "exit_limit": "2016-05-26T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -11.599999999998278,
+      "risk_pips": 11.599999999998278,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2016-06-06",
+      "entry": "2016-06-06T11:15:00+00:00",
+      "exit_limit": "2016-06-06T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 27.600000000000957,
+      "risk_pips": 9.200000000000319,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2016-07-27",
+      "entry": "2016-07-27T15:00:00+00:00",
+      "exit_limit": "2016-07-27T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -18.799999999998818,
+      "risk_pips": 18.799999999998818,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2016-08-18",
+      "entry": "2016-08-18T12:45:00+00:00",
+      "exit_limit": "2016-08-18T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -15.000000000000568,
+      "risk_pips": 15.000000000000568,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2016-09-07",
+      "entry": "2016-09-07T14:30:00+00:00",
+      "exit_limit": "2016-09-07T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 4.100000000000215,
+      "risk_pips": 14.899999999999913,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2016-11-04",
+      "entry": "2016-11-04T13:00:00+00:00",
+      "exit_limit": "2016-11-04T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 29.700000000001392,
+      "risk_pips": 9.900000000000464,
+      "exit_reason": "target",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2016-11-29",
+      "entry": "2016-11-29T15:15:00+00:00",
+      "exit_limit": "2016-11-29T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 37.199999999999456,
+      "risk_pips": 20.600000000001728,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2016-12-23",
+      "entry": "2016-12-23T16:45:00+00:00",
+      "exit_limit": "2016-12-23T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -5.199999999998539,
+      "risk_pips": 5.199999999998539,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2017-06-07",
+      "entry": "2017-06-07T14:45:00+00:00",
+      "exit_limit": "2017-06-07T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -15.499999999999403,
+      "risk_pips": 15.499999999999403,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2017-10-13",
+      "entry": "2017-10-13T12:45:00+00:00",
+      "exit_limit": "2017-10-13T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -46.70000000000174,
+      "risk_pips": 62.80000000000064,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2017-10-31",
+      "entry": "2017-10-31T11:15:00+00:00",
+      "exit_limit": "2017-10-31T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 9.100000000001884,
+      "risk_pips": 11.099999999999444,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2017-11-02",
+      "entry": "2017-11-02T12:45:00+00:00",
+      "exit_limit": "2017-11-02T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -5.800000000000249,
+      "risk_pips": 5.800000000000249,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2018-08-15",
+      "entry": "2018-08-15T12:30:00+00:00",
+      "exit_limit": "2018-08-15T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -4.999999999999449,
+      "risk_pips": 4.999999999999449,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2018-12-05",
+      "entry": "2018-12-05T15:15:00+00:00",
+      "exit_limit": "2018-12-05T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 12.700000000001044,
+      "risk_pips": 21.599999999999397,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2019-01-22",
+      "entry": "2019-01-22T15:15:00+00:00",
+      "exit_limit": "2019-01-22T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -8.699999999999264,
+      "risk_pips": 8.699999999999264,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2019-04-05",
+      "entry": "2019-04-05T12:45:00+00:00",
+      "exit_limit": "2019-04-05T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 4.100000000000215,
+      "risk_pips": 28.099999999999792,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2019-05-06",
+      "entry": "2019-05-06T12:45:00+00:00",
+      "exit_limit": "2019-05-06T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -11.400000000001409,
+      "risk_pips": 11.400000000001409,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2019-07-22",
+      "entry": "2019-07-22T11:30:00+00:00",
+      "exit_limit": "2019-07-22T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -6.399999999999739,
+      "risk_pips": 6.399999999999739,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2019-08-13",
+      "entry": "2019-08-13T15:30:00+00:00",
+      "exit_limit": "2019-08-13T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -9.099999999999664,
+      "risk_pips": 9.099999999999664,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2019-09-03",
+      "entry": "2019-09-03T11:00:00+00:00",
+      "exit_limit": "2019-09-03T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -7.699999999999374,
+      "risk_pips": 7.699999999999374,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "intersection",
+      "profile": "AMDX",
+      "date": "2019-10-30",
+      "entry": "2019-10-30T13:15:00+00:00",
+      "exit_limit": "2019-10-30T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -12.900000000000134,
+      "risk_pips": 12.900000000000134,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2019-10-30",
+      "entry": "2019-10-30T13:15:00+00:00",
+      "exit_limit": "2019-10-30T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -12.900000000000134,
+      "risk_pips": 12.900000000000134,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2019-11-19",
+      "entry": "2019-11-19T15:00:00+00:00",
+      "exit_limit": "2019-11-19T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -6.300000000001305,
+      "risk_pips": 6.300000000001305,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2020-12-15",
+      "entry": "2020-12-15T14:30:00+00:00",
+      "exit_limit": "2020-12-15T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -9.700000000001374,
+      "risk_pips": 9.700000000001374,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2021-05-12",
+      "entry": "2021-05-12T12:30:00+00:00",
+      "exit_limit": "2021-05-12T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -6.800000000000139,
+      "risk_pips": 6.800000000000139,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2021-06-04",
+      "entry": "2021-06-04T11:30:00+00:00",
+      "exit_limit": "2021-06-04T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 27.600000000000957,
+      "risk_pips": 9.200000000000319,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2021-06-25",
+      "entry": "2021-06-25T16:00:00+00:00",
+      "exit_limit": "2021-06-25T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 11.699999999996713,
+      "risk_pips": 3.8999999999989043,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2021-10-05",
+      "entry": "2021-10-05T15:15:00+00:00",
+      "exit_limit": "2021-10-05T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -6.599999999998829,
+      "risk_pips": 13.199999999999878,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2021-11-09",
+      "entry": "2021-11-09T15:15:00+00:00",
+      "exit_limit": "2021-11-09T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -10.799999999999699,
+      "risk_pips": 20.199999999999108,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2022-02-04",
+      "entry": "2022-02-04T13:00:00+00:00",
+      "exit_limit": "2022-02-04T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 39.59999999999964,
+      "risk_pips": 13.199999999999878,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2022-03-24",
+      "entry": "2022-03-24T14:45:00+00:00",
+      "exit_limit": "2022-03-24T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 7.299999999998974,
+      "risk_pips": 12.400000000001299,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2022-04-12",
+      "entry": "2022-04-12T12:45:00+00:00",
+      "exit_limit": "2022-04-12T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -36.800000000001276,
+      "risk_pips": 36.800000000001276,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2022-04-13",
+      "entry": "2022-04-13T12:00:00+00:00",
+      "exit_limit": "2022-04-13T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -10.600000000000609,
+      "risk_pips": 10.600000000000609,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2022-06-09",
+      "entry": "2022-06-09T12:15:00+00:00",
+      "exit_limit": "2022-06-09T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -19.899999999999363,
+      "risk_pips": 19.899999999999363,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2022-07-27",
+      "entry": "2022-07-27T13:45:00+00:00",
+      "exit_limit": "2022-07-27T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 41.700000000000074,
+      "risk_pips": 13.900000000000023,
+      "exit_reason": "target",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2022-08-03",
+      "entry": "2022-08-03T10:30:00+00:00",
+      "exit_limit": "2022-08-03T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -17.399999999998528,
+      "risk_pips": 17.399999999998528,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2022-10-18",
+      "entry": "2022-10-18T14:30:00+00:00",
+      "exit_limit": "2022-10-18T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -14.800000000000368,
+      "risk_pips": 14.800000000000368,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2022-11-30",
+      "entry": "2022-11-30T15:30:00+00:00",
+      "exit_limit": "2022-11-30T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -23.400000000000087,
+      "risk_pips": 23.400000000000087,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2022-12-21",
+      "entry": "2022-12-21T14:45:00+00:00",
+      "exit_limit": "2022-12-21T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -13.099999999999223,
+      "risk_pips": 13.099999999999223,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2023-01-10",
+      "entry": "2023-01-10T15:45:00+00:00",
+      "exit_limit": "2023-01-10T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -7.300000000001194,
+      "risk_pips": 7.300000000001194,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2023-02-17",
+      "entry": "2023-02-17T14:00:00+00:00",
+      "exit_limit": "2023-02-17T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 28.199999999998226,
+      "risk_pips": 9.399999999999409,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2023-04-06",
+      "entry": "2023-04-06T13:15:00+00:00",
+      "exit_limit": "2023-04-06T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -7.099999999999884,
+      "risk_pips": 7.099999999999884,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2023-05-24",
+      "entry": "2023-05-24T13:45:00+00:00",
+      "exit_limit": "2023-05-24T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 26.999999999999247,
+      "risk_pips": 11.700000000001154,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2023-08-28",
+      "entry": "2023-08-28T11:30:00+00:00",
+      "exit_limit": "2023-08-28T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -4.60000000000127,
+      "risk_pips": 4.60000000000127,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2023-09-06",
+      "entry": "2023-09-06T13:30:00+00:00",
+      "exit_limit": "2023-09-06T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -5.5000000000005045,
+      "risk_pips": 5.5000000000005045,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2023-10-26",
+      "entry": "2023-10-26T12:45:00+00:00",
+      "exit_limit": "2023-10-26T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 11.600000000000499,
+      "risk_pips": 25.799999999998047,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2024-03-05",
+      "entry": "2024-03-05T15:15:00+00:00",
+      "exit_limit": "2024-03-05T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -13.099999999999223,
+      "risk_pips": 25.299999999999212,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2024-03-07",
+      "entry": "2024-03-07T15:00:00+00:00",
+      "exit_limit": "2024-03-07T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 31.400000000001427,
+      "risk_pips": 19.899999999999363,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2024-05-14",
+      "entry": "2024-05-14T12:45:00+00:00",
+      "exit_limit": "2024-05-14T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 13.699999999998713,
+      "risk_pips": 39.20000000000145,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2024-06-06",
+      "entry": "2024-06-06T12:30:00+00:00",
+      "exit_limit": "2024-06-06T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -5.799999999998029,
+      "risk_pips": 5.799999999998029,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2024-09-11",
+      "entry": "2024-09-11T12:45:00+00:00",
+      "exit_limit": "2024-09-11T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -5.899999999998684,
+      "risk_pips": 34.399999999998876,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2025-01-17",
+      "entry": "2025-01-17T15:15:00+00:00",
+      "exit_limit": "2025-01-17T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -29.400000000001647,
+      "risk_pips": 29.400000000001647,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2025-02-26",
+      "entry": "2025-02-26T15:45:00+00:00",
+      "exit_limit": "2025-02-26T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 16.199999999999548,
+      "risk_pips": 5.399999999999849,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2025-04-17",
+      "entry": "2025-04-17T13:30:00+00:00",
+      "exit_limit": "2025-04-17T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -14.899999999999913,
+      "risk_pips": 14.899999999999913,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2025-05-21",
+      "entry": "2025-05-21T11:45:00+00:00",
+      "exit_limit": "2025-05-21T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -12.499999999999734,
+      "risk_pips": 12.499999999999734,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2025-06-17",
+      "entry": "2025-06-17T12:00:00+00:00",
+      "exit_limit": "2025-06-17T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -4.900000000001015,
+      "risk_pips": 4.900000000001015,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2025-06-20",
+      "entry": "2025-06-20T10:30:00+00:00",
+      "exit_limit": "2025-06-20T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 26.999999999997026,
+      "risk_pips": 8.999999999999009,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2025-07-09",
+      "entry": "2025-07-09T11:45:00+00:00",
+      "exit_limit": "2025-07-09T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -3.1999999999987594,
+      "risk_pips": 3.1999999999987594,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2025-07-23",
+      "entry": "2025-07-23T15:15:00+00:00",
+      "exit_limit": "2025-07-23T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -10.199999999997988,
+      "risk_pips": 10.199999999997988,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2025-09-29",
+      "entry": "2025-09-29T12:15:00+00:00",
+      "exit_limit": "2025-09-29T20:45:00+00:00",
+      "direction": -1,
+      "gross_pips": -10.599999999998388,
+      "risk_pips": 10.599999999998388,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2025-11-17",
+      "entry": "2025-11-17T12:30:00+00:00",
+      "exit_limit": "2025-11-17T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -3.7999999999982492,
+      "risk_pips": 3.7999999999982492,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2026-01-05",
+      "entry": "2026-01-05T15:00:00+00:00",
+      "exit_limit": "2026-01-05T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 31.199999999997896,
+      "risk_pips": 10.399999999999299,
+      "exit_reason": "target",
+      "regime": "high"
+    },
+    {
+      "rule": "intersection",
+      "profile": "AMDX",
+      "date": "2026-01-16",
+      "entry": "2026-01-16T15:30:00+00:00",
+      "exit_limit": "2026-01-16T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 4.20000000000087,
+      "risk_pips": 25.999999999999357,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2026-01-16",
+      "entry": "2026-01-16T15:30:00+00:00",
+      "exit_limit": "2026-01-16T21:45:00+00:00",
+      "direction": -1,
+      "gross_pips": 4.20000000000087,
+      "risk_pips": 25.999999999999357,
+      "exit_reason": "time",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2026-01-26",
+      "entry": "2026-01-26T14:30:00+00:00",
+      "exit_limit": "2026-01-26T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 8.300000000001084,
+      "risk_pips": 13.700000000000934,
+      "exit_reason": "time",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "XAMD",
+      "date": "2026-02-24",
+      "entry": "2026-02-24T14:00:00+00:00",
+      "exit_limit": "2026-02-24T21:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -4.999999999999449,
+      "risk_pips": 4.999999999999449,
+      "exit_reason": "stop",
+      "regime": "high"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2026-04-23",
+      "entry": "2026-04-23T12:15:00+00:00",
+      "exit_limit": "2026-04-23T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": -10.099999999999554,
+      "risk_pips": 10.099999999999554,
+      "exit_reason": "stop",
+      "regime": "low"
+    },
+    {
+      "rule": "daily",
+      "profile": "AMDX",
+      "date": "2026-10-29",
+      "entry": "2026-10-29T14:30:00+00:00",
+      "exit_limit": "2026-10-29T20:45:00+00:00",
+      "direction": 1,
+      "gross_pips": 31.200000000000117,
+      "risk_pips": 18.399999999998418,
+      "exit_reason": "time",
+      "regime": "high"
+    }
+  ]
+}
