@@ -45,7 +45,11 @@ def load_mt5_csv(path: str, symbol: str) -> OHLCSeries:
     except ValueError as e:
         raise LoadError(f"malformed date/time: {e}")
 
-    candles = tuple(_row_to_candle(df, timestamps, i) for i in range(len(df)))
+    ohlc_rows = zip(*(df[column].tolist() for column in _OHLC_COLUMNS))
+    candles = tuple(
+        _row_to_candle(raw_values, timestamp, i)
+        for i, (raw_values, timestamp) in enumerate(zip(ohlc_rows, timestamps))
+    )
 
     _validate_timestamp_order(candles)
 
@@ -54,10 +58,9 @@ def load_mt5_csv(path: str, symbol: str) -> OHLCSeries:
     )
 
 
-def _row_to_candle(df: pd.DataFrame, timestamps: pd.Series, i: int) -> Candle:
+def _row_to_candle(raw_values: tuple[str, ...], raw_timestamp: pd.Timestamp, i: int) -> Candle:
     values = {}
-    for column in _OHLC_COLUMNS:
-        raw = df[column].iloc[i]
+    for column, raw in zip(_OHLC_COLUMNS, raw_values):
         try:
             parsed = float(raw)
         except ValueError:
@@ -70,7 +73,7 @@ def _row_to_candle(df: pd.DataFrame, timestamps: pd.Series, i: int) -> Candle:
         values[column] = parsed
 
     try:
-        timestamp = timestamps.iloc[i].to_pydatetime()
+        timestamp = raw_timestamp.to_pydatetime()
     except (ValueError, OverflowError) as e:
         # A string like "0000.01.01" parses into a valid pandas Timestamp,
         # but stdlib `datetime` only supports years 1-9999 — to_pydatetime()

@@ -24,6 +24,7 @@ not optional: a candle that Turtle-Soups the previous one but touches no
 registered Key Level is not reported as a trigger at all.
 """
 
+from bisect import bisect_left
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Literal
@@ -144,17 +145,35 @@ def ltf_window_indices(
 ) -> tuple[int, int] | None:
     """The `[start, end]` LTF candle index range (inclusive both ends)
     falling inside `[window_start_utc, window_end_utc)`. `None` if no LTF
-    candle falls inside the window at all."""
-    start_index: int | None = None
-    end_index: int | None = None
-    for i, candle in enumerate(ltf_candles):
-        if window_start_utc <= candle.timestamp < window_end_utc:
-            if start_index is None:
-                start_index = i
-            end_index = i
-    if start_index is None:
+    candle falls inside the window at all. Requires `ltf_candles` in
+    ascending timestamp order."""
+    start_index = bisect_left(ltf_candles, window_start_utc, key=lambda candle: candle.timestamp)
+    end_index = bisect_left(ltf_candles, window_end_utc, key=lambda candle: candle.timestamp) - 1
+    if start_index > end_index:
         return None
     return (start_index, end_index)
+
+
+def _first_breaches(
+    ltf_candles: tuple[Candle, ...], ltf_ranges: list[CRTRange], direction: Direction
+) -> list[tuple[int, CRTRange]]:
+    """Each range's first breach on `direction`'s purge side, ordered by
+    (breach index, range start). A first breach at index `i` depends only on
+    candles up to `i`, so looking it up for a window ending at or after `i`
+    gives the same answer as scanning history truncated at that window."""
+    last_index = len(ltf_candles) - 1
+    breaches: list[tuple[int, CRTRange]] = []
+    for ltf_range in ltf_ranges:
+        resolved_at = min(ltf_range.resolved_at_index, last_index)
+        breach_index = (
+            first_breach_index(ltf_candles, ltf_range.start_index, resolved_at, high=ltf_range.high)
+            if direction == "bearish"
+            else first_breach_index(ltf_candles, ltf_range.start_index, resolved_at, low=ltf_range.low)
+        )
+        if breach_index is not None:
+            breaches.append((breach_index, ltf_range))
+    breaches.sort(key=lambda pair: (pair[0], pair[1].start_index))
+    return breaches
 
 
 def confirm_in_ltf_window(
@@ -182,25 +201,26 @@ def confirm_in_ltf_window(
     that reaches the window's last candle finds an empty scan range on its
     next retry and naturally returns `None`).
     """
-    start_idx, end_idx = window
-    truncated = ltf_candles[: end_idx + 1]
+    truncated = ltf_candles[: window[1] + 1]
+    breaches = _first_breaches(truncated, ltf_ranges, direction)
+    return _confirm_from_breaches(truncated, breaches, window, direction, config)
 
-    candidates: list[tuple[int, CRTRange]] = []
-    for ltf_range in ltf_ranges:
-        resolved_at = min(ltf_range.resolved_at_index, end_idx)
-        if ltf_range.start_index >= resolved_at:
-            continue
-        anchor_index = (
-            first_breach_index(truncated, ltf_range.start_index, resolved_at, high=ltf_range.high)
-            if direction == "bearish"
-            else first_breach_index(truncated, ltf_range.start_index, resolved_at, low=ltf_range.low)
-        )
-        if anchor_index is not None and start_idx <= anchor_index <= end_idx:
-            candidates.append((anchor_index, ltf_range))
-    if not candidates:
+
+def _confirm_from_breaches(
+    ltf_candles: tuple[Candle, ...],
+    breaches: list[tuple[int, CRTRange]],
+    window: tuple[int, int],
+    direction: Direction,
+    config: Model1Config,
+) -> Model1Signal | None:
+    """`confirm_in_ltf_window` over precomputed `_first_breaches`, so many
+    windows can share one scan of the LTF history."""
+    start_idx, end_idx = window
+    position = bisect_left(breaches, start_idx, key=lambda pair: pair[0])
+    if position == len(breaches) or breaches[position][0] > end_idx:
         return None
-    candidates.sort(key=lambda pair: (pair[0], pair[1].start_index))
-    current_anchor, winning_range = candidates[0]
+    current_anchor, winning_range = breaches[position]
+    truncated = ltf_candles[: end_idx + 1]
     purge_target = winning_range.high if direction == "bearish" else winning_range.low
     origin_index = winning_range.start_index
 
@@ -222,7 +242,7 @@ def find_1am_9am_aligned_signals(
     """odd/tasks/scanner-1am-9am-diversified.md T1: the production home for
     the exact composition this session's scratchpad analysis reconstructed
     ad hoc for the backtest -- `find_turtle_soup_triggers` ->
-    `confirmation_window_utc`/`ltf_window_indices` -> `confirm_in_ltf_window`
+    `confirmation_window_utc`/`ltf_window_indices` -> `_confirm_from_breaches`
     -> a hand-built `CRTRange` (the same 2-candle range `find_turtle_soup_
     triggers` itself resolved against) wrapped into an `AlignedSignal`, one
     per confirmed trigger. `key_levels` is supplied by the caller (mirrors
@@ -240,6 +260,10 @@ def find_1am_9am_aligned_signals(
     of `AlignedSignal` depends on, for a need only this entry point has.
     """
     ltf_ranges = detect_crt_ranges(ltf_series, crt_config)
+    breaches: dict[Direction, list[tuple[int, CRTRange]]] = {
+        "bullish": _first_breaches(ltf_series.candles, ltf_ranges, "bullish"),
+        "bearish": _first_breaches(ltf_series.candles, ltf_ranges, "bearish"),
+    }
     results: list[tuple[AlignedSignal, str]] = []
     for model in models:
         for trig in find_turtle_soup_triggers(htf_candles, key_levels, model):
@@ -248,7 +272,9 @@ def find_1am_9am_aligned_signals(
             window = ltf_window_indices(ltf_series.candles, window_start, window_end)
             if window is None:
                 continue
-            signal = confirm_in_ltf_window(ltf_series.candles, ltf_ranges, window, trig.direction, model1_config)
+            signal = _confirm_from_breaches(
+                ltf_series.candles, breaches[trig.direction], window, trig.direction, model1_config
+            )
             if signal is None:
                 continue
             prev_candle = htf_candles[trig.candle_index - 1]
