@@ -31,7 +31,7 @@ The chart's reference High/Low are CRT price levels, not automatically detected 
 
 Decisions are appended to `audit/trader-algorithm-fidelity/runtime/events.jsonl`, with a server-assigned event ID, historical cursor, last available M15, dataset SHA-256, rules/configuration version, reason, and wall-clock recording time. Corrections create new events referring to earlier events; original records remain. Long and short trade prices must have entry between stop and target in the declared direction. Declared event times must be causal; a Model #1 anchor must be the open time of an existing M15 candle whose close is available by the cursor. Uncertainty and conflicting observations remain recordable in notes and “Uncertain” fields. Keep this local journal private when sharing the repository.
 
-Timestamp inputs labeled UTC mean enter the UTC clock reading regardless of the computer timezone; the browser's timezone is not applied. The reference feeder field is instead a New York wall time (EST/EDT resolved from the case date). The API stores timestamps as explicit UTC instants.
+Decision and annotation times are picked by clicking a candle and are always stored as that candle's UTC open; the NY/UTC switch only changes how they are displayed. The reference feeder field is a New York wall time (EST/EDT resolved from the case date). The API stores timestamps as explicit UTC instants.
 
 ## Pilot selection
 
@@ -54,7 +54,7 @@ npm test
 npm run test:e2e
 ```
 
-The Playwright CLI test starts an isolated API on port 8766 with a separate journal under `runtime/`, starts or reuses Vite on port 5173, and launches Microsoft Edge. It checks the 30-case listing, causal candle visibility, decision persistence after reload, and the unavailable-API error. Run `npm install` first to install its test runner. The other tests cover M15 close availability, provisional H4 OHLC, EST/EDT conversion, decision history, the HTTP privacy boundary, and reproducible selection. The source dataset, charters, D3/C2 code, and historical audit outputs are read only.
+The Playwright CLI test starts an isolated API on port 8766 with a separate journal under `runtime/`, starts or reuses Vite on port 5173, and launches Microsoft Edge. It checks the 30-case listing, causal candle visibility, picking candles and prices on the chart, decision persistence after reload, isolation between cases, keyboard shortcuts, phone layout, and the unavailable-API error. Run `npm install` first to install its test runner. The other tests cover M15 close availability, provisional H4 OHLC, EST/EDT conversion, decision history, the HTTP privacy boundary, and reproducible selection. The source dataset, charters, D3/C2 code, and historical audit outputs are read only.
 
 ## Scope
 

@@ -1,3 +1,5 @@
+import { READING_FIELDS, REASON_FIELDS, readingPath } from './reading.ts';
+
 export type CaseSummary = {
   id: string;
   pair: string;
@@ -117,15 +119,64 @@ export function changeAnnotationType(draft: AnnotationDraft, nextType: Annotatio
   };
 }
 
-export function earliestPannableMs(bars: { h4: Bar[]; daily: Bar[]; m15: Bar[] }, fallback: number): number {
-  const candidates = [bars.h4[0]?.time, bars.daily[0]?.time, bars.m15[0]?.time]
-    .filter((time): time is string => Boolean(time))
-    .map(utcMs);
-  return candidates.length ? Math.min(...candidates) : fallback;
+export type Timeframe = AnnotationDraft['timeframe'];
+
+function lastIndex(bars: Bar[], viewEnd: number | null): number {
+  return viewEnd === null ? bars.length - 1 : bars.findLastIndex(bar => utcMs(bar.time) <= viewEnd);
 }
 
+/** Index of the first candle drawn when `count` slots are visible and `pad` of them stay free on the right. */
+export function viewStart(bars: Bar[], count: number, pad: number, viewEnd: number | null): number {
+  return Math.max(0, lastIndex(bars, viewEnd) + 1 + pad - count);
+}
+
+/** New view end after moving `older` candles back (negative = forward); null means "follow the replay cursor". */
+export function panTo(bars: Bar[], count: number, pad: number, viewEnd: number | null, older: number): number | null {
+  const newest = bars.length - 1;
+  const oldest = Math.min(newest, count - pad - 1);
+  const next = Math.min(newest, Math.max(oldest, lastIndex(bars, viewEnd) - older));
+  return next >= newest ? null : utcMs(bars[next].time);
+}
+
+/** Context pages are fetched once, so their still-open candle goes stale as the
+ * replay advances; rebuild it from the M15 candles already closed. */
+export function refreshForming(candles: Bar[], m15: Bar[]): Bar[] {
+  const last = candles.at(-1);
+  if (!last || last.integrity !== 'forming') return candles;
+  const inside = m15.filter(bar => utcMs(bar.time) >= utcMs(last.time));
+  if (!inside.length) return candles;
+  return [...candles.slice(0, -1), {
+    ...last,
+    high: Math.max(...inside.map(bar => bar.high)),
+    low: Math.min(...inside.map(bar => bar.low)),
+    close: inside[inside.length - 1].close,
+  }];
+}
+
+export function snapPrice(price: number, bar: Bar | undefined, tolerance: number): number {
+  const nearest = bar && [bar.high, bar.low, bar.open, bar.close].reduce((best, value) =>
+    Math.abs(value - price) < Math.abs(best - price) ? value : best);
+  return nearest !== undefined && Math.abs(nearest - price) <= tolerance ? nearest : Number(price.toFixed(5));
+}
+
+export type TradeField = 'entry_price' | 'stop_loss' | 'take_profit';
+
+export function riskReward(fields: DecisionFields): number | null {
+  const entry = Number(fields.entry_price), stop = Number(fields.stop_loss), target = Number(fields.take_profit);
+  if (!entry || !stop || !target) return null;
+  const coherent = fields.final_decision === 'buy' ? stop < entry && entry < target
+    : fields.final_decision === 'sell' && target < entry && entry < stop;
+  return coherent ? Math.abs(target - entry) / Math.abs(entry - stop) : null;
+}
+
+/** Every key is always sent, blank or not, so records keep one shape. */
+export const emptyDecision: DecisionFields = Object.fromEntries([
+  'crt_valid', 'feeder_reference', 'swept_side', 'sweep_confirmed_at', 'key_level_valid', 'key_level_type', 'key_level_price',
+  'key_level_available_at', 'key_level_touch_valid', 'begin_confirmation_search', 'model1_exists', 'model1_anchor_at', 'direction',
+  'model1_confirmed_at', ...REASON_FIELDS, 'final_decision', 'entry_price', 'stop_loss', 'take_profit', 'discard_reason', 'data_issue_reason', 'notes',
+].map(key => [key, '']));
+
 export type DecisionTimeField = 'sweep_confirmed_at' | 'key_level_available_at' | 'model1_anchor_at' | 'model1_confirmed_at';
-export type DecisionFillField = DecisionTimeField | 'feeder_reference';
 
 /** The UTC wall-clock numbers of a candle's real timestamp, formatted for a
  * `datetime-local` input -- matching this app's existing convention that a
@@ -172,15 +223,18 @@ export function annotationPayload(draft: AnnotationDraft): Record<string, string
   return payload;
 }
 
-export function decisionPayload(decision: DecisionFields, cursor: string): Record<string, string | number | null | undefined> {
+export function decisionPayload(decision: DecisionFields, cursor: string): Record<string, string | string[] | number | null | undefined> {
   if (!isDecisionReady(decision)) throw new Error('Add a decision and its reason; trades also need entry, stop, and target prices.');
-  const payload: Record<string, string | number | null | undefined> = {
+  const asked = new Set<string>(readingPath(decision).map(question => question.field));
+  const payload: Record<string, string | string[] | number | null | undefined> = {
     ...decision,
+    ...Object.fromEntries(READING_FIELDS.filter(field => !asked.has(field)).map(field => [field, ''])),
     decision: decision.final_decision,
     reason: decision.final_decision === 'discard' ? decision.discard_reason
       : decision.final_decision === 'data_issue' ? decision.data_issue_reason!.trim()
         : decision.notes!.trim(),
   };
+  for (const field of REASON_FIELDS) payload[field] = payload[field] ? String(payload[field]).split(',') : [];
   for (const field of ['sweep_confirmed_at', 'key_level_available_at', 'model1_anchor_at', 'model1_confirmed_at']) {
     const value = payload[field];
     if (!value || typeof value !== 'string') continue;

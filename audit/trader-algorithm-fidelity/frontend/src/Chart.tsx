@@ -1,132 +1,187 @@
-import { useRef, useState, type PointerEvent, type WheelEvent } from 'react';
-import { dictionaries, type Lang } from './i18n.ts';
-import { feederLabel, formatClock, utcMs, type Bar, type PriceLevel } from './model.ts';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import type { Dict } from './i18n.ts';
+import { feederLabel, formatClock, snapPrice, utcMs, viewStart, type Bar, type PriceLevel, type Timeframe } from './model.ts';
 
-const PALETTE = {
-  dark: { bg: '#0d1724', gridMajor: '#253544', gridMinor: '#1c2c3a', bull: '#48c6a7', bear: '#ef7583', gap: '#9a6b2f', forming: '#f8d18b', marker: '#e8b96b' },
-  light: { bg: '#FAFCFE', gridMajor: '#D7E1E8', gridMinor: '#E7EEF3', bull: '#1E8F66', bear: '#C9333F', gap: '#9A6B2F', forming: '#B97A1E', marker: '#B9790E' },
-} as const;
+export type Session = { referenceOpen: number; open: number; close: number; high: number; low: number };
+export type TradeOverlay = { from: number; entry?: number; stop?: number; target?: number };
 
 type Props = {
-  id: 'h4' | 'm15' | 'daily';
-  lang: Lang;
-  theme: 'dark' | 'light';
-  title: string;
-  subtitle: string;
+  t: Dict;
+  timeframe: Timeframe;
   bars: Bar[];
-  markers: PriceLevel[];
-  end: number;
-  span: number;
+  count: number;
+  pad: number;
+  viewEnd: number | null;
   zone: 'ny' | 'utc';
-  selecting?: boolean;
-  onPan: (delta: number) => void;
+  session: Session | null;
+  trade: TradeOverlay | null;
+  marks: PriceLevel[];
+  picking: 'candle' | 'price' | null;
+  onPick: (bar: Bar, price: number) => void;
+  onPan: (older: number) => void;
   onZoom: (factor: number) => void;
-  onSelectCandle?: (bar: Bar) => void;
 };
 
-export function Chart({ id, lang, theme, title, subtitle, bars, markers, end, span, zone, selecting, onPan, onZoom, onSelectCandle }: Props) {
-  const t = dictionaries[lang].chart;
-  const palette = PALETTE[theme];
-  const [tooltip, setTooltip] = useState(t.hoverHint);
-  const dragStart = useRef<number | null>(null);
-  const left = 14, right = 80, top = 16, bottom = 30, width = 1000, height = 260;
-  const plotWidth = width - left - right, plotHeight = height - top - bottom;
-  const start = end - span;
-  const visible = bars.filter(bar => utcMs(bar.time) >= start && utcMs(bar.time) <= end);
-  const prices = visible.flatMap(bar => [bar.high, bar.low]).concat(markers.map(marker => marker.price));
-  const low = prices.length ? Math.min(...prices) : 0;
-  const high = prices.length ? Math.max(...prices) : 1;
-  const padding = Math.max((high - low) * 0.12, high > 10 ? 0.01 : 0.0002);
-  const floor = low - padding, ceiling = high + padding;
-  const x = (time: string) => left + ((utcMs(time) - start) / span) * plotWidth;
-  const y = (price: number) => top + ((ceiling - price) / (ceiling - floor)) * plotHeight;
-  const candleWidth = Math.max(3, Math.min(35, (visible.length > 1 ? x(visible[1].time) - x(visible[0].time) : plotWidth / 20) * 0.58));
+const STEP_MS: Record<Timeframe, number> = { m15: 9e5, h4: 144e5, daily: 864e5 };
+const GUTTER = 72, FOOT = 24, HEAD = 18, SNAP_PX = 9;
 
-  function endDrag(event: PointerEvent<SVGSVGElement>) {
-    if (dragStart.current === null) return;
-    const movedPx = event.clientX - dragStart.current;
-    onPan(movedPx / event.currentTarget.clientWidth * span);
-    // setPointerCapture (below) redirects the native click event's target to this
-    // <svg>, so per-candle onClick handlers never fire. A near-zero-movement
-    // pointerup is a tap/click: resolve the nearest visible candle ourselves from
-    // the release position instead of relying on candle-level click handlers.
-    if (Math.abs(movedPx) < 4 && onSelectCandle && visible.length) {
-      const box = event.currentTarget.getBoundingClientRect();
-      const svgX = (event.clientX - box.left) / box.width * width;
-      const targetTime = start + ((svgX - left) / plotWidth) * span;
-      const nearest = visible.reduce((best, bar) => {
-        const diff = Math.abs(utcMs(bar.time) - targetTime);
-        return diff < best.diff ? { bar, diff } : best;
-      }, { bar: visible[0], diff: Infinity });
-      onSelectCandle(nearest.bar);
-    }
-    dragStart.current = null;
+function gridStep(range: number): number {
+  const raw = range / 6, magnitude = 10 ** Math.floor(Math.log10(raw));
+  return magnitude * ([1, 2, 5, 10].find(multiple => multiple * magnitude >= raw) ?? 10);
+}
+
+export function Chart({ t, timeframe, bars, count, pad, viewEnd, zone, session, trade, marks, picking, onPick, onPan, onZoom }: Props) {
+  const c = t.chart;
+  const wrap = useRef<HTMLDivElement | null>(null);
+  const [size, setSize] = useState({ width: 900, height: 420 });
+  const [hover, setHover] = useState<{ x: number; y: number } | null>(null);
+  const drag = useRef<{ x: number; moved: boolean } | null>(null);
+  const zoomRef = useRef(onZoom);
+  zoomRef.current = onZoom;
+
+  useEffect(() => {
+    const element = wrap.current;
+    if (!element) return;
+    const observer = new ResizeObserver(([entry]) => setSize({ width: entry.contentRect.width, height: entry.contentRect.height }));
+    observer.observe(element);
+    // React registers wheel listeners as passive, which would let the page scroll while zooming.
+    const wheel = (event: WheelEvent) => { event.preventDefault(); zoomRef.current(event.deltaY < 0 ? 0.85 : 1.18); };
+    element.addEventListener('wheel', wheel, { passive: false });
+    return () => { observer.disconnect(); element.removeEventListener('wheel', wheel); };
+  }, []);
+
+  const plotWidth = Math.max(50, size.width - GUTTER), bottom = Math.max(60, size.height - FOOT);
+  const start = viewStart(bars, count, pad, viewEnd);
+  const visible = bars.slice(start, viewEnd === null ? undefined : start + count);
+  const slot = plotWidth / count;
+  const center = (index: number) => (index - start + 0.5) * slot;
+  const step = STEP_MS[timeframe];
+
+  /** Left edge of the slot holding an instant, extrapolated past the last candle. */
+  const edge = (instant: number) => {
+    const last = bars[bars.length - 1];
+    const index = instant >= utcMs(last.time) + step
+      ? bars.length + (instant - utcMs(last.time) - step) / step
+      : Math.max(0, bars.findLastIndex(bar => utcMs(bar.time) <= instant));
+    return Math.min(plotWidth, Math.max(0, (index - start) * slot));
+  };
+
+  const highs = visible.map(bar => bar.high), lows = visible.map(bar => bar.low);
+  let high = visible.length ? Math.max(...highs) : 1, low = visible.length ? Math.min(...lows) : 0;
+  const reach = (high - low) * 3; // a half-typed price must not flatten the candles
+  const extra = [trade?.entry, trade?.stop, trade?.target, ...(session && timeframe !== 'daily' ? [session.high, session.low] : [])];
+  for (const price of extra) {
+    if (price && price < high + reach && price > low - reach) { high = Math.max(high, price); low = Math.min(low, price); }
+  }
+  const margin = (high - low || 0.001) * 0.07;
+  high += margin; low -= margin;
+  const y = (price: number) => HEAD + (high - price) / (high - low) * (bottom - HEAD);
+  const priceAt = (pixel: number) => high - (pixel - HEAD) / (bottom - HEAD) * (high - low);
+  const inside = (price: number) => price > low && price < high;
+
+  const grid: number[] = [];
+  const spacing = gridStep(high - low);
+  for (let price = Math.ceil(low / spacing) * spacing; price < high; price += spacing) grid.push(price);
+
+  const ticks: { x: number; label: string }[] = [];
+  visible.forEach((bar, offset) => {
+    const clock = formatClock(bar.time, zone);
+    const previous = offset ? formatClock(visible[offset - 1].time, zone) : '';
+    const eligible = timeframe === 'm15' ? clock.endsWith(':00') : timeframe === 'h4' ? clock.slice(0, 10) !== previous.slice(0, 10) : true;
+    const x = center(start + offset);
+    if (eligible && x > 24 && x < plotWidth - 24 && x - (ticks.at(-1)?.x ?? -99) > 58) ticks.push({ x, label: timeframe === 'm15' ? clock.slice(11) : clock.slice(5, 10) });
+  });
+
+  const hoverIndex = hover && hover.x < plotWidth ? Math.floor(hover.x / slot) : -1;
+  const hoverBar = visible[hoverIndex];
+  const tolerance = SNAP_PX * (high - low) / (bottom - HEAD);
+  const hoverPrice = hover ? snapPrice(priceAt(hover.y), picking === 'price' ? hoverBar : undefined, tolerance) : null;
+
+  function point(event: PointerEvent<SVGSVGElement>) {
+    const box = event.currentTarget.getBoundingClientRect();
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
   }
 
-  function wheel(event: WheelEvent<SVGSVGElement>) {
-    event.preventDefault();
-    onZoom(event.deltaY < 0 ? 0.8 : 1.25);
+  function move(event: PointerEvent<SVGSVGElement>) {
+    const at = point(event);
+    setHover(at);
+    if (!drag.current) return;
+    const candles = Math.trunc((at.x - drag.current.x) / slot);
+    if (Math.abs(at.x - drag.current.x) > 4) drag.current.moved = true;
+    if (candles) { onPan(candles); drag.current.x += candles * slot; }
   }
 
-  const tf = id.toUpperCase();
+  function release(event: PointerEvent<SVGSVGElement>) {
+    const click = drag.current && !drag.current.moved;
+    drag.current = null;
+    if (!click || !picking || !visible.length) return;
+    const at = point(event);
+    const bar = visible[Math.min(visible.length - 1, Math.max(0, Math.floor(at.x / slot)))];
+    onPick(bar, snapPrice(priceAt(at.y), bar, tolerance));
+  }
 
-  return <section className="chart-card" aria-label={`${title} candlestick chart`}>
-    <div className="chart-heading"><div><h2>{title}</h2><span>{subtitle}</span></div><div className="chart-tools">
-      <button type="button" data-action="pan-earlier" data-chart={id} aria-label={t.panEarlier(tf)} title={t.panEarlier(tf)} onClick={() => onPan(span * 0.3)}>←</button>
-      <button type="button" data-action="zoom-in" data-chart={id} aria-label={t.zoomIn(tf)} title={t.zoomIn(tf)} onClick={() => onZoom(0.7)}>+</button>
-      <button type="button" data-action="zoom-out" data-chart={id} aria-label={t.zoomOut(tf)} title={t.zoomOut(tf)} onClick={() => onZoom(1.4)}>−</button>
-      <button type="button" data-action="pan-later" data-chart={id} aria-label={t.panLater(tf)} title={t.panLater(tf)} onClick={() => onPan(-span * 0.3)}>→</button>
-    </div></div>
-    <div className="chart-surface">
-      <svg id={`${id}-chart`} viewBox="0 0 1000 260" role="img" aria-label={t.availableCandles(tf)}
-        onWheel={wheel} onPointerDown={event => { dragStart.current = event.clientX; event.currentTarget.setPointerCapture(event.pointerId); }}
-        onPointerUp={endDrag} onPointerCancel={() => { dragStart.current = null; }}>
-        <rect x="0" y="0" width={width} height={height} fill={palette.bg} />
-        {Array.from({ length: 5 }, (_, index) => {
-          const price = floor + (ceiling - floor) * index / 4;
-          return <g key={`price-${index}`}>
-            <line x1={left} y1={y(price)} x2={width - right} y2={y(price)} stroke={palette.gridMajor} strokeDasharray="3 5" />
-            <text x={width - right + 9} y={y(price) + 4} className="axis-label">{price.toFixed(5)}</text>
+  const level = (key: string, price: number, label: string, tone: string, from = 0) => inside(price) && <g key={key} className={`level ${tone}`}>
+    <line x1={from} x2={plotWidth} y1={y(price)} y2={y(price)} />
+    <text x={plotWidth - 6} y={y(price) - 5} textAnchor="end">{label}</text>
+    <rect x={plotWidth + 2} y={y(price) - 9} width={GUTTER - 4} height={18} rx={3} />
+    <text className="tag" x={plotWidth + 8} y={y(price) + 4}>{price.toFixed(5)}</text>
+  </g>;
+
+  const zoneBox = (from: number, a: number | undefined, b: number | undefined, tone: string) => a && b
+    ? <rect className={`zone ${tone}`} x={from} width={Math.max(0, plotWidth - from)} y={y(Math.max(a, b))} height={Math.abs(y(a) - y(b))} /> : null;
+
+  const showSession = session && timeframe !== 'daily' && bars.length > 0;
+  const tradeFrom = trade && bars.length ? edge(trade.from) : 0;
+  const last = bars.at(-1);
+
+  return <div className="chart-surface" ref={wrap} data-picking={picking ?? undefined}>
+    <svg id={`${timeframe}-chart`} role="img" aria-label={c.availableCandles(timeframe.toUpperCase())}
+      onPointerDown={event => { drag.current = { x: point(event).x, moved: false }; event.currentTarget.setPointerCapture(event.pointerId); }}
+      onPointerMove={move} onPointerUp={release} onPointerCancel={() => { drag.current = null; }} onPointerLeave={() => setHover(null)}>
+      <defs><clipPath id="plot"><rect x="0" y="0" width={plotWidth} height={bottom} /></clipPath></defs>
+      {grid.map(price => <g key={price} className="grid"><line x1="0" x2={plotWidth} y1={y(price)} y2={y(price)} /><text x={plotWidth + 8} y={y(price) + 4}>{price.toFixed(5)}</text></g>)}
+      {ticks.map(tick => <g key={tick.x} className="grid"><line x1={tick.x} x2={tick.x} y1="0" y2={bottom} /><text x={tick.x} y={bottom + 16} textAnchor="middle">{tick.label}</text></g>)}
+
+      <g clipPath="url(#plot)">
+        {showSession && <>
+          <rect className="session-window" x={edge(session.open)} width={Math.max(0, edge(session.close) - edge(session.open))} y="0" height={bottom} />
+          <rect className="reference-box" x={edge(session.referenceOpen)} width={Math.max(0, edge(session.open) - edge(session.referenceOpen))} y={y(session.high)} height={y(session.low) - y(session.high)} />
+          {edge(session.open) > 0 && <text className="reference-label" x={edge(session.referenceOpen) + 3} y={y(session.high) - 5}>{timeframe === 'm15' ? c.reference : ''}</text>}
+          {edge(session.close) > edge(session.open) && timeframe === 'm15' && <text className="window-label" x={edge(session.open) + 4} y={bottom - 6}>{c.window}</text>}
+        </>}
+        {trade && zoneBox(tradeFrom, trade.entry, trade.target, 'win')}
+        {trade && zoneBox(tradeFrom, trade.entry, trade.stop, 'loss')}
+        {visible.map((bar, offset) => {
+          const x = center(start + offset), body = Math.max(1, slot * 0.7);
+          const label = timeframe === 'm15' && new Date(utcMs(bar.time)).getUTCMinutes() === 0 ? feederLabel(bar.time) : null;
+          return <g key={bar.time} data-time={bar.time} data-integrity={bar.integrity} className={`candle ${bar.close >= bar.open ? 'up' : 'down'}`}>
+            <line x1={x} x2={x} y1={y(bar.high)} y2={y(bar.low)} />
+            <rect className="body" x={x - body / 2} width={body} y={Math.min(y(bar.open), y(bar.close))} height={Math.max(1, Math.abs(y(bar.open) - y(bar.close)))} />
+            {(bar.integrity === 'gap' || bar.integrity === 'forming') && <rect className="flag" x={x - slot * 0.46} width={slot * 0.92} y={y(bar.high) - 4} height={y(bar.low) - y(bar.high) + 8} />}
+            {label && <text className="feeder-label" x={x} y={12} textAnchor="middle">{label}</text>}
+            <rect x={x - slot / 2} y="0" width={slot} height={bottom} fill="transparent" />
           </g>;
         })}
-        {Array.from({ length: 6 }, (_, index) => {
-          const time = start + span * index / 5;
-          const tickX = left + plotWidth * index / 5;
-          return <g key={`time-${index}`}>
-            <line x1={tickX} y1={top} x2={tickX} y2={height - bottom} stroke={palette.gridMinor} />
-            <text x={tickX} y={height - 8} textAnchor="middle" className="axis-label mono">{formatClock(new Date(time).toISOString(), zone)}</text>
-          </g>;
-        })}
-        {(id === 'h4' || id === 'm15') && visible.map(bar => {
-          // feederLabel matches by NY hour alone; on M15 every quarter-hour inside
-          // that hour would repeat the same label, overlapping. Minutes are
-          // identical in NY and UTC (offsets are whole hours), so this stays
-          // timezone-safe while only marking the exact feeder-open candle.
-          if (new Date(utcMs(bar.time)).getUTCMinutes() !== 0) return null;
-          const label = feederLabel(bar.time);
-          if (!label) return null;
-          return <text key={`feeder-${bar.time}`} x={x(bar.time)} y={top - 4} textAnchor="middle" className="feeder-label mono">{label}</text>;
-        })}
-        {markers.map((marker, index) => <g key={`${marker.label}-${index}`}>
-          <line x1={left} y1={y(marker.price)} x2={width - right} y2={y(marker.price)} stroke={palette.marker} strokeDasharray="6 4" />
-          <text x={left + 6} y={y(marker.price) - 5} className="marker-label mono">{marker.label} · {marker.price.toFixed(5)}</text>
-        </g>)}
-        {visible.map(bar => {
-          const middle = x(bar.time);
-          const color = bar.integrity === 'gap' ? palette.gap : bar.close >= bar.open ? palette.bull : palette.bear;
-          const label = formatClock(bar.time, zone);
-          return <g key={bar.time} data-time={bar.time}
-            onPointerEnter={() => setTooltip(t.tooltip(label, zone.toUpperCase(), bar.open.toFixed(5), bar.high.toFixed(5), bar.low.toFixed(5), bar.close.toFixed(5), bar.complete === false, bar.integrity === 'gap'))}
-            onPointerLeave={() => setTooltip(t.hoverHint)}
-            style={{ cursor: selecting ? 'crosshair' : 'default' }}>
-            <line x1={middle} y1={y(bar.high)} x2={middle} y2={y(bar.low)} stroke={color} strokeWidth="2" />
-            <rect x={middle - candleWidth / 2} y={Math.min(y(bar.open), y(bar.close))} width={candleWidth} height={Math.max(2, Math.abs(y(bar.open) - y(bar.close)))} fill={color} opacity={bar.complete === false ? 0.64 : 1} stroke={bar.complete === false ? palette.forming : 'none'} />
-            <rect x={middle - Math.max(7, candleWidth / 2)} y={top} width={Math.max(14, candleWidth)} height={plotHeight} fill="transparent" />
-          </g>;
-        })}
-      </svg>
-      <div id={`${id}-empty`} className="empty-chart" hidden={visible.length > 0}>{t.empty}</div>
-    </div>
-    <div className="chart-footer"><span>{selecting ? t.selectingHint : t.reviewHint}</span><span id={`${id}-tooltip`} className="mono">{tooltip}</span></div>
-  </section>;
+      </g>
+
+      {last && level('last', last.close, '', 'last', plotWidth)}
+      {showSession && level('reference-high', session.high, c.referenceHigh, 'reference', edge(session.open))}
+      {showSession && level('reference-low', session.low, c.referenceLow, 'reference', edge(session.open))}
+      {marks.map((mark, index) => level(`mark-${index}`, mark.price, mark.label, 'mark', mark.time && bars.length ? edge(utcMs(mark.time)) : 0))}
+      {trade?.entry && level('entry', trade.entry, c.entry, 'entry', tradeFrom)}
+      {trade?.stop && level('stop', trade.stop, c.stop, 'stop', tradeFrom)}
+      {trade?.target && level('target', trade.target, c.target, 'target', tradeFrom)}
+
+      {hover && hoverPrice !== null && hover.x < plotWidth && hover.y < bottom && <g className="crosshair">
+        <line x1="0" x2={plotWidth} y1={y(hoverPrice)} y2={y(hoverPrice)} />
+        <line x1={(hoverIndex + 0.5) * slot} x2={(hoverIndex + 0.5) * slot} y1="0" y2={bottom} />
+        <rect x={plotWidth + 2} y={y(hoverPrice) - 9} width={GUTTER - 4} height={18} rx={3} /><text x={plotWidth + 8} y={y(hoverPrice) + 4}>{hoverPrice.toFixed(5)}</text>
+      </g>}
+    </svg>
+    {hover && hoverBar && <div className="tooltip" style={{ left: hover.x < plotWidth / 2 ? hover.x + 16 : undefined, right: hover.x < plotWidth / 2 ? undefined : size.width - hover.x + 16, top: Math.max(4, Math.min(hover.y + 14, bottom - 52)) }}>
+      <b>{formatClock(hoverBar.time, 'ny')} NY · {formatClock(hoverBar.time, 'utc').slice(11)} UTC{hoverBar.integrity === 'forming' ? c.formingSuffix : hoverBar.integrity === 'gap' ? c.gapSuffix : ''}</b>
+      <span>O {hoverBar.open.toFixed(5)} H {hoverBar.high.toFixed(5)} L {hoverBar.low.toFixed(5)} C {hoverBar.close.toFixed(5)}</span>
+    </div>}
+    {bars.length === 0 && <div id={`${timeframe}-empty`} className="empty-chart">{c.empty}</div>}
+  </div>;
 }
